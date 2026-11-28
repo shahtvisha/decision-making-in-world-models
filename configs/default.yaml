@@ -1,0 +1,68 @@
+# Shared defaults: the complete list of settings.
+#
+# Every key an experiment may set must be declared here: overrides of unknown
+# keys are rejected (world_model/utils/config.py). `null` marks an
+# undecided placeholder, and code that needs the value raises until an
+# experiment config sets it. None of the values below is a finalized
+# experimental setting.
+
+environment:
+  name: null              # e.g. a MiniGrid maze-style task; adapter not yet written
+  observation_mode: null  # full top-down RGB vs partial egocentric RGB (Markov property depends on this)
+  action_ids: null        # env action indices used for collection and planning (MiniGrid navigation uses 3 of 7)
+  max_episode_steps: null
+  difficulty: null        # how task difficulty is parameterized (layout size, obstacles, start-goal distance)
+
+encoder:
+  name: null              # e.g. dinov2; variant not chosen
+  representation: null    # cls | patch_tokens | ...
+  image_size: null        # input resolution after resizing
+  normalization_mean: null
+  normalization_std: null
+  freeze: true            # proposal baseline: pretrained, frozen encoder
+
+dynamics:
+  name: null              # mlp (provisional, vector features only)
+  hidden_dims: null
+  predict_residual: null
+
+data:
+  root: data              # trajectory files live under this directory (git-ignored)
+  behavior_policy: null   # how training trajectories are generated
+  num_episodes: null
+  split_unit: null        # what defines a group for splitting, e.g. env_seed / layout
+  split_fractions: null   # e.g. {train: ..., val: ..., test: ...}
+  split_seed: null
+
+training:
+  loss: null              # e.g. one-step teacher forcing vs multi-step rollout loss
+  rollout_steps: null
+  optimizer: null
+  learning_rate: null
+  batch_size: null
+  num_epochs: null
+  checkpoint_selection: null  # validation criterion
+
+planning:
+  method: null            # exhaustive (recommended while |A|^H is small) | ...
+  horizon: null
+  objective: null         # e.g. neg_terminal_sq_l2 (candidate only)
+  max_candidates: null
+
+evaluation:
+  prediction_horizons: null
+  planning_horizons: null
+  num_eval_episodes: null
+  oracle:
+    continuation_policy: null  # fixed-continuation oracle policy pi
+    num_rollouts: null
+    discount: null
+    terminal_value: null       # convention shared by planning-aligned oracle
+  ranking_atol: null           # tolerance for ties in estimated oracle values
+
+reproducibility:
+  seed: null
+  deterministic_algorithms: false
+
+logging:
+  output_root: outputs    # run directories are created here (git-ignored)

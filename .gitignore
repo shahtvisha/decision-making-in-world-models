@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Research artifacts: never committed. Anchored to the repo root so that
+# source packages named e.g. `data/` or `outputs/` elsewhere are not ignored.
+/data/*
+!/data/README.md
+/datasets/
+/outputs/
+/runs/
+/checkpoints/
+/logs/
+/wandb/
+/tmp/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.log
+
+# Secrets and personal settings
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.json
+credentials.json
+api_keys.yaml
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
