@@ -46,7 +46,7 @@ def _read(path: Path):
 def collect(root: Path) -> dict:
     """seed-level numbers: data[obs][seed] = {...}."""
     data: dict = defaultdict(dict)
-    for run in sorted(root.glob("*_seed*")):
+    for run in sorted(p for p in root.glob("*_seed*") if p.is_dir()):
         observation, seed = run.name.rsplit("_seed", 1)
         entry = {"base": _read(run / "base_summary.json"), "probes": _read(run / "probes.json"),
                  "diagnostics": _read(run / "diagnostics" / "summary.json"), "models": {}}
@@ -105,7 +105,12 @@ def summarize(data: dict) -> dict:
                                         for e in seeds.values() if e["models"][condition]["prediction"]])
                               for i in range(len(any_entry["models"][condition]["prediction"]["all"]["model_mse"]))]
                 if any_entry["models"][condition]["prediction"] else None,
-                "copy_mse": any_entry["models"][condition]["prediction"]["all"]["copy_mse"]
+                # The copy baseline depends on the encoder, hence on the seed: aggregate it like the model.
+                "copy_mse": [mean_sem([e["models"][condition]["prediction"]["all"]["copy_mse"][i]
+                                       for e in seeds.values() if e["models"][condition]["prediction"]])
+                             for i in range(len(any_entry["models"][condition]["prediction"]["all"]["copy_mse"]))]
+                if any_entry["models"][condition]["prediction"] else None,
+                "horizons": any_entry["models"][condition]["prediction"]["horizons"]
                 if any_entry["models"][condition]["prediction"] else None,
                 "converged": [bool(e["models"][condition]["train"]["dynamics"]["converged"])
                               for e in seeds.values() if e["models"][condition]["train"]],

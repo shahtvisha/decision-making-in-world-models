@@ -80,6 +80,19 @@ def _features(trajectories: list[Trajectory]) -> np.ndarray:
     return np.concatenate([t.observations for t in trajectories]).astype(np.float64)
 
 
+def classification_accuracy(labels: np.ndarray, scores: np.ndarray) -> float:
+    """Accuracy of a ridge classifier. scores: (N, C) one-vs-rest scores with C > 1 (argmax), or
+    (N, 1) regression onto a {0, 1} target (threshold 0.5).
+
+    The single-column case must not go through argmax: argmax over one column is always 0, which
+    silently reduces the accuracy to the rate of label 0 (the majority baseline).
+    """
+    if scores.ndim != 2:
+        raise ValueError(f"scores must be (N, C), got shape {scores.shape}")
+    predicted = np.argmax(scores, axis=1) if scores.shape[1] > 1 else (scores[:, 0] > 0.5).astype(int)
+    return float(np.mean(predicted == labels))
+
+
 def _fit_select(x_train, y_train, x_val, y_val, score):
     """Pick L2 on validation data. score(y_true, y_pred) is higher-is-better."""
     best = max(L2_GRID, key=lambda l2: score(y_val, ridge_predict(x_val, ridge_fit(x_train, y_train, l2))))
@@ -98,20 +111,16 @@ def run_probe_evaluation(config: dict[str, Any]) -> Path:
     y = {s: probe_labels(sim, t, discount) for s, t in splits.items()}
     results: dict[str, Any] = {"num_frames": {s: len(v) for s, v in x.items()}}
 
-    def accuracy(labels, scores):
-        return float(np.mean(np.argmax(scores, axis=1) == labels)) if scores.ndim == 2 else float(
-            np.mean((scores[:, 0] > 0.5) == labels))
-
     onehot = np.eye(4)
     w, l2 = _fit_select(x["train"], onehot[y["train"]["direction"]], x["val"], y["val"]["direction"],
-                        lambda yv, pred: accuracy(yv, pred))
+                        classification_accuracy)
     majority = np.bincount(y["train"]["direction"], minlength=4).argmax()
-    results["direction"] = {"test_accuracy": accuracy(y["test"]["direction"], ridge_predict(x["test"], w)),
+    results["direction"] = {"test_accuracy": classification_accuracy(y["test"]["direction"], ridge_predict(x["test"], w)),
                             "majority_baseline": float(np.mean(y["test"]["direction"] == majority)), "l2": l2}
     w, l2 = _fit_select(x["train"], y["train"]["wall_ahead"][:, None], x["val"], y["val"]["wall_ahead"],
-                        lambda yv, pred: accuracy(yv, pred))
+                        classification_accuracy)
     rate = y["train"]["wall_ahead"].mean()
-    results["wall_ahead"] = {"test_accuracy": accuracy(y["test"]["wall_ahead"], ridge_predict(x["test"], w)),
+    results["wall_ahead"] = {"test_accuracy": classification_accuracy(y["test"]["wall_ahead"], ridge_predict(x["test"], w)),
                              "majority_baseline": float(np.mean(y["test"]["wall_ahead"] == (rate > 0.5))), "l2": l2}
     for target in ("goal_forward", "goal_right", "value"):
         mean = float(y["train"][target].mean())
@@ -124,6 +133,13 @@ def run_probe_evaluation(config: dict[str, Any]) -> Path:
             entry[f"test_r2|goal_visible={int(visible)}"] = (
                 r_squared(y["test"][target][mask], prediction[mask], mean) if mask.sum() > 1 else float("nan"))
             entry[f"fraction_goal_visible={int(visible)}"] = float(mask.mean())
+            # Subset R^2 is against the *global* train mean, so it is not comparable across subsets
+            # with different label spread (e.g. goal_right is within +-3 cells when the goal is visible).
+            # RMSE next to the subset's own label std is the scale-honest comparison.
+            entry[f"test_rmse|goal_visible={int(visible)}"] = (
+                float(np.sqrt(np.mean((y["test"][target][mask] - prediction[mask]) ** 2))) if mask.any() else float("nan"))
+            entry[f"label_std|goal_visible={int(visible)}"] = (
+                float(np.std(y["test"][target][mask])) if mask.any() else float("nan"))
         results[target] = entry
     path = run_dir(config) / "probes.json"
     path.write_text(json.dumps(results, indent=2))
