@@ -1,68 +1,74 @@
 # Shared defaults: the complete list of settings.
 #
 # Every key an experiment may set must be declared here: overrides of unknown
-# keys are rejected (world_model/utils/config.py). `null` marks an
-# undecided placeholder, and code that needs the value raises until an
-# experiment config sets it. None of the values below is a finalized
-# experimental setting.
+# keys are rejected (world_model/utils/config.py). `null` marks an undecided
+# value; code that needs it raises. Numeric values are *initial* choices,
+# with the reasoning in research_log.md (2026-11-28, "Clarified direction").
+# They are not tuned results.
 
 environment:
-  name: null              # e.g. a MiniGrid maze-style task; adapter not yet written
-  observation_mode: null  # full top-down RGB vs partial egocentric RGB (Markov property depends on this)
-  action_ids: null        # env action indices used for collection and planning (MiniGrid navigation uses 3 of 7)
-  max_episode_steps: null
-  difficulty: null        # how task difficulty is parameterized (layout size, obstacles, start-goal distance)
+  name: MiniGrid-SimpleCrossingS9N2-v0   # difficulty ladder: S9N1 -> S9N2 -> S9N3 -> S11N5
+  observation_mode: egocentric           # primary: egocentric (partial); topdown for debugging
+  tile_size: 8                           # pixels per cell: egocentric 56x56, topdown S9 72x72
+  action_ids: [0, 1, 2]                  # left, right, forward (MiniGrid indices)
+  max_episode_steps: null                # null: MiniGrid default 4 * size^2
+  randomize_start: true                  # start pose drawn from the seeded env RNG
+
+task:                    # shared task objective: used by the planner AND the oracles
+  goal_reward: 1.0
+  step_cost: 0.01        # makes delay costly even when discount = 1
+  lava_reward: null      # only for LavaCrossing; must be set explicitly
+  discount: 0.99
 
 encoder:
-  name: null              # e.g. dinov2; variant not chosen
-  representation: null    # cls | patch_tokens | ...
-  image_size: null        # input resolution after resizing
-  normalization_mean: null
-  normalization_std: null
-  freeze: true            # proposal baseline: pretrained, frozen encoder
+  name: conv_ae          # conv autoencoder, frozen after pretraining
+  latent_dim: 64
+  channels: [32, 64, 64] # three stride-2 conv layers (image side must be divisible by 8)
+  freeze: true
 
 dynamics:
-  name: null              # mlp (provisional, vector features only)
-  hidden_dims: null
-  predict_residual: null
+  name: mlp
+  hidden_dims: [256, 256]
+  predict_residual: true
+  history_length: 1      # 1 = current frame only; history models are the next milestone
+
+heads:                   # termination and value heads (shared objective components)
+  hidden_dims: [128, 128]
 
 data:
-  root: data              # trajectory files live under this directory (git-ignored)
-  behavior_policy: null   # how training trajectories are generated
-  num_episodes: null
-  split_unit: null        # what defines a group for splitting, e.g. env_seed / layout
-  split_fractions: null   # e.g. {train: ..., val: ..., test: ...}
-  split_seed: null
+  root: data
+  dataset_id: null                       # name of data/<dataset_id>/
+  layout_seed_range: [0, 5000]           # seeds scanned; split by layout content, not by seed
+  split_fractions: {train: 0.7, val: 0.15, test: 0.15}   # fractions of distinct layouts
+  split_seed: 0
+  condition: mixed                       # random | expert | mixed
+  mixed_expert_fraction: 0.5             # fraction of *transitions* from the expert in "mixed"
+  transitions: {train: 20000, val: 4000, test: 4000}     # equal budget across conditions
+  max_episode_steps: 64                  # cap per collected episode (random walks rarely terminate)
 
 training:
-  loss: null              # e.g. one-step teacher forcing vs multi-step rollout loss
-  rollout_steps: null
-  optimizer: null
-  learning_rate: null
-  batch_size: null
-  num_epochs: null
-  checkpoint_selection: null  # validation criterion
+  device: cpu
+  encoder: {epochs: 10, batch_size: 128, learning_rate: 1.0e-3, max_fraction_unexplained: 0.9}  # FVU guard
+  dynamics: {rollout_steps: 1, epochs: 30, batch_size: 256, learning_rate: 1.0e-3, weight_decay: 0.0}
+  heads: {epochs: 30, batch_size: 256, learning_rate: 1.0e-3}
 
 planning:
-  method: null            # exhaustive (recommended while |A|^H is small) | ...
-  horizon: null
-  objective: null         # e.g. neg_terminal_sq_l2 (candidate only)
-  max_candidates: null
+  method: exhaustive
+  horizon: 4
+  objective: task                        # task | neg_terminal_sq_l2 (goal-image distance; topdown only)
+  max_candidates: 10000                  # 3^8 = 6561 fits
 
 evaluation:
-  prediction_horizons: null
-  planning_horizons: null
-  num_eval_episodes: null
-  oracle:
-    continuation_policy: null  # fixed-continuation oracle policy pi
-    num_rollouts: null
-    discount: null
-    terminal_value: null       # convention shared by planning-aligned oracle
-  ranking_atol: null           # tolerance for ties in estimated oracle values
+  prediction_horizons: [1, 2, 4, 6, 8]
+  planning_horizons: [1, 2, 4, 6, 8]
+  num_eval_episodes: 30
+  max_episode_steps: 100
+  ranking_atol: 1.0e-9                   # oracle values are exact (deterministic), so ties are exact
 
 reproducibility:
-  seed: null
+  seed: 0
   deterministic_algorithms: false
 
 logging:
-  output_root: outputs    # run directories are created here (git-ignored)
+  output_root: outputs
+  run_name: null                         # outputs/<run_name>/ holds models, features, metrics

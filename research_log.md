@@ -5,13 +5,21 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: Architecture. Foundational interfaces are implemented. No experiments yet.
-- Completed: Repository setup (2026-11-28). Initial research architecture
-  (2026-11-28), with metrics, oracles, exhaustive MPC, data containers, and
-  config tested on synthetic inputs and a toy gridworld.
+- Phase: Pipeline. The MiniGrid pipeline works end to end; first smoke experiments are done.
+- Completed:
+  - repository setup;
+  - initial architecture;
+  - clarified research direction and protocol (`docs/research_specification.md`);
+  - MiniGrid adapter with validated exact oracles;
+  - layout-disjoint data collection;
+  - conv-AE / dynamics / heads training;
+  - prediction and closed-loop planning evaluation.
 - In progress: None.
-- Next steps: Resolve the open decisions in "Research Architecture: Initial
-  Design". Then implement the MiniGrid adapter (milestone 1).
+- Next steps (milestone 6):
+  - observation-constrained reference agent and stratification;
+  - representation probes;
+  - history-based dynamics;
+  - multi-seed runs for experiments 1–3.
 
 ## Research Timeline
 
@@ -226,3 +234,163 @@ documented contracts and fail loudly instead of returning placeholder values.
 5. Dynamics training (decision 6).
 6. Prediction evaluation, then closed-loop evaluation with per-step ranking
    and regret under both oracles, plus the J_sim_latent decomposition.
+
+### 2026-11-28: Clarified Direction and MiniGrid Pipeline
+
+**Objective:** Adopt the clarified research question (decision quality
+under prediction error, across planning horizons, under partial
+observability). Implement milestones 2–5: MiniGrid adapter, egocentric
+pipeline and data, CNN baseline and training, and a small end-to-end
+experiment.
+
+**Literature check (changes the framing):**
+- The proposal's H1 ("comparable prediction error, different decisions")
+  has already been shown:
+  - Wang et al., arXiv 2609.32322, in a non-visual, fully observed
+    gridworld with controlled noise models;
+  - Lu et al., arXiv 2611.28919, in visual latent planning: prediction
+    error fell in 18/18 configurations but selection improved in only 7.
+- Older results that bear on the question: objective mismatch (Lambert et
+  al. 2020), and horizon as a regularizer under model error (Jiang et al.
+  2015).
+- None of these studies varies the planning horizon in visual latent
+  planning with exact search, or studies partial observability and memory.
+- **Decision:** reposition H1 as a premise to replicate. The contribution
+  is the horizon × partial-observability analysis and per-decision failure
+  decomposition.
+- Details and citations: `docs/research_specification.md` §2.
+- Caveat on reading: the papers were read through abstract and HTML pages;
+  for 2609.32322 and 2610.04539 only part of the text was read verbatim.
+
+**Decisions (user-directed, with implementation details chosen here):**
+1. **Benchmark:**
+   - MiniGrid SimpleCrossing, S9N1 → S9N2 (primary) → S9N3 → S11N5.
+   - Egocentric 7×7 RGB with occluded cells black; images only.
+   - Actions left/right/forward; random start pose; top-down for debugging.
+2. **Splits by layout content.** Verified distinct-layout counts in the
+   first 3000 seeds: S9N1 42, S9N2 ~450, S9N3 ~900, S11N5 ~2200. A seed
+   split would leak layouts (S9N1 saturates at 42 by 1000 seeds).
+   `allocate_layout_seeds` groups seeds by a layout hash, and a test
+   verifies that splits are disjoint by content.
+3. **Shared task objective:** R = 1, c = 0.01, γ = 0.99 (reasoning in the
+   spec, §4), used by the planner (`TaskObjective`) and every oracle.
+   Termination at the goal is absorbing; truncation adds no terminal value;
+   V* ignores the time limit.
+4. **Rewards are now agent-visible** (`AgentStep.reward`, stored in
+   trajectories). They are standard RL feedback, needed to learn the
+   termination and value heads. Pose, layout, success flags, and oracle
+   values remain privileged. This reverses the initial-design choice; the
+   separation test was updated accordingly.
+5. **Oracle equivalences** in deterministic MiniGrid (tested):
+   - the planning-aligned G_sim reduces to Q* at the first action, for
+     every H;
+   - Q^π_H with the expert continuation and a V* terminal value equals Q*;
+   - TaskObjective with exact components equals G_sim (H = 1, 4, 8).
+
+   So the fixed-continuation oracle is a consistency check, not an
+   independent metric. With a non-optimal π it would measure something
+   different, so it is not reported as such.
+6. **Objective heads are shared:** termination and value heads are trained
+   once per encoder on *true* features and reused by every dynamics model.
+   Value labels are Monte Carlo returns of terminated expert episodes
+   (= V* for an optimal expert in deterministic MiniGrid).
+7. **Encoder:** conv autoencoder, frozen, with features standardized by
+   train statistics. A latent-only loss would admit collapse, so
+   reconstruction is the training signal. DINOv2 is deferred until probes
+   show what it captures at 56×56 (tile = 8 px vs. 14-px patches).
+8. **Data:** random, expert, or mixed at **equal transition budgets**.
+   - The expert is a shortest-path policy on the privileged pose graph, used
+     for collection only.
+   - Behavior policies are injected into the agent-side collection loop.
+   - Poses are recovered for evaluation by deterministic replay; datasets
+     store none.
+9. **Planner:** exhaustive enumeration for H ∈ {1, 2, 4, 6, 8}.
+10. **Environment:** project-local `.venv` (uv, Python 3.12). The ROS conda
+    environment is untouched. Exact versions are in `requirements.lock.txt`.
+
+**Corrections made during implementation (verified, recorded for honesty):**
+- **I wrongly claimed** MiniGrid's partial RGB render leaks occluded
+  objects. The source shows that `Grid.process_vis` empties occluded cells,
+  so it does not leak; it marks visibility only by highlight shading. Our
+  render paints unseen cells black instead. The test now checks this.
+- **Egocentric autoencoder collapse (run `smoke_s9n2_ego_seed0`, invalid):**
+  validation MSE was 0.0364 at every epoch, equal to predicting an all-black
+  image (0.0366) and worse than the mean image (0.0233). The cause is that
+  a sigmoid decoder on mostly-black frames collapses. The fix is a linear
+  decoder predicting the residual from the mean training image. A guard
+  now raises if validation FVU > 0.9, and a regression test covers sparse
+  images. After the fix, egocentric FVU = 0.0011. The first top-down run
+  (`smoke_s9n2_top_seed0`) used the old decoder and was stopped. Both invalid
+  run directories are left in `outputs/`, not deleted; the corrected runs
+  are named `*_v2`.
+
+**Smoke experiment results**
+
+Setup and caveats:
+- Runs: `smoke_s9n2_{ego,top}_seed0_v2`, S9N2, mixed data at 20k/4k/4k
+  transitions.
+- **One training seed and one model per observation mode.** These are
+  pipeline and feasibility observations, *not* findings.
+- 20 held-out-layout episodes, paired across horizons, mean ± SEM over
+  episodes.
+- Code version: commit dda9d0a plus uncommitted changes; the run metadata
+  records dirty = True.
+
+Encoder and prediction:
+- **Encoder:** validation FVU 0.0011 (egocentric), 0.0065 (top-down).
+- **Prediction (model/copy MSE ratio, H = 1, 2, 4, 6, 8):**
+  - top-down: 0.38, 0.58, **1.32**, 1.81, **3.69**. Compounding error
+    exceeds the "nothing changes" baseline by H = 4.
+  - egocentric: 0.22, 0.39, 0.51, 0.53, 0.66. Better than copy throughout,
+    but absolute MSE ≈ 1 (one feature std) at H ≥ 6.
+- The dynamics model's best epoch was the last, so it is undertrained.
+- **Value head:** validation RMSE ≈ 0.05 (egocentric) and 0.065
+  (top-down), versus ≈ 0.0165 for one wasted step. Terminal-value errors
+  are about 3× the action gap.
+
+Closed-loop success, learned model vs. perfect-dynamics control (same MPC,
+heads, and episodes):
+
+| H | ego learned | ego perfect dyn. | top learned | top perfect dyn. |
+|---|---|---|---|---|
+| 1 | 0.05 | 0.15 ± 0.08 | 0.00 | 0.05 ± 0.05 |
+| 2 | 0.10 | 0.25 ± 0.10 | 0.00 | 0.10 ± 0.07 |
+| 4 | 0.00 | 0.25 ± 0.10 | 0.00 | 0.10 ± 0.07 |
+| 6 | 0.00 | 0.50 ± 0.11 | 0.00 | 0.20 ± 0.09 |
+| 8 | 0.00 | 0.55 ± 0.11 | 0.00 | 0.35 ± 0.11 |
+
+Observations to test with more seeds:
+- **(a)** With perfect dynamics, longer horizons help. With the learned
+  model they do not.
+- **(b)** The exploitation gap J_model(c*) − J_sim_latent(c*) grows with
+  H: top-down 0.03 → 0.63 (H = 2 → 8), egocentric −0.01 → 0.40. The mean
+  bias over all candidates stays ≈ 0 (top-down). This is consistent with
+  the planner selecting sequences whose scores the model overestimates, a
+  selection effect that grows with |C| = 3^H.
+- **(c)** Learned-model top-action agreement with Q* is 0.23–0.53, near
+  chance for three actions. Perfect-dynamics agreement is 0.65–0.88 for
+  H ≥ 2.
+- **(d)** Even perfect dynamics succeed in only ≤ 55% of episodes. The
+  shared value head is a second bottleneck that caps every model's
+  decision quality and must be improved before dynamics comparisons are
+  informative.
+- **(e)** Perfect-dynamics success is higher egocentric than top-down. This
+  is unexpected and single-seed. Note that the egocentric control is
+  clairvoyant.
+
+**Next milestone (6), in order:**
+0. **Fix the objective bottleneck first.** Improve the value head (more
+   expert coverage, convergence, capacity), and add an *oracle-value
+   ablation*: V* of the nearest pose in latent space. Train dynamics to
+   convergence. Without this, dynamics differences are masked.
+1. **Observation-constrained reference agent:** a perfect egocentric mapper
+   with optimistic shortest paths. Stratify all step metrics by goal
+   visibility and by whether the information is sufficient.
+2. **Linear probes** (evaluation only, privileged labels): agent direction,
+   relative goal position, wall in front, V*. Run them for the AE features
+   and, after validation, frozen DINOv2.
+3. **History-based dynamics** (k = 4 frames + actions, matched capacity) and
+   history-conditioned heads, for experiment 4.
+4. **Multi-seed (≥ 5) runs** for experiments 1–3 with controlled variants
+   (rollout-loss K ∈ {1, 4}, data conditions), and the pre-registered
+   iso-error test (spec §9).

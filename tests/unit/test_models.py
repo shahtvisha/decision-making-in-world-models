@@ -23,7 +23,7 @@ def test_preprocess_images_rejects_bad_input():
 
 def test_dinov2_encoder_is_explicitly_unimplemented():
     with pytest.raises(NotImplementedError):
-        build_encoder({"encoder": {"name": "dinov2"}})
+        build_encoder({"encoder": {"name": "dinov2"}}, image_size=(56, 56))
 
 
 @pytest.mark.parametrize("residual", [True, False])

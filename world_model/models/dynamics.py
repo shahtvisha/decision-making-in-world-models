@@ -31,6 +31,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
+from world_model.models.mlp import build_mlp
 from world_model.utils.config import require
 
 
@@ -62,13 +63,7 @@ class MLPDynamics(nn.Module):
         self.feature_dim = feature_dim
         self.num_actions = num_actions
         self.predict_residual = predict_residual
-        layers: list[nn.Module] = []
-        in_dim = feature_dim + num_actions
-        for width in hidden_dims:
-            layers += [nn.Linear(in_dim, width), nn.ReLU()]
-            in_dim = width
-        layers.append(nn.Linear(in_dim, feature_dim))
-        self.net = nn.Sequential(*layers)
+        self.net = build_mlp(feature_dim + num_actions, hidden_dims, feature_dim)
 
     def forward(self, z: torch.Tensor, actions: torch.Tensor) -> torch.Tensor:
         """z: (B, D) float, actions: (B,) int64 -> (B, D)."""

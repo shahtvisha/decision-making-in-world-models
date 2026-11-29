@@ -19,7 +19,7 @@ from world_model.envs.privileged import Simulator
 
 
 class Agent(Protocol):
-    def reset(self, goal_observation: np.ndarray) -> None: ...
+    def reset(self, goal_observation: np.ndarray | None) -> None: ...
 
     def act(self, observation: np.ndarray) -> int: ...
 
@@ -65,12 +65,17 @@ def run_episode(
     max_steps: int,
     step_metrics: StepMetricsFn | None = None,
     metadata: dict[str, Any] | None = None,
+    goal_image: bool = False,
 ) -> EpisodeRecord:
-    """Run one closed-loop episode and record outcome metrics."""
+    """Run one closed-loop episode and record outcome metrics.
+
+    `goal_image=True` hands the agent `sim.goal_observation()`. That is needed
+    only for goal-image objectives; task-reward agents receive None.
+    """
     if max_steps < 1:
         raise ValueError(f"max_steps must be >= 1, got {max_steps}")
     sim.reset(env_seed)
-    agent.reset(np.array(sim.goal_observation(), copy=True))
+    agent.reset(np.array(sim.goal_observation(), copy=True) if goal_image else None)
     total_reward = 0.0
     records: list[dict[str, float]] | None = [] if step_metrics is not None else None
     terminated = truncated = False
@@ -101,12 +106,3 @@ def run_episode(
         metadata=dict(metadata or {}),
     )
 
-
-def run_planning_evaluation(config: dict[str, Any]) -> None:
-    """Entry point for scripts/evaluate_planning.py. Not implemented yet: it
-    needs an environment adapter, a trained model, and the oracle and
-    terminal-value conventions to be decided."""
-    raise NotImplementedError(
-        "Planning evaluation is not implemented yet: environment adapter, trained model, "
-        "and oracle/terminal-value conventions are undecided. See research_log.md."
-    )

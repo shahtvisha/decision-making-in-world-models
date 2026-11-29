@@ -78,7 +78,7 @@ class PlanResult:
 
 def plan(
     z0: torch.Tensor,
-    z_goal: torch.Tensor,
+    z_goal: torch.Tensor | None,
     predict: PredictFn,
     candidates: torch.Tensor,
     objective: Objective,
@@ -86,7 +86,7 @@ def plan(
     """Score every candidate under the learned model and pick the best.
 
     Args:
-        z0: (*F) current latent. z_goal: (*F) goal latent.
+        z0: (*F) current latent. z_goal: (*F) goal latent, or None for goal-free objectives.
         predict: (N, *F), (N, H) -> (N, H, *F), e.g. `WorldModel.predict`.
         candidates: (N, H) int64.
         objective: see `planning.objectives`.
@@ -95,13 +95,13 @@ def plan(
         ValueError: if any score is NaN or infinite. A NaN would make the
         argmax meaningless without any visible error.
     """
-    if z0.shape != z_goal.shape:
+    if z_goal is not None and z0.shape != z_goal.shape:
         raise ValueError(f"z0 {tuple(z0.shape)} and z_goal {tuple(z_goal.shape)} differ")
     num_candidates = candidates.shape[0]
     z_batch = z0.unsqueeze(0).expand(num_candidates, *z0.shape)
     with torch.no_grad():  # exhaustive search needs no gradients
         predicted = predict(z_batch, candidates.to(z0.device))
-        scores = objective(predicted, z_goal)
+        scores = objective(z0, predicted, candidates.to(z0.device), z_goal)
     if scores.shape != (num_candidates,):
         raise ValueError(f"objective returned shape {tuple(scores.shape)}, expected ({num_candidates},)")
     if not torch.isfinite(scores).all():
@@ -153,6 +153,7 @@ class MPCAgent:
         self.candidates = candidates.to(device)
         self.device = torch.device(device)
         self._z_goal: torch.Tensor | None = None
+        self._started = False
         self.last_plan: PlanResult | None = None
 
     def _encode(self, observation: np.ndarray) -> torch.Tensor:
@@ -160,13 +161,15 @@ class MPCAgent:
         with torch.no_grad():
             return self.world_model.encode(batch)[0]
 
-    def reset(self, goal_observation: np.ndarray) -> None:
-        self._z_goal = self._encode(goal_observation)
+    def reset(self, goal_observation: np.ndarray | None = None) -> None:
+        """Start an episode. `goal_observation` is only needed by goal-image objectives."""
+        self._z_goal = None if goal_observation is None else self._encode(goal_observation)
         self.last_plan = None
+        self._started = True
 
     def act(self, observation: np.ndarray) -> int:
-        if self._z_goal is None:
-            raise RuntimeError("call reset(goal_observation) before act()")
+        if not self._started:
+            raise RuntimeError("call reset() before act()")
         self.last_plan = plan(
             self._encode(observation), self._z_goal, self.world_model.predict, self.candidates, self.objective
         )

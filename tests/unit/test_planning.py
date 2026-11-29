@@ -28,15 +28,19 @@ def test_terminal_objective_uses_only_last_step():
         [[9.0, 9.0], [1.0, 0.0]],   # far at step 1, at goal at step 2 -> score 0
         [[1.0, 0.0], [0.0, 2.0]],   # at goal at step 1, then ||(-1, 2)||^2 = 5
     ])
-    torch.testing.assert_close(negative_terminal_squared_distance(predicted, goal), torch.tensor([0.0, -5.0]))
+    scores = negative_terminal_squared_distance(None, predicted, None, goal)
+    torch.testing.assert_close(scores, torch.tensor([0.0, -5.0]))
 
 
 def test_terminal_objective_supports_token_features_and_checks_shapes():
     predicted = torch.ones(2, 3, 4, 5)  # (N, H, tokens, dim)
     goal = torch.zeros(4, 5)
-    torch.testing.assert_close(negative_terminal_squared_distance(predicted, goal), torch.tensor([-20.0, -20.0]))
+    scores = negative_terminal_squared_distance(None, predicted, None, goal)
+    torch.testing.assert_close(scores, torch.tensor([-20.0, -20.0]))
     with pytest.raises(ValueError):
-        negative_terminal_squared_distance(predicted, torch.zeros(5))
+        negative_terminal_squared_distance(None, predicted, None, torch.zeros(5))
+    with pytest.raises(ValueError, match="goal image"):
+        negative_terminal_squared_distance(None, predicted, None, None)
 
 
 def test_build_objective_rejects_unknown_names():
@@ -77,4 +81,4 @@ def test_plan_rejects_non_finite_scores():
     candidates = enumerate_action_sequences([0, 1], horizon=1, max_candidates=10)
     with pytest.raises(ValueError, match="non-finite"):
         plan(torch.tensor([0.0]), torch.tensor([0.0]), _additive_predict, candidates,
-             lambda p, g: torch.tensor([0.0, float("nan")]))
+             lambda z, p, a, g: torch.tensor([0.0, float("nan")]))

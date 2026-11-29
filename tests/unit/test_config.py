@@ -11,7 +11,7 @@ from world_model.utils.config import (
 )
 
 EXPECTED_SECTIONS = {
-    "environment", "encoder", "dynamics", "data", "training",
+    "environment", "task", "encoder", "dynamics", "heads", "data", "training",
     "planning", "evaluation", "reproducibility", "logging",
 }
 
@@ -52,7 +52,7 @@ def test_load_config_applies_experiment_then_cli(tmp_path):
 
 def test_require_rejects_unset_placeholders():
     config = load_config()
-    with pytest.raises(ValueError, match="reproducibility.seed"):
-        require(config, "reproducibility.seed")
+    with pytest.raises(ValueError, match="data.dataset_id"):
+        require(config, "data.dataset_id")
     with pytest.raises(KeyError):
         get(config, "planning.nonexistent")

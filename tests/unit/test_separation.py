@@ -45,8 +45,8 @@ def test_agent_side_never_imports_privileged_code(target):
         assert not bad, f"{path.relative_to(PACKAGE)} imports {bad}"
 
 
-def test_agent_step_exposes_no_reward_or_state():
-    assert {f.name for f in dataclasses.fields(AgentStep)} == {"observation", "terminated", "truncated"}
+def test_agent_step_exposes_no_simulator_state():
+    assert {f.name for f in dataclasses.fields(AgentStep)} == {"observation", "reward", "terminated", "truncated"}
     public = {name for name in dir(AgentEnv) if not name.startswith("_")}
     assert public == {"num_actions", "reset", "step"}
 

@@ -14,8 +14,6 @@ agree on.
 
 from __future__ import annotations
 
-from typing import Any
-
 import torch
 import torch.nn.functional as F
 
@@ -49,11 +47,3 @@ def per_horizon_cosine_distance(predicted: torch.Tensor, target: torch.Tensor, e
     cos = F.cosine_similarity(predicted.flatten(start_dim=2), target.flatten(start_dim=2), dim=2, eps=eps)
     return (1.0 - cos).mean(dim=0)
 
-
-def run_prediction_evaluation(config: dict[str, Any]) -> None:
-    """Entry point for scripts/evaluate_prediction.py. Not implemented yet:
-    it needs a trained checkpoint, a held-out split, and an encoder."""
-    raise NotImplementedError(
-        "Prediction evaluation is not implemented yet: requires a trained model, "
-        "an encoder, and a held-out split. See research_log.md."
-    )

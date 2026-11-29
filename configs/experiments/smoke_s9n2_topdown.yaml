@@ -1,0 +1,11 @@
+# Debugging counterpart of smoke_s9n2_egocentric with fully observed top-down images.
+environment:
+  name: MiniGrid-SimpleCrossingS9N2-v0
+  observation_mode: topdown
+data:
+  dataset_id: s9n2_top_mixed_v1
+  condition: mixed
+logging:
+  run_name: smoke_s9n2_top_seed0_v2
+evaluation:
+  num_eval_episodes: 20

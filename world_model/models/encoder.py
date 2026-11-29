@@ -11,6 +11,13 @@ Contract every encoder module must satisfy
 - The encoder is independent of the dynamics model. For the initial
   baseline it is frozen (see `freeze_module` and `WorldModel`).
 
+Implemented: `ConvEncoder`, a small CNN trained as an autoencoder (with
+`ConvDecoder`, which reconstructs the residual from the mean training image)
+and then frozen. Reconstruction is the training signal
+because a latent-prediction loss alone admits the collapsed solution
+z = const. Its outputs are standardized with train-split statistics, so
+feature MSE is in units of per-dimension standard deviation.
+
 Not yet implemented: the DINOv2 encoder. These choices are open and must be
 recorded in research_log.md before implementing it:
   * model variant (ViT-S/B/L/g) and the source of the weights;
@@ -68,13 +75,84 @@ def freeze_module(module: nn.Module) -> nn.Module:
     return module.eval()
 
 
-def build_encoder(config: dict[str, Any]) -> nn.Module:
+class ConvEncoder(nn.Module):
+    """phi: (B, H, W, 3) uint8 -> (B, latent_dim) standardized features.
+
+    Stride-2 4x4 convolutions halve the resolution exactly, so H and W must
+    be divisible by 2 ** len(channels).
+    """
+
+    def __init__(self, image_size: tuple[int, int], channels: Sequence[int], latent_dim: int) -> None:
+        super().__init__()
+        height, width = image_size
+        factor = 2 ** len(channels)
+        if height % factor or width % factor:
+            raise ValueError(f"image size {image_size} not divisible by {factor}")
+        layers: list[nn.Module] = []
+        in_channels = 3
+        for out_channels in channels:
+            layers += [nn.Conv2d(in_channels, out_channels, 4, stride=2, padding=1), nn.ReLU()]
+            in_channels = out_channels
+        self.conv = nn.Sequential(*layers)
+        self.grid_shape = (in_channels, height // factor, width // factor)
+        self.fc = nn.Linear(in_channels * (height // factor) * (width // factor), latent_dim)
+        self.image_size = (height, width)
+        self.feature_shape = (latent_dim,)
+        self.register_buffer("feature_mean", torch.zeros(latent_dim))
+        self.register_buffer("feature_std", torch.ones(latent_dim))
+
+    def raw_features(self, images: torch.Tensor) -> torch.Tensor:
+        """Unstandardized latent (used during autoencoder training)."""
+        if tuple(images.shape[1:3]) != self.image_size:
+            raise ValueError(f"expected images of size {self.image_size}, got {tuple(images.shape[1:3])}")
+        x = preprocess_images(images, mean=[0.0, 0.0, 0.0], std=[1.0, 1.0, 1.0])  # scale to [0, 1]
+        return self.fc(self.conv(x).flatten(start_dim=1))
+
+    def forward(self, images: torch.Tensor) -> torch.Tensor:
+        return (self.raw_features(images) - self.feature_mean) / self.feature_std
+
+    def set_standardization(self, mean: torch.Tensor, std: torch.Tensor, min_std: float = 1e-6) -> None:
+        """Fix the feature standardization (train-split statistics). Dims with
+        std below `min_std` keep std = min_std rather than dividing by ~0."""
+        self.feature_mean.copy_(mean)
+        self.feature_std.copy_(std.clamp_min(min_std))
+
+
+class ConvDecoder(nn.Module):
+    """Mirror of ConvEncoder: (B, latent_dim) raw latent -> (B, 3, H, W) pixel *residual*.
+
+    It predicts x - mean_image with a linear output, without a sigmoid.
+    Egocentric frames are mostly black, and a sigmoid decoder trained on raw
+    pixels collapsed to an all-black output (2026-11-28 smoke run: validation
+    MSE equal to that of predicting zeros). With residual targets, the
+    mean-image baseline is the zero output instead of an attractor.
+    """
+
+    def __init__(self, encoder: ConvEncoder, channels: Sequence[int]) -> None:
+        super().__init__()
+        self.grid_shape = encoder.grid_shape
+        self.fc = nn.Linear(encoder.feature_shape[0], int(torch.tensor(self.grid_shape).prod()))
+        layers: list[nn.Module] = []
+        reversed_channels = list(channels)[::-1] + [3]
+        for i in range(len(channels)):
+            layers.append(nn.ConvTranspose2d(reversed_channels[i], reversed_channels[i + 1], 4, stride=2, padding=1))
+            if i < len(channels) - 1:
+                layers.append(nn.ReLU())
+        self.deconv = nn.Sequential(*layers)
+
+    def forward(self, z: torch.Tensor) -> torch.Tensor:
+        return self.deconv(self.fc(z).view(-1, *self.grid_shape))
+
+
+def build_encoder(config: dict[str, Any], image_size: tuple[int, int]) -> nn.Module:
     """Construct the encoder named by `encoder.name`.
 
     Raises NotImplementedError for DINOv2 until its open choices (see the
     module docstring) are decided.
     """
     name = require(config, "encoder.name")
+    if name == "conv_ae":
+        return ConvEncoder(image_size, require(config, "encoder.channels"), int(require(config, "encoder.latent_dim")))
     if name == "dinov2":
         raise NotImplementedError(
             "DINOv2 encoder not implemented yet: variant, representation (CLS vs patch tokens), "

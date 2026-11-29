@@ -1,0 +1,12 @@
+# First small end-to-end experiment (milestone 5). One encoder, one dynamics
+# model, one training seed: a pipeline/feasibility check, NOT a result.
+environment:
+  name: MiniGrid-SimpleCrossingS9N2-v0
+  observation_mode: egocentric
+data:
+  dataset_id: s9n2_ego_mixed_v1
+  condition: mixed
+logging:
+  run_name: smoke_s9n2_ego_seed0_v2
+evaluation:
+  num_eval_episodes: 20

@@ -4,11 +4,15 @@
 
 ## Research overview
 
-World models are usually judged by how well they predict future
-observations. A prediction error matters for control, though, only when it
-changes which action the agent selects. This project asks whether
-decision-level measures of world-model error predict sequential-planning
-failures better than conventional visual prediction metrics.
+**Research question.** How do errors in vision-based world-model
+predictions affect sequential decision quality, particularly as the planning
+horizon increases, in partially observed environments?
+
+The aim is not the most accurate predictor. It is to find out whether
+predictions support good decisions, how errors propagate through imagined
+trajectories, and when longer-horizon planning helps or hurts. The full
+protocol and literature positioning are in
+[`docs/research_specification.md`](docs/research_specification.md).
 
 **Hypotheses.**
 1. Models with comparable feature-prediction error can differ in their
@@ -16,14 +20,16 @@ failures better than conventional visual prediction metrics.
 2. Action-ranking errors are associated with greater cumulative regret and
    lower task success, particularly as planning horizons increase.
 
-**Setup (from the proposal).**
-- An image-based, discrete-action environment, likely a MiniGrid-style maze.
-- A frozen pretrained visual encoder phi (initially DINOv2), and a
-  lightweight action-conditioned latent dynamics model
-  z_hat_{t+1} = f(z_t, a_t).
-- Receding-horizon MPC toward a goal image.
-- The agent sees only images. Simulator state is used only by evaluation and
-  oracle components.
+**Setup.**
+- MiniGrid SimpleCrossing with egocentric, partially observed RGB (primary),
+  and top-down RGB for debugging; actions left, right, forward.
+- A frozen conv-autoencoder encoder (DINOv2 later, after validation).
+- A lightweight latent dynamics model z_hat_{t+1} = f(z_t, a_t); history
+  models are the next milestone.
+- Exhaustive receding-horizon MPC on a shared task objective (goal reward,
+  step cost, discount, learned termination/value heads).
+- The agent sees images and rewards only. Simulator state is used only by
+  evaluation, oracles, and the data-collection expert.
 
 The model is evaluated at three levels:
 - feature-prediction error
@@ -35,20 +41,21 @@ seeds. A decision-aware planning intervention is a secondary, optional goal.
 
 ## Current status
 
-**Architecture and foundational interfaces are in place. No experiments
-yet.** The following are implemented and tested on synthetic inputs and a toy
-gridworld:
-- the metrics and oracle machinery
-- exhaustive MPC
-- the data containers and splits
-- the config system
+**MiniGrid pipeline implemented end to end; first smoke experiments run.**
+The following are implemented and tested:
+- the MiniGrid adapter, with exact oracles validated against the simulator
+- layout-disjoint data collection
+- conv-AE encoder, dynamics, and head training
+- per-horizon prediction evaluation
+- closed-loop planning evaluation with the full decision decomposition
 
-These are **not implemented** and raise `NotImplementedError` (see
-`research_log.md` for the open decisions):
-- the MiniGrid adapter
-- the DINOv2 encoder
-- the training loop
-- the config-driven entry points
+**Not implemented yet:**
+- history-based dynamics
+- the observation-constrained reference agent
+- representation probes
+- DINOv2
+
+See `research_log.md` for the current status and results.
 
 ## Repository structure
 
@@ -59,12 +66,14 @@ experiments/         per-experiment documentation and result summaries
 scripts/             thin CLI entry points (collect, train, evaluate)
 tests/               unit/ and integration/ tests; toy_env.py test simulator
 world_model/
-├── envs/            interface.py (agent-facing) | privileged.py (simulator contract, evaluation only)
-├── models/          encoder.py (phi) | dynamics.py (f, rollout) | world_model.py (composition)
-├── planning/        mpc.py (enumeration, plan, MPCAgent) | objectives.py (goal-conditioned scores)
-├── data/            trajectory.py (container, .npz I/O) | dataset.py (group splits, windows) | collection.py
-├── training/        train_dynamics.py (contract only)
-├── evaluation/      prediction | ranking | oracle | regret | rollout (closed-loop harness)
+├── envs/            interface.py (agent-facing) | privileged.py (simulator contract)
+│                    minigrid.py (adapter, PoseGraph exact oracle, expert, layout splits; privileged)
+├── models/          encoder.py (ConvEncoder/Decoder) | dynamics.py (MLP, rollout) | heads.py | world_model.py
+├── planning/        mpc.py (enumeration, plan, MPCAgent) | objectives.py (TaskObjective, goal distance)
+├── data/            trajectory.py (.npz I/O) | dataset.py (group splits, windows) | collection.py (budgeted)
+├── training/        loop | train_encoder | train_dynamics | train_heads | run (orchestration, reload)
+├── evaluation/      prediction | ranking | oracle | regret | rollout (harness)
+│                    prediction_experiment | planning_experiment (DecisionProbe)
 └── utils/           config | reproducibility | checkpoint | logging
 ```
 
@@ -103,15 +112,16 @@ The two oracles are never treated as interchangeable.
 
 ## Environment setup
 
-Requires Python >= 3.11.
+Requires Python >= 3.11. Use a project-local virtual environment, which
+leaves any system or ROS conda environment untouched:
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python -m pytest
+uv venv .venv --python 3.12          # or: python3 -m venv .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -m pytest           # add -m "not slow" to skip the end-to-end test
 ```
 
-No MiniGrid or DINOv2 dependency has been added yet.
+`requirements.lock.txt` records the exact versions used for reported runs.
 
 ## Usage
 
@@ -126,8 +136,9 @@ python -m scripts.evaluate_prediction --experiment configs/experiments/<name>.ya
 python -m scripts.evaluate_planning   --experiment configs/experiments/<name>.yaml
 ```
 
-All four currently stop with `NotImplementedError`, which states what is
-missing.
+Example: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
+`data/<dataset_id>/`, and models, features, and metrics go to
+`outputs/<run_name>/`.
 
 ## Reproducibility
 

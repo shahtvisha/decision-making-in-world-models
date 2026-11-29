@@ -111,8 +111,8 @@ def test_sim_latent_scores_equal_model_scores_under_perfect_dynamics(sim):
     z0 = encoder(torch.as_tensor(sim.observe())[None]).expand(n, -1)
     predicted = rollout(TrueGridDynamics(sim), z0, candidates)
     torch.testing.assert_close(predicted, true_latents)
-    torch.testing.assert_close(negative_terminal_squared_distance(predicted, goal),
-                               negative_terminal_squared_distance(true_latents, goal))
+    torch.testing.assert_close(negative_terminal_squared_distance(None, predicted, None, goal),
+                               negative_terminal_squared_distance(None, true_latents, None, goal))
 
 
 def test_simulate_observations_pads_after_termination():

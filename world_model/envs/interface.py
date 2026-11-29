@@ -1,9 +1,13 @@
 """Agent-facing environment interface.
 
-The agent receives only images, termination flags, and the size of the
-action space. It never receives rewards, simulator state, or success flags.
-`AgentEnv` enforces this by wrapping a privileged simulator and exposing
-nothing else.
+The agent receives images, the task reward, termination flags, and the size
+of the action space. It never receives simulator state (pose, layout),
+success flags, or oracle values. `AgentEnv` enforces this by wrapping a
+privileged simulator and exposing nothing else.
+
+The reward is agent-visible on purpose. It is ordinary RL feedback, which the
+agent needs to learn reward/termination and value models for the shared
+task objective. (Decision of 2026-11-28; see research_log.md.)
 """
 
 from __future__ import annotations
@@ -22,6 +26,7 @@ class AgentStep:
     """What the agent observes after one action."""
 
     observation: np.ndarray  # (H, W, C) uint8
+    reward: float
     terminated: bool
     truncated: bool
 
@@ -43,12 +48,13 @@ class AgentEnv:
         return np.array(self._simulator.observe(), copy=True)
 
     def step(self, action: int) -> AgentStep:
-        """Apply `action`. The reward is deliberately discarded."""
+        """Apply `action`."""
         if not 0 <= action < self.num_actions:
             raise ValueError(f"action {action} outside [0, {self.num_actions})")
-        _reward, terminated, truncated = self._simulator.step(action)
+        reward, terminated, truncated = self._simulator.step(action)
         return AgentStep(
             observation=np.array(self._simulator.observe(), copy=True),
+            reward=float(reward),
             terminated=bool(terminated),
             truncated=bool(truncated),
         )

@@ -30,7 +30,7 @@ def _distance_objective(sim: GridSim):
     distance = torch.tensor([sim.distance[(r, c)] for r in range(sim.size) for c in range(sim.size)],
                             dtype=torch.float32)
 
-    def objective(predicted, _goal):
+    def objective(_z_start, predicted, _actions, _goal):
         return -distance[predicted.argmax(dim=2)].sum(dim=1)
 
     return objective
@@ -63,7 +63,7 @@ class _RecordingAgent:
 def test_agent_receives_only_image_copies():
     sim = GridSim(size=3, start=(0, 0))
     agent = _RecordingAgent()
-    record = run_episode(sim, agent, env_seed=0, max_steps=3)
+    record = run_episode(sim, agent, env_seed=0, max_steps=3, goal_image=True)
     assert all(isinstance(x, np.ndarray) and x.shape == (3, 3, 3) and x.dtype == np.uint8 for x in agent.inputs)
     assert record.length == 3 and record.truncated and not record.success
     assert np.isnan(record.cumulative_regret)
@@ -97,7 +97,7 @@ def test_terminal_latent_objective_can_fail_even_with_perfect_dynamics():
 
     def run(discount):
         agent = MPCAgent(_perfect_world_model(sim), negative_terminal_squared_distance, candidates)
-        return run_episode(sim, agent, env_seed=0, max_steps=20, step_metrics=_q_regret(4, discount))
+        return run_episode(sim, agent, env_seed=0, max_steps=20, step_metrics=_q_regret(4, discount), goal_image=True)
 
     undiscounted, discounted = run(1.0), run(0.9)
     assert not undiscounted.success and not discounted.success
@@ -108,8 +108,9 @@ def test_terminal_latent_objective_can_fail_even_with_perfect_dynamics():
 def test_collection_is_reproducible_and_consistent():
     def collect(seed):
         sim = GridSim(size=4)
-        policy = uniform_random_policy([0, 1, 2, 3], np.random.default_rng(seed))
-        return collect_trajectory(AgentEnv(sim), policy, env_seed=seed, episode_id=0, max_steps=15)
+        rng = np.random.default_rng(seed)
+        return collect_trajectory(AgentEnv(sim), lambda: uniform_random_policy([0, 1, 2, 3], rng),
+                                  env_seed=seed, episode_id=0, max_steps=15, behavior="random")
 
     first, again = collect(3), collect(3)
     np.testing.assert_array_equal(first.observations, again.observations)

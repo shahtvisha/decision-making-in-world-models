@@ -7,14 +7,17 @@ from world_model.data.trajectory import Trajectory, load_trajectories, save_traj
 
 def _trajectory(steps: int, episode_id: int, env_seed: int) -> Trajectory:
     observations = np.arange((steps + 1) * 2, dtype=np.uint8).reshape(steps + 1, 2) + 10 * episode_id
-    return Trajectory(observations, np.arange(steps, dtype=np.int64) % 3, episode_id, env_seed, True, False)
+    actions = np.arange(steps, dtype=np.int64) % 3
+    return Trajectory(observations, actions, -0.01 * np.ones(steps), episode_id, env_seed, True, False, "random")
 
 
 def test_trajectory_validates_lengths():
     with pytest.raises(ValueError):
-        Trajectory(np.zeros((3, 2)), np.zeros(3, dtype=np.int64), 0, 0, False, False)
+        Trajectory(np.zeros((3, 2)), np.zeros(3, dtype=np.int64), np.zeros(3), 0, 0, False, False)
     with pytest.raises(ValueError):
-        Trajectory(np.zeros((3, 2)), np.zeros(2), 0, 0, False, False)  # float actions
+        Trajectory(np.zeros((3, 2)), np.zeros(2), np.zeros(2), 0, 0, False, False)  # float actions
+    with pytest.raises(ValueError):
+        Trajectory(np.zeros((3, 2)), np.zeros(2, dtype=np.int64), np.zeros(3), 0, 0, False, False)
 
 
 def test_save_load_roundtrip(tmp_path):
@@ -26,8 +29,9 @@ def test_save_load_roundtrip(tmp_path):
     for original, restored in zip(trajectories, loaded, strict=True):
         np.testing.assert_array_equal(original.observations, restored.observations)
         np.testing.assert_array_equal(original.actions, restored.actions)
-        assert (original.episode_id, original.env_seed, original.terminated, original.truncated) == (
-            restored.episode_id, restored.env_seed, restored.terminated, restored.truncated)
+        np.testing.assert_array_equal(original.rewards, restored.rewards)
+        assert (original.episode_id, original.env_seed, original.terminated, original.truncated, original.behavior) == (
+            restored.episode_id, restored.env_seed, restored.terminated, restored.truncated, restored.behavior)
 
 
 def test_window_dataset_never_crosses_episodes():

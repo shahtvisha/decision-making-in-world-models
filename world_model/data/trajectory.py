@@ -1,7 +1,9 @@
 """Trajectory container and .npz serialization.
 
-A trajectory of T steps stores T+1 observations o_0..o_T and T actions
-a_0..a_{T-1}, so the transition at step t is (o_t, a_t, o_{t+1}). Storing
+A trajectory of T steps stores T+1 observations o_0..o_T, T actions
+a_0..a_{T-1}, and T rewards r_0..r_{T-1}, so the transition at step t is
+(o_t, a_t, r_t, o_{t+1}). Rewards are agent-visible task feedback;
+privileged annotations (poses, oracle values) are never stored here. Storing
 whole episodes, rather than independent transition pairs, keeps multi-step
 windows available for multi-step training and evaluation.
 
@@ -32,14 +34,18 @@ class Trajectory:
 
     observations: np.ndarray  # (T+1, *obs_shape)
     actions: np.ndarray  # (T,) int64
+    rewards: np.ndarray  # (T,) float64
     episode_id: int
     env_seed: int
     terminated: bool
     truncated: bool
+    behavior: str = "unknown"  # behavior policy that generated the episode, e.g. "random", "expert"
 
     def __post_init__(self) -> None:
         if self.actions.ndim != 1 or not np.issubdtype(self.actions.dtype, np.integer):
             raise ValueError(f"actions must be a 1-D integer array, got {self.actions.dtype} {self.actions.shape}")
+        if self.rewards.shape != self.actions.shape:
+            raise ValueError(f"need one reward per action, got {self.rewards.shape} and {self.actions.shape}")
         if self.observations.shape[0] != self.actions.shape[0] + 1:
             raise ValueError(
                 f"need T+1 observations for T actions, got {self.observations.shape[0]} and {self.actions.shape[0]}"
@@ -72,6 +78,8 @@ def save_trajectories(
         path,
         observations=np.concatenate([t.observations for t in trajectories]),
         actions=np.concatenate([t.actions.astype(np.int64) for t in trajectories]),
+        rewards=np.concatenate([t.rewards.astype(np.float64) for t in trajectories]),
+        behaviors=np.array([t.behavior for t in trajectories]),
         num_steps=np.array([t.num_steps for t in trajectories], dtype=np.int64),
         episode_ids=np.array([t.episode_id for t in trajectories], dtype=np.int64),
         env_seeds=np.array([t.env_seed for t in trajectories], dtype=np.int64),
@@ -84,7 +92,7 @@ def save_trajectories(
 def load_trajectories(path: str | Path) -> tuple[list[Trajectory], dict[str, Any]]:
     """Inverse of `save_trajectories`. Returns (trajectories, metadata)."""
     with np.load(path, allow_pickle=False) as data:
-        observations, actions = data["observations"], data["actions"]
+        observations, actions, rewards = data["observations"], data["actions"], data["rewards"]
         num_steps = data["num_steps"]
         trajectories = []
         obs_start = act_start = 0
@@ -94,10 +102,12 @@ def load_trajectories(path: str | Path) -> tuple[list[Trajectory], dict[str, Any
                 Trajectory(
                     observations=observations[obs_start : obs_start + steps + 1],
                     actions=actions[act_start : act_start + steps],
+                    rewards=rewards[act_start : act_start + steps],
                     episode_id=int(data["episode_ids"][i]),
                     env_seed=int(data["env_seeds"][i]),
                     terminated=bool(data["terminated"][i]),
                     truncated=bool(data["truncated"][i]),
+                    behavior=str(data["behaviors"][i]),
                 )
             )
             obs_start += steps + 1
