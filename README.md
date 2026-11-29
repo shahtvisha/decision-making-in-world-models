@@ -192,6 +192,14 @@ python -m scripts.report_value_ranking            # -> outputs/value_ranking/{re
 python -m scripts.compare_reruns outputs/value_ranking outputs/value_ranking_rerun   # reproducibility check
 ```
 
+**Value root cause** (`docs/value_rootcause_spec.md`; needs the value-diagnostics outputs for the visited states):
+
+```bash
+python -m scripts.run_value_rootcause --experiment configs/experiments/value_rootcause_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0     # repeat for seeds 0-4
+python -m scripts.report_value_rootcause            # -> outputs/value_rootcause/{summary.json,tables.md,figures/}
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.

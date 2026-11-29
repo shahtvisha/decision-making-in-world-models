@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="MAE by steps-to-goal, SYM input (test layouts)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">MAE by steps-to-goal, SYM input (test layouts)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">EXP</text>
+<line x1="106.6" y1="32" x2="124.6" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<circle cx="115.6" cy="32" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI</title></circle>
+<text x="128.6" y="36" font-size="11" fill="var(--text-secondary)">UNI</text>
+<line x1="155.2" y1="32" x2="173.2" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<circle cx="164.2" cy="32" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE</title></circle>
+<text x="177.2" y="36" font-size="11" fill="var(--text-secondary)">DENSE</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="225.81287504419305" y2="225.81287504419305" stroke="var(--grid)"/>
+<text x="52" y="229.81287504419305" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.02</text>
+<line x1="58" x2="504" y1="175.6257500883861" y2="175.6257500883861" stroke="var(--grid)"/>
+<text x="52" y="179.6257500883861" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.04</text>
+<line x1="58" x2="504" y1="125.43862513257918" y2="125.43862513257918" stroke="var(--grid)"/>
+<text x="52" y="129.43862513257918" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.06</text>
+<line x1="58" x2="504" y1="75.25150017677223" y2="75.25150017677223" stroke="var(--grid)"/>
+<text x="52" y="79.25150017677223" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.08</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="81.47368421052632" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="104.94736842105263" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="128.42105263157896" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="151.89473684210526" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">5</text>
+<text x="175.36842105263156" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">6</text>
+<text x="198.8421052631579" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">7</text>
+<text x="222.3157894736842" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="245.78947368421052" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">9</text>
+<text x="269.2631578947368" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">10</text>
+<text x="292.7368421052631" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">11</text>
+<text x="316.2105263157895" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">12</text>
+<text x="339.6842105263158" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">13</text>
+<text x="363.15789473684214" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">14</text>
+<text x="386.6315789473684" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">15</text>
+<text x="410.10526315789474" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">16</text>
+<text x="433.57894736842104" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">17</text>
+<text x="457.0526315789474" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">18</text>
+<text x="480.52631578947364" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">19</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">20</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">steps to goal d</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">MAE of V̂</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="53.0,248.3 76.5,239.0 99.9,241.3 123.4,240.4 146.9,235.9 170.4,232.5 193.8,228.7 217.3,226.2 240.8,220.2 264.3,212.7 287.7,205.4 311.2,200.4 334.7,195.6 358.2,186.4 381.6,175.8 405.1,160.6 428.6,145.8 452.1,131.6 475.5,114.0 499.0,91.9"/>
+<line x1="53.0" x2="53.0" y1="258.23684070183606" y2="238.3676266232994" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="53.0" cy="248.30223366256772" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 1: 0.0110 [95% CI 0.0071, 0.0150], n=5 seeds</title></circle>
+<line x1="76.47368421052632" x2="76.47368421052632" y1="249.52595256751044" y2="228.39530339499552" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="76.47368421052632" cy="238.96062798125297" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 2: 0.0148 [95% CI 0.0106, 0.0190], n=5 seeds</title></circle>
+<line x1="99.94736842105263" x2="99.94736842105263" y1="252.1685128340775" y2="230.37385468858034" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="99.94736842105263" cy="241.27118376132893" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 3: 0.0138 [95% CI 0.0095, 0.0182], n=5 seeds</title></circle>
+<line x1="123.42105263157896" x2="123.42105263157896" y1="249.853838022865" y2="231.0165329997066" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="123.42105263157896" cy="240.4351855112858" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 4: 0.0142 [95% CI 0.0104, 0.0179], n=5 seeds</title></circle>
+<line x1="146.89473684210526" x2="146.89473684210526" y1="243.49275597285197" y2="228.26538356577953" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="146.89473684210526" cy="235.87906976931572" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 5: 0.0160 [95% CI 0.0130, 0.0190], n=5 seeds</title></circle>
+<line x1="170.36842105263156" x2="170.36842105263156" y1="238.49754147660744" y2="226.55123409084067" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="170.36842105263156" cy="232.52438778372405" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 6: 0.0173 [95% CI 0.0149, 0.0197], n=5 seeds</title></circle>
+<line x1="193.8421052631579" x2="193.8421052631579" y1="234.20051546475312" y2="223.11343870156242" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="193.8421052631579" cy="228.65697708315773" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 7: 0.0189 [95% CI 0.0167, 0.0211], n=5 seeds</title></circle>
+<line x1="217.3157894736842" x2="217.3157894736842" y1="230.06640969089713" y2="222.41058114238507" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="217.3157894736842" cy="226.2384954166411" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 8: 0.0198 [95% CI 0.0183, 0.0214], n=5 seeds</title></circle>
+<line x1="240.78947368421052" x2="240.78947368421052" y1="225.18192477256767" y2="215.18173694672763" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="240.78947368421052" cy="220.18183085964765" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 9: 0.0222 [95% CI 0.0203, 0.0242], n=5 seeds</title></circle>
+<line x1="264.2631578947368" x2="264.2631578947368" y1="215.5627012568592" y2="209.8896972654562" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="264.2631578947368" cy="212.72619926115772" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 10: 0.0252 [95% CI 0.0241, 0.0263], n=5 seeds</title></circle>
+<line x1="287.7368421052631" x2="287.7368421052631" y1="208.6354533338338" y2="202.16499740019722" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="287.7368421052631" cy="205.40022536701548" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 11: 0.0281 [95% CI 0.0268, 0.0294], n=5 seeds</title></circle>
+<line x1="311.2105263157895" x2="311.2105263157895" y1="206.84559715637423" y2="194.05155464822576" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="311.2105263157895" cy="200.44857590229998" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 12: 0.0301 [95% CI 0.0276, 0.0327], n=5 seeds</title></circle>
+<line x1="334.6842105263158" x2="334.6842105263158" y1="201.99379265460732" y2="189.16999912089705" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="334.6842105263158" cy="195.58189588775218" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 13: 0.0320 [95% CI 0.0295, 0.0346], n=5 seeds</title></circle>
+<line x1="358.15789473684214" x2="358.15789473684214" y1="192.18784653129592" y2="180.62674503637794" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="358.15789473684214" cy="186.40729578383693" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 14: 0.0357 [95% CI 0.0334, 0.0380], n=5 seeds</title></circle>
+<line x1="381.6315789473684" x2="381.6315789473684" y1="187.68730253193735" y2="163.85839076065722" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="381.6315789473684" cy="175.7728466462973" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 15: 0.0399 [95% CI 0.0352, 0.0447], n=5 seeds</title></circle>
+<line x1="405.10526315789474" x2="405.10526315789474" y1="177.38808138730838" y2="143.78319597002428" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="405.10526315789474" cy="160.58563867866633" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 16: 0.0460 [95% CI 0.0393, 0.0527], n=5 seeds</title></circle>
+<line x1="428.57894736842104" x2="428.57894736842104" y1="169.0704159520273" y2="122.54423054399533" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="428.57894736842104" cy="145.8073232480113" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 17: 0.0519 [95% CI 0.0426, 0.0612], n=5 seeds</title></circle>
+<line x1="452.0526315789474" x2="452.0526315789474" y1="156.07541768942713" y2="107.11240082148183" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="452.0526315789474" cy="131.5939092554545" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 18: 0.0575 [95% CI 0.0478, 0.0673], n=5 seeds</title></circle>
+<line x1="475.52631578947364" x2="475.52631578947364" y1="144.31935878060244" y2="83.77370884001073" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="475.52631578947364" cy="114.0465338103066" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 19: 0.0645 [95% CI 0.0525, 0.0766], n=5 seeds</title></circle>
+<line x1="499.0" x2="499.0" y1="127.79047367025974" y2="56.0" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="499.0" cy="91.89523683512988" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>EXP, steps to goal d 20: 0.0734 [95% CI 0.0591, 0.0877], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="58.0,233.1 81.5,229.6 104.9,229.6 128.4,230.0 151.9,227.2 175.4,222.4 198.8,222.7 222.3,221.8 245.8,219.1 269.3,220.4 292.7,219.4 316.2,213.8 339.7,207.1 363.2,199.8 386.6,195.3 410.1,192.1 433.6,185.6 457.1,182.8 480.5,181.5 504.0,169.6"/>
+<line x1="58.0" x2="58.0" y1="249.9416072468025" y2="216.34317792516399" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="58.0" cy="233.14239258598323" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 1: 0.0171 [95% CI 0.0104, 0.0238], n=5 seeds</title></circle>
+<line x1="81.47368421052632" x2="81.47368421052632" y1="243.11212558840478" y2="216.10027207691985" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="81.47368421052632" cy="229.6061988326623" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 2: 0.0185 [95% CI 0.0131, 0.0239], n=5 seeds</title></circle>
+<line x1="104.94736842105263" x2="104.94736842105263" y1="243.28598188726102" y2="215.89428181111455" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="104.94736842105263" cy="229.5901318491878" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 3: 0.0185 [95% CI 0.0130, 0.0240], n=5 seeds</title></circle>
+<line x1="128.42105263157896" x2="128.42105263157896" y1="242.9719889925049" y2="216.98500393030167" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="128.42105263157896" cy="229.97849646140327" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 4: 0.0183 [95% CI 0.0132, 0.0235], n=5 seeds</title></circle>
+<line x1="151.89473684210526" x2="151.89473684210526" y1="242.17758522530337" y2="212.16189865625546" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="151.89473684210526" cy="227.16974194077943" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 5: 0.0195 [95% CI 0.0135, 0.0254], n=5 seeds</title></circle>
+<line x1="175.36842105263156" x2="175.36842105263156" y1="237.16630197942712" y2="207.62699053936532" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="175.36842105263156" cy="222.39664625939622" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 6: 0.0214 [95% CI 0.0155, 0.0272], n=5 seeds</title></circle>
+<line x1="198.8421052631579" x2="198.8421052631579" y1="236.0314380517961" y2="209.2721430675922" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="198.8421052631579" cy="222.65179055969418" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 7: 0.0213 [95% CI 0.0159, 0.0266], n=5 seeds</title></circle>
+<line x1="222.3157894736842" x2="222.3157894736842" y1="232.8686613130794" y2="210.6983933754943" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="222.3157894736842" cy="221.78352734428685" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 8: 0.0216 [95% CI 0.0172, 0.0260], n=5 seeds</title></circle>
+<line x1="245.78947368421052" x2="245.78947368421052" y1="227.60035447958808" y2="210.5143908567573" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="245.78947368421052" cy="219.05737266817272" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 9: 0.0227 [95% CI 0.0193, 0.0261], n=5 seeds</title></circle>
+<line x1="269.2631578947368" x2="269.2631578947368" y1="227.70315113632543" y2="213.19323652693203" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="269.2631578947368" cy="220.44819383162877" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 10: 0.0221 [95% CI 0.0192, 0.0250], n=5 seeds</title></circle>
+<line x1="292.7368421052631" x2="292.7368421052631" y1="226.5285439108144" y2="212.36278867768752" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="292.7368421052631" cy="219.44566629425094" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 11: 0.0225 [95% CI 0.0197, 0.0254], n=5 seeds</title></circle>
+<line x1="316.2105263157895" x2="316.2105263157895" y1="221.04988464603898" y2="206.5556107944655" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="316.2105263157895" cy="213.80274772025226" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 12: 0.0248 [95% CI 0.0219, 0.0277], n=5 seeds</title></circle>
+<line x1="339.6842105263158" x2="339.6842105263158" y1="216.5967126940482" y2="197.6521143923531" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="339.6842105263158" cy="207.12441354320063" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 13: 0.0274 [95% CI 0.0237, 0.0312], n=5 seeds</title></circle>
+<line x1="363.15789473684214" x2="363.15789473684214" y1="208.56169267341832" y2="191.0492255374425" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="363.15789473684214" cy="199.8054591054304" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 14: 0.0304 [95% CI 0.0269, 0.0339], n=5 seeds</title></circle>
+<line x1="386.6315789473684" x2="386.6315789473684" y1="203.07650379344824" y2="187.45547062839688" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="386.6315789473684" cy="195.26598721092253" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 15: 0.0322 [95% CI 0.0291, 0.0353], n=5 seeds</title></circle>
+<line x1="410.10526315789474" x2="410.10526315789474" y1="199.45800988222467" y2="184.6833572389629" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="410.10526315789474" cy="192.07068356059378" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 16: 0.0334 [95% CI 0.0305, 0.0364], n=5 seeds</title></circle>
+<line x1="433.57894736842104" x2="433.57894736842104" y1="192.1018853313098" y2="179.10402656996334" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="433.57894736842104" cy="185.60295595063656" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 17: 0.0360 [95% CI 0.0334, 0.0386], n=5 seeds</title></circle>
+<line x1="457.0526315789474" x2="457.0526315789474" y1="192.1690510183825" y2="173.4712816061408" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="457.0526315789474" cy="182.82016631226162" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 18: 0.0371 [95% CI 0.0334, 0.0409], n=5 seeds</title></circle>
+<line x1="480.52631578947364" x2="480.52631578947364" y1="191.6936583015978" y2="171.26631394667243" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="480.52631578947364" cy="181.4799861241351" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 19: 0.0377 [95% CI 0.0336, 0.0417], n=5 seeds</title></circle>
+<line x1="504.0" x2="504.0" y1="179.1715588152787" y2="160.1177912136078" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="504.0" cy="169.64467501444324" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>UNI, steps to goal d 20: 0.0424 [95% CI 0.0386, 0.0462], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="63.0,259.6 86.5,258.6 109.9,258.5 133.4,258.3 156.9,257.7 180.4,255.4 203.8,253.4 227.3,250.3 250.8,246.4 274.3,244.2 297.7,240.8 321.2,235.5 344.7,228.5 368.2,218.4 391.6,208.1 415.1,199.8 438.6,191.0 462.1,184.1 485.5,183.6 509.0,188.1"/>
+<line x1="63.0" x2="63.0" y1="265.5088178430567" y2="253.637700700097" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="63.0" cy="259.57325927157683" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 1: 0.0065 [95% CI 0.0042, 0.0089], n=5 seeds</title></circle>
+<line x1="86.47368421052632" x2="86.47368421052632" y1="265.11917270839484" y2="252.1447139307981" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="86.47368421052632" cy="258.6319433195965" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 2: 0.0069 [95% CI 0.0043, 0.0095], n=5 seeds</title></circle>
+<line x1="109.94736842105263" x2="109.94736842105263" y1="265.9738491869631" y2="251.03168062983326" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="109.94736842105263" cy="258.50276490839815" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 3: 0.0070 [95% CI 0.0040, 0.0100], n=5 seeds</title></circle>
+<line x1="133.42105263157896" x2="133.42105263157896" y1="265.3894719874622" y2="251.2245169207489" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="133.42105263157896" cy="258.3069944541055" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 4: 0.0071 [95% CI 0.0042, 0.0099], n=5 seeds</title></circle>
+<line x1="156.89473684210526" x2="156.89473684210526" y1="264.3728180610607" y2="250.95316396465137" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="156.89473684210526" cy="257.66299101285597" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 5: 0.0073 [95% CI 0.0046, 0.0100], n=5 seeds</title></circle>
+<line x1="180.36842105263156" x2="180.36842105263156" y1="261.1695718202721" y2="249.55766199547054" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="180.36842105263156" cy="255.36361690787132" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 6: 0.0082 [95% CI 0.0059, 0.0105], n=5 seeds</title></circle>
+<line x1="203.8421052631579" x2="203.8421052631579" y1="257.41619329938317" y2="249.44874499468588" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="203.8421052631579" cy="253.4324691470345" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 7: 0.0090 [95% CI 0.0074, 0.0106], n=5 seeds</title></circle>
+<line x1="227.3157894736842" x2="227.3157894736842" y1="253.9069913062032" y2="246.64697161251243" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="227.3157894736842" cy="250.2769814593578" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 8: 0.0103 [95% CI 0.0088, 0.0117], n=5 seeds</title></circle>
+<line x1="250.78947368421052" x2="250.78947368421052" y1="248.88805794201463" y2="243.8246149710803" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="250.78947368421052" cy="246.35633645654747" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 9: 0.0118 [95% CI 0.0108, 0.0128], n=5 seeds</title></circle>
+<line x1="274.2631578947368" x2="274.2631578947368" y1="246.0758687646585" y2="242.36351552961025" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="274.2631578947368" cy="244.21969214713437" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 10: 0.0127 [95% CI 0.0119, 0.0134], n=5 seeds</title></circle>
+<line x1="297.7368421052631" x2="297.7368421052631" y1="242.38556462157513" y2="239.3013162553191" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="297.7368421052631" cy="240.84344043844712" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 11: 0.0140 [95% CI 0.0134, 0.0146], n=5 seeds</title></circle>
+<line x1="321.2105263157895" x2="321.2105263157895" y1="238.4416401012985" y2="232.58483411752815" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="321.2105263157895" cy="235.51323710941335" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 12: 0.0161 [95% CI 0.0150, 0.0173], n=5 seeds</title></circle>
+<line x1="344.6842105263158" x2="344.6842105263158" y1="230.655612520719" y2="226.35743773733782" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="344.6842105263158" cy="228.5065251290284" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 13: 0.0189 [95% CI 0.0181, 0.0198], n=5 seeds</title></circle>
+<line x1="368.15789473684214" x2="368.15789473684214" y1="223.5351875859311" y2="213.19427250002974" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="368.15789473684214" cy="218.3647300429804" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 14: 0.0230 [95% CI 0.0209, 0.0250], n=5 seeds</title></circle>
+<line x1="391.6315789473684" x2="391.6315789473684" y1="217.07889358352588" y2="199.04675071071728" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="391.6315789473684" cy="208.06282214712158" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 15: 0.0271 [95% CI 0.0235, 0.0307], n=5 seeds</title></circle>
+<line x1="415.10526315789474" x2="415.10526315789474" y1="212.34074157339813" y2="187.20189895250167" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="415.10526315789474" cy="199.7713202629499" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 16: 0.0304 [95% CI 0.0254, 0.0354], n=5 seeds</title></circle>
+<line x1="438.57894736842104" x2="438.57894736842104" y1="205.81448277647024" y2="176.11911783838613" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="438.57894736842104" cy="190.9668003074282" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 17: 0.0339 [95% CI 0.0280, 0.0398], n=5 seeds</title></circle>
+<line x1="462.0526315789474" x2="462.0526315789474" y1="199.3140152790109" y2="168.83856271442653" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="462.0526315789474" cy="184.07628899671872" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 18: 0.0366 [95% CI 0.0306, 0.0427], n=5 seeds</title></circle>
+<line x1="485.52631578947364" x2="485.52631578947364" y1="199.4635901849457" y2="167.7640111744131" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="485.52631578947364" cy="183.6138006796794" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 19: 0.0368 [95% CI 0.0305, 0.0431], n=5 seeds</title></circle>
+<line x1="509.0" x2="509.0" y1="204.13462636999756" y2="172.0361418281482" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="509.0" cy="188.0853840990729" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>DENSE, steps to goal d 20: 0.0350 [95% CI 0.0286, 0.0414], n=5 seeds</title></circle>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Sibling ranking |Δd| = 1 on held-out test layouts">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Sibling ranking |Δd| = 1 on held-out test layouts</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>SYM input</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">SYM input</text>
+<line x1="143.8" y1="32" x2="161.8" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="148.3" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>AE input</title></rect>
+<text x="165.8" y="36" font-size="11" fill="var(--text-secondary)">AE input</text>
+<line x1="223.4" y1="32" x2="241.4" y2="32" stroke="var(--series-3)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="245.4" y="36" font-size="11" fill="var(--text-secondary)">original head (AE × EXP, core suite)</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="232.0" y2="232.0" stroke="var(--grid)"/>
+<text x="52" y="236.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="188.0" y2="188.0" stroke="var(--grid)"/>
+<text x="52" y="192.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="144.0" y2="144.0" stroke="var(--grid)"/>
+<text x="52" y="148.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="100.0" y2="100.0" stroke="var(--grid)"/>
+<text x="52" y="104.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="56.0" y2="56.0" stroke="var(--grid)"/>
+<text x="52" y="60.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="281.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">label set (1 = EXP expert, 2 = UNI same count, 3 = DENSE all poses)</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">pairwise accuracy</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="53.0,110.5 276.0,102.4 499.0,70.9"/>
+<line x1="53.0" x2="53.0" y1="116.8459955652454" y2="104.14121671096945" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="53.0" cy="110.49360613810742" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>SYM input, label set (1 = EXP expert, 2 = UNI same count, 3 = DENSE all poses) 1: 0.7523 [95% CI 0.7234, 0.7812], n=5 seeds</title></circle>
+<line x1="276.0" x2="276.0" y1="110.62020120829071" y2="94.2186734720162" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="276.0" cy="102.41943734015345" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>SYM input, label set (1 = EXP expert, 2 = UNI same count, 3 = DENSE all poses) 2: 0.7890 [95% CI 0.7517, 0.8263], n=5 seeds</title></circle>
+<line x1="499.0" x2="499.0" y1="77.85553299904576" y2="64.02170485261665" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="499.0" cy="70.93861892583121" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>SYM input, label set (1 = EXP expert, 2 = UNI same count, 3 = DENSE all poses) 3: 0.9321 [95% CI 0.9007, 0.9635], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="58.0,143.5 281.0,147.7 504.0,107.6"/>
+<line x1="58.0" x2="58.0" y1="155.7444765581773" y2="131.15833674105545" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="53.5" y="138.95140664961636" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>AE input, label set (1 = EXP expert, 2 = UNI same count, 3 = DENSE all poses) 1: 0.6025 [95% CI 0.5466, 0.6584], n=5 seeds</title></rect>
+<line x1="281.0" x2="281.0" y1="158.18390696529627" y2="137.14473753598247" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="276.5" y="143.16432225063937" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>AE input, label set (1 = EXP expert, 2 = UNI same count, 3 = DENSE all poses) 2: 0.5833 [95% CI 0.5355, 0.6312], n=5 seeds</title></rect>
+<line x1="504.0" x2="504.0" y1="114.5095609500431" y2="100.64005541824336" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="499.5" y="103.07480818414322" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>AE input, label set (1 = EXP expert, 2 = UNI same count, 3 = DENSE all poses) 3: 0.7656 [95% CI 0.7340, 0.7971], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" stroke-dasharray="5 4" points="63.0,144.2 509.0,144.2"/>
+<line x1="63.0" x2="63.0" y1="153.04269742634784" y2="135.40743045089" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="63.0" cy="144.22506393861892" r="8" fill="transparent"><title>original head (AE × EXP, core suite), label set (1 = EXP expert, 2 = UNI same count, 3 = DENSE all poses) 1: 0.5990 [95% CI 0.5589, 0.6391], n=5 seeds</title></circle>
+<line x1="509.0" x2="509.0" y1="153.04269742634784" y2="135.40743045089" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="509.0" cy="144.22506393861892" r="8" fill="transparent"><title>original head (AE × EXP, core suite), label set (1 = EXP expert, 2 = UNI same count, 3 = DENSE all poses) 3: 0.5990 [95% CI 0.5589, 0.6391], n=5 seeds</title></circle>
+</svg>

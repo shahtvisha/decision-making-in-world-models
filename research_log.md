@@ -5,18 +5,21 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: local value ranking experiment complete (top-down, `current_K4`, 5 seeds); **negative for planning**. Awaiting approval for the next experiment.
+- Phase: value bottleneck root cause complete (top-down, 5 seeds). Awaiting approval for the next experiment.
 - Completed:
   - core suite;
   - inspection system;
   - value-target audit (labels are exact V\*);
   - value diagnostics (`docs/value_diagnostics_results.md`);
-  - local value ranking (`docs/value_ranking_experiment_results.md`).
+  - local value ranking, negative for planning (`docs/value_ranking_experiment_results.md`);
+  - value root cause (`docs/value_rootcause_results.md`).
 - Main results:
-  - local ranking by the value head on real states is the strongest bottleneck (dominant at H = 1; comparable to input shift at H ≥ 4);
-  - a RankNet term on consecutive expert pairs improves ranking on expert states but not on planner-visited states, decisions or closed-loop success.
-- Proposed next (needs approval): branching data collection at planner-visited states (sibling supervision), or the deferred data-scaling experiment. The predicted-latent arm waits.
-- Deferred by agreement: data scaling, the dynamics × value ablation, the iso-error experiment, the predicted-latent training arm.
+  - local ranking by the value head is the strongest decision bottleneck (dominant at H = 1; comparable to input shift at H ≥ 4);
+  - a RankNet term on consecutive expert pairs does not fix it;
+  - root cause: **too few labelled states per layout** (largest lever) **and** conv-AE features that do not carry value across layouts. Each alone is insufficient; together (symbolic input, dense labels) one-step greedy optimality is 0.94;
+  - a constant value already scores 0.48 one-step optimality on test poses (tie-breaking); the deployed head scores 0.57.
+- Proposed next (needs approval): MC labels from expert continuations started at many states per layout (deployable dense labels); then a representation that transfers across layouts (DINOv2 or an auxiliary value/reward loss).
+- Deferred by agreement: data scaling, the dynamics × value ablation, the iso-error experiment, the predicted-latent training arm, branching data collection.
 
 ## Research Timeline
 
@@ -795,3 +798,32 @@ Spec `docs/value_ranking_spec.md` (written before implementation), results
   the goal, while visited states lie farther out, where the head is most
   compressed. Next options need approval: branching data collection
   (observe all three successors at planner-visited states) or data scaling.
+
+### 2026-11-29: Value bottleneck root cause
+
+Spec `docs/value_rootcause_spec.md` (written before any run), results `docs/value_rootcause_results.md`,
+code `world_model/evaluation/value_rootcause.py` (in `evaluation`: privileged labels and inputs).
+
+- **Fact found during design:** the 746 training trajectories cover only 244 distinct layouts
+  (219 labelled); val and test have 54 each; the splits are layout-disjoint.
+- **Design:** the core-suite value head (same architecture, optimizer, MSE to exact V\*) on
+  inputs {AE features, full symbolic state, steps-to-goal (sanity)} × labels {expert states,
+  same count uniform per layout, every pose}; 7 cells × 5 seeds.
+  - Primary metric: one-step greedy optimality with true successors, reward and termination (H = 1, perfect dynamics).
+  - The threshold (0.90) and the decision table were fixed in the spec before the runs.
+- **Validation:** the sanity cell reaches 1.000 in every seed; EXP targets equal the dataset's
+  MC labels; all 35 heads converged; 11 new tests.
+- **Results (held-out layouts):**
+  - AE × EXP 0.566; constant value 0.476;
+  - SYM × EXP 0.755; AE × DENSE 0.801; SYM × DENSE 0.943 (the only cell above 0.90);
+  - AE × DENSE in-sample 0.952 vs held-out 0.801 (SYM: 0.981 vs 0.943);
+  - uniform redistribution at equal count does not help AE decisions, but raises the calibration slope (0.45 → 0.64).
+  - The same ordering holds on the states the original agent visited.
+- **Reading:** the pre-registered rule gives "label quantity / within-layout coverage". The factorial
+  also shows a representation limit on cross-layout generalization; both are needed.
+- **Implementation decisions:**
+  - the across-seed summary helper moved to `world_model/evaluation/figures.py`
+    (`across_seeds`); the ranking report reproduces its results exactly after the move;
+  - the decision threshold is read from the config, not duplicated in the report script.
+- **Reporting change:** first-action-optimality numbers should carry the constant-value baseline
+  (0.48 on test poses, 0.37–0.40 on visited states). Earlier deployed-agent figures (0.31–0.36) are below it.
