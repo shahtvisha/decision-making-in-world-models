@@ -14,6 +14,7 @@ from scripts.collect_data import main as collect  # noqa: E402
 from scripts.evaluate_diagnostics import main as evaluate_diagnostics  # noqa: E402
 from scripts.evaluate_planning import main as evaluate_planning  # noqa: E402
 from scripts.evaluate_prediction import main as evaluate_prediction  # noqa: E402
+from scripts.inspect_episodes import main as inspect_episodes  # noqa: E402
 from scripts.train_world_model import main as train  # noqa: E402
 
 
@@ -59,3 +60,25 @@ def test_pipeline_end_to_end(tmp_path):
     assert {"direction", "wall_ahead", "goal_forward", "goal_right", "value"} <= set(probes)
     with pytest.raises(ValueError, match="differs from the trained run"):
         evaluate_planning(overrides + ["task.step_cost=0.05"])
+
+    # Inspection: the re-run must reproduce the logs, for a current-frame and a history model
+    # (the history model checks that the traced predictor uses the planning-time context).
+    history = ["logging.model_name=history_k4", "dynamics.history_length=4"]
+    evaluate_planning(overrides + history)
+    for extra in ([], history):
+        inspect_episodes(["--horizon", "3", "--per-category", "1"] + overrides + extra)
+        model = run / "models" / ("history_k4" if extra else "default")
+        manifest = json.loads((model / "inspection" / "H3" / "manifest.json").read_text())
+        assert manifest["episodes"] and all(e["all_checks_passed"] for e in manifest["episodes"].values())
+        assert (model / "inspection" / "H3" / "index.html").exists()
+
+    # Tampering with a logged value must be detected.
+    steps = model / "planning" / "learned_dynamics_learned_value" / "H3_steps.jsonl"
+    rows = [json.loads(line) for line in steps.read_text().splitlines()]
+    rows[0]["exploitation_gap"] += 0.5
+    steps.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    with pytest.raises(AssertionError, match="failed validation"):
+        inspect_episodes(["--horizon", "3", "--env-seeds", str(rows[0]["env_seed"])] + overrides + history)
+    manifest = json.loads((model / "inspection" / "H3" / "manifest.json").read_text())
+    failed = {c["name"] for c in manifest["episodes"][str(rows[0]["env_seed"])]["checks"] if not c["passed"]}
+    assert failed == {"logged_step_metrics", "exploitation_gap_recomputed"}

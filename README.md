@@ -49,11 +49,15 @@ The following are implemented and tested:
 - per-horizon prediction evaluation
 - closed-loop planning evaluation with the full decision decomposition
 
-**Not implemented yet:**
-- history-based dynamics
-- the observation-constrained reference agent
-- representation probes
-- DINOv2
+Milestone 6 adds:
+- the value × dynamics factorial diagnostics (privileged upper bounds);
+- the observation-constrained reference agent and per-step stratification;
+- linear probes;
+- capacity-matched history dynamics;
+- early stopping with convergence flags;
+- a resumable multi-seed suite with seed-level aggregation (spec §12).
+
+**Not implemented yet:** DINOv2, and history-conditioned heads.
 
 See `research_log.md` for the current status and results.
 
@@ -136,7 +140,34 @@ python -m scripts.evaluate_prediction --experiment configs/experiments/<name>.ya
 python -m scripts.evaluate_planning   --experiment configs/experiments/<name>.yaml
 ```
 
-Example: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
+Probes, perfect-dynamics cells, and the reference agent (per seed):
+
+```bash
+python -m scripts.evaluate_diagnostics --experiment configs/experiments/<name>.yaml
+```
+
+**Core suite** (spec §12; resumable, skips stages whose outputs exist):
+
+```bash
+python -m scripts.run_core_suite --observation egocentric --seeds 0 1 2 3 4 --workers 5
+python -m scripts.aggregate_core_suite            # -> outputs/core/results.{json,md}
+# Brown CS cluster: one array task per (observation, seed), CPU only
+sbatch -p <cpu_partition> --array=0-9 slurm/core_suite.sh
+python -m scripts.plot_core_suite                 # -> outputs/core/figures/index.html (95% t-intervals over seeds)
+```
+
+**Inspection** (re-runs logged episodes, validates them against the logs, and
+writes step-through HTML viewers). Episodes are chosen by a fixed seeded rule:
+random successes and failures, plus the highest- and lowest-gap episodes.
+
+```bash
+python -m scripts.inspect_episodes --experiment configs/experiments/core_egocentric.yaml --horizon 8 \
+    reproducibility.seed=0 logging.run_name=egocentric_seed0 logging.model_name=current_K4 \
+    dynamics.history_length=1 training.dynamics.rollout_steps=4
+# -> outputs/core/egocentric_seed0/models/current_K4/inspection/H8/index.html
+```
+
+Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.
 
