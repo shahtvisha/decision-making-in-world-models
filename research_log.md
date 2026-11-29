@@ -5,15 +5,18 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: value diagnostics complete (top-down, `current_K4`, 5 seeds). Awaiting approval for the next intervention.
+- Phase: local value ranking experiment complete (top-down, `current_K4`, 5 seeds); **negative for planning**. Awaiting approval for the next experiment.
 - Completed:
   - core suite;
   - inspection system;
   - value-target audit (labels are exact V\*);
-  - value diagnostics (`docs/value_diagnostics_results.md`).
-- Main result: local ranking by the value head on real states is the strongest bottleneck (dominant at H = 1; comparable to input shift at H ≥ 4). Feature-space coverage is the weakest explanation.
-- Proposed next (not started): add a pairwise ranking term on consecutive expert states to the value loss; second arm, value training on predicted latents.
-- Deferred by agreement: data scaling, the dynamics × value ablation, the iso-error experiment.
+  - value diagnostics (`docs/value_diagnostics_results.md`);
+  - local value ranking (`docs/value_ranking_experiment_results.md`).
+- Main results:
+  - local ranking by the value head on real states is the strongest bottleneck (dominant at H = 1; comparable to input shift at H ≥ 4);
+  - a RankNet term on consecutive expert pairs improves ranking on expert states but not on planner-visited states, decisions or closed-loop success.
+- Proposed next (needs approval): branching data collection at planner-visited states (sibling supervision), or the deferred data-scaling experiment. The predicted-latent arm waits.
+- Deferred by agreement: data scaling, the dynamics × value ablation, the iso-error experiment, the predicted-latent training arm.
 
 ## Research Timeline
 
@@ -749,3 +752,46 @@ All stages completed; none failed.
     identical rounded distances.
 - **Interpretation and recommendation** are in the results document. No
   value heads were trained and no data were collected.
+
+### 2026-11-29: Local value ranking experiment (negative for planning)
+
+Spec `docs/value_ranking_spec.md` (written before implementation), results
+`docs/value_ranking_experiment_results.md`, code
+`world_model/training/value_ranking.py`, `world_model/evaluation/value_ranking_eval.py`.
+
+- **Design:**
+  - only the value head is retrained; encoder, termination head, dynamics and planner are fixed;
+  - A′ = the existing MSE objective (λ = 0, primary baseline); B = MSE + λ · RankNet
+    (Burges et al., ICML 2005) on consecutive expert pairs, σ = 0.01;
+  - same initialization and batch order for every λ; λ = 0 reproduces the baseline arithmetic exactly (unit test);
+  - the original core-suite head is a descriptive reference only.
+- **λ selection (validation only, rule fixed in advance):** max validation
+  pair accuracy with validation MSE ≤ 1.10 × A′ → **λ = 0.003**, then frozen.
+  No test, visited-state or planning metric was used for any decision.
+- **Evaluation:**
+  - sibling (left/right/forward successor) ranking is primary; consecutive pairs secondary;
+  - fixed-state evaluation on identical states and candidates for both heads
+    (expert val, expert test, unique states visited by the original agent at H = 1/4/8);
+    the original head reproduces 100% of the logged actions there;
+  - closed loop on the same 30 episodes;
+  - B − A′ paired within seed, mean [95% t-CI] over 5 seeds.
+- **Results:**
+  - consecutive-pair ranking: val +0.045, test +0.020 [−0.002, +0.042];
+  - sibling |Δd| = 1 on expert test: +0.033 [+0.004, +0.063], 5/5 seeds (transfer to siblings: yes, on expert states);
+  - sibling |Δd| = 1 on visited states: +0.019 / +0.001 / −0.020 at H = 1/4/8, all CIs include 0 (transfer to visited states: no);
+  - first-action optimality, regret, top-1, exploitation gap at fixed states: unchanged;
+  - closed-loop success 0.147 → 0.173 at H = 1 (CI includes 0), lower at H = 4/8; oscillation unchanged;
+  - RMSE and calibration slope (~0.73) unchanged.
+  - **The pre-registered success criterion is not met.**
+- **Reproducibility:** an identical re-run of the whole evaluation
+  (`outputs/value_ranking_rerun/`, 15 jobs) matches the first run bitwise:
+  80 files, 163.9M values, max |diff| 0.0 (`scripts/compare_reruns.py`, atol 1e-9).
+  This shows determinism, not replication.
+- **Implementation notes:**
+  - closed loop with a substituted value head via `run_value_diagnostics --value-checkpoint`;
+    the comparison against the original logs is marked not applicable there;
+  - the RankNet gradient test uses Adam: with σ = 0.01, plain SGD at the test's step size collapses the ReLU units.
+- **Interpretation (hypothesis):** the ranking pairs are expert segments near
+  the goal, while visited states lie farther out, where the head is most
+  compressed. Next options need approval: branching data collection
+  (observe all three successors at planner-visited states) or data scaling.

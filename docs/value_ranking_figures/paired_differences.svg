@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Paired difference B − A′ (sibling and first action: fixed states; success: closed loop)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Paired difference B − A′ (sibling and first action: fixed states; success: closed loop)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>sibling |Δd|=1</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">sibling |Δd|=1</text>
+<line x1="174.8" y1="32" x2="192.8" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="179.3" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>first action optimal</title></rect>
+<text x="196.8" y="36" font-size="11" fill="var(--text-secondary)">first action optimal</text>
+<line x1="328.8" y1="32" x2="346.8" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="337.8,26.5 332.3,36.5 343.3,36.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>closed-loop success</title></polygon>
+<text x="350.8" y="36" font-size="11" fill="var(--text-secondary)">closed-loop success</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">-0.15</text>
+<line x1="58" x2="504" y1="227.00208966931444" y2="227.00208966931444" stroke="var(--grid)"/>
+<text x="52" y="231.00208966931444" text-anchor="end" font-size="11" fill="var(--text-secondary)">-0.1</text>
+<line x1="58" x2="504" y1="178.0041793386289" y2="178.0041793386289" stroke="var(--grid)"/>
+<text x="52" y="182.0041793386289" text-anchor="end" font-size="11" fill="var(--text-secondary)">-0.05</text>
+<line x1="58" x2="504" y1="129.0062690079433" y2="129.0062690079433" stroke="var(--grid)"/>
+<text x="52" y="133.0062690079433" text-anchor="end" font-size="11" fill="var(--text-secondary)">-0</text>
+<line x1="58" x2="504" y1="80.00835867725773" y2="80.00835867725773" stroke="var(--grid)"/>
+<text x="52" y="84.00835867725773" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.05</text>
+<line x1="58" x2="504" y1="129.0062690079433" y2="129.0062690079433" stroke="var(--text-secondary)"/>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">planning horizon H</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">B − A′</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="53.0,110.4 244.1,128.5 499.0,148.2"/>
+<line x1="53.0" x2="53.0" y1="164.79944019738687" y2="56.0" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="53.0" cy="110.39972009869344" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>sibling |Δd|=1, planning horizon H 1: 0.0190 [95% CI -0.0365, 0.0745], n=5 seeds</title></circle>
+<line x1="244.14285714285714" x2="244.14285714285714" y1="166.13845164052503" y2="90.77540683761227" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="244.14285714285714" cy="128.45692923906864" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>sibling |Δd|=1, planning horizon H 4: 0.0006 [95% CI -0.0379, 0.0390], n=5 seeds</title></circle>
+<line x1="499.0" x2="499.0" y1="198.10257035045802" y2="98.2263814515188" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="499.0" cy="148.1644759009884" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>sibling |Δd|=1, planning horizon H 8: -0.0196 [95% CI -0.0705, 0.0314], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="58.0,117.2 249.1,146.3 504.0,141.1"/>
+<line x1="58.0" x2="58.0" y1="161.1989951078009" y2="73.11129441453767" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="53.5" y="112.65514476116928" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>first action optimal, planning horizon H 1: 0.0121 [95% CI -0.0329, 0.0570], n=5 seeds</title></rect>
+<line x1="249.14285714285714" x2="249.14285714285714" y1="171.76677169187508" y2="120.90156511190759" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="244.64285714285714" y="141.8341684018913" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>first action optimal, planning horizon H 4: -0.0177 [95% CI -0.0436, 0.0083], n=5 seeds</title></rect>
+<line x1="504.0" x2="504.0" y1="161.27815244061958" y2="120.85214211120338" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="499.5" y="136.56514727591147" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>first action optimal, planning horizon H 8: -0.0123 [95% CI -0.0329, 0.0083], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="63.0,102.9 254.1,148.6 509.0,135.5"/>
+<line x1="63.0" x2="63.0" y1="136.80839029571322" y2="68.9397100341088" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="63.0,97.37405016491101 57.5,107.37405016491101 68.5,107.37405016491101" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>closed-loop success, planning horizon H 1: 0.0267 [95% CI -0.0080, 0.0613], n=5 seeds</title></polygon>
+<line x1="254.14285714285714" x2="254.14285714285714" y1="232.71097561501344" y2="64.49989066542165" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="254.14285714285714,143.10543314021754 248.64285714285714,153.10543314021754 259.6428571428571,153.10543314021754" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>closed-loop success, planning horizon H 4: -0.0200 [95% CI -0.1058, 0.0658], n=5 seeds</title></polygon>
+<line x1="509.0" x2="509.0" y1="179.96980437806673" y2="91.10884305933601" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="509.0,130.03932371870138 503.5,140.03932371870138 514.5,140.03932371870138" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>closed-loop success, planning horizon H 8: -0.0067 [95% CI -0.0520, 0.0387], n=5 seeds</title></polygon>
+</svg>

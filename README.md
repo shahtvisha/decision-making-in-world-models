@@ -176,6 +176,22 @@ python -m scripts.run_value_diagnostics --experiment configs/experiments/core_to
 python -m scripts.report_value_diagnostics       # -> outputs/value_diagnostics/{results.json,tables.md,figures/}
 ```
 
+**Local value ranking** (`docs/value_ranking_spec.md`): retrain the value head per seed over the λ grid
+(seeds 0–4), apply the validation-only λ rule, evaluate at fixed states and in closed loop, then report.
+
+```bash
+python -m scripts.train_value_ranking --experiment configs/experiments/value_ranking_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0
+python -m scripts.select_value_ranking_weight     # after all seeds -> outputs/value_ranking/selection.json
+python -m scripts.eval_value_ranking --experiment configs/experiments/value_ranking_topdown.yaml --weight 0.003 \
+    --out outputs/value_ranking/topdown_seed0/fixed_state reproducibility.seed=0 logging.run_name=topdown_seed0
+python -m scripts.run_value_diagnostics --experiment configs/experiments/value_ranking_topdown.yaml --horizons 1,4,8 \
+    --value-checkpoint outputs/value_ranking/topdown_seed0/w0.003/value.pt \
+    --out outputs/value_ranking/topdown_seed0/closed_loop/w0.003 reproducibility.seed=0 logging.run_name=topdown_seed0
+python -m scripts.report_value_ranking            # -> outputs/value_ranking/{results.json,tables.md,figures/}
+python -m scripts.compare_reruns outputs/value_ranking outputs/value_ranking_rerun   # reproducibility check
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Closed loop: success">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Closed loop: success</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A′ (λ = 0)</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">A′ (λ = 0)</text>
+<line x1="150.0" y1="32" x2="168.0" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="154.5" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B (λ = 0.003)</title></rect>
+<text x="172.0" y="36" font-size="11" fill="var(--text-secondary)">B (λ = 0.003)</text>
+<line x1="260.6" y1="32" x2="278.6" y2="32" stroke="var(--baseline)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="282.6" y="36" font-size="11" fill="var(--text-secondary)">original head (reference)</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="232.0" y2="232.0" stroke="var(--grid)"/>
+<text x="52" y="236.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="188.0" y2="188.0" stroke="var(--grid)"/>
+<text x="52" y="192.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="144.0" y2="144.0" stroke="var(--grid)"/>
+<text x="52" y="148.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="100.0" y2="100.0" stroke="var(--grid)"/>
+<text x="52" y="104.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="56.0" y2="56.0" stroke="var(--grid)"/>
+<text x="52" y="60.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">planning horizon H</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">fraction</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="53.0,243.7 244.1,239.3 499.0,233.5"/>
+<line x1="53.0" x2="53.0" y1="262.61497463147987" y2="224.85169203518677" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="53.0" cy="243.73333333333332" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A′ (λ = 0), planning horizon H 1: 0.1467 [95% CI 0.0608, 0.2325], n=5 seeds</title></circle>
+<line x1="244.14285714285714" x2="244.14285714285714" y1="275.18186436202257" y2="203.48480230464412" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="244.14285714285714" cy="239.33333333333334" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A′ (λ = 0), planning horizon H 4: 0.1667 [95% CI 0.0037, 0.3296], n=5 seeds</title></circle>
+<line x1="499.0" x2="499.0" y1="273.365126331951" y2="193.56820700138232" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="499.0" cy="233.46666666666667" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A′ (λ = 0), planning horizon H 8: 0.1933 [95% CI 0.0120, 0.3747], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="58.0,237.9 249.1,243.7 504.0,234.9"/>
+<line x1="58.0" x2="58.0" y1="257.60699828381127" y2="218.12633504952208" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="53.5" y="233.36666666666667" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B (λ = 0.003), planning horizon H 1: 0.1733 [95% CI 0.0836, 0.2631], n=5 seeds</title></rect>
+<line x1="249.14285714285714" x2="249.14285714285714" y1="272.2381697466974" y2="215.22849691996933" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="244.64285714285714" y="239.23333333333332" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B (λ = 0.003), planning horizon H 4: 0.1467 [95% CI 0.0171, 0.2762], n=5 seeds</title></rect>
+<line x1="504.0" x2="504.0" y1="278.41167175431036" y2="191.4549949123563" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="499.5" y="230.43333333333334" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B (λ = 0.003), planning horizon H 8: 0.1867 [95% CI -0.0110, 0.3843], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--baseline)" stroke-width="2" stroke-dasharray="5 4" points="63.0,233.5 254.1,242.3 509.0,234.9"/>
+<line x1="63.0" x2="63.0" y1="255.20583587715518" y2="211.72749745617816" stroke="var(--baseline)" stroke-width="1.5"/>
+<circle cx="63.0" cy="233.46666666666667" r="8" fill="transparent"><title>original head (reference), planning horizon H 1: 0.1933 [95% CI 0.0945, 0.2921], n=5 seeds</title></circle>
+<line x1="254.14285714285714" x2="254.14285714285714" y1="272.87535623946223" y2="211.65797709387112" stroke="var(--baseline)" stroke-width="1.5"/>
+<circle cx="254.14285714285714" cy="242.26666666666668" r="8" fill="transparent"><title>original head (reference), planning horizon H 4: 0.1533 [95% CI 0.0142, 0.2925], n=5 seeds</title></circle>
+<line x1="509.0" x2="509.0" y1="277.9322928445273" y2="191.93437382213935" stroke="var(--baseline)" stroke-width="1.5"/>
+<circle cx="509.0" cy="234.93333333333334" r="8" fill="transparent"><title>original head (reference), planning horizon H 8: 0.1867 [95% CI -0.0088, 0.3821], n=5 seeds</title></circle>
+</svg>
