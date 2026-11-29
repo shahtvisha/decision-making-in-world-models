@@ -16,9 +16,8 @@ from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
-from scipy import stats
 
-from world_model.evaluation.figures import Chart, Series, chart_table, render_svg, t_interval
+from world_model.evaluation.figures import Chart, Series, across_seeds as across, chart_table, render_svg
 
 HEADS = ("A_prime", "B", "original")
 HORIZONS = ("1", "4", "8")
@@ -72,18 +71,6 @@ def seed_metrics(root: Path, run: str, diag_root: Path, weight: float) -> dict:
     m["checks"] = {f"visited_H{H}_logged_action_match": fixed[f"visited_H{H}"]["original_reproduces_logged_actions"]
                    for H in HORIZONS}
     return m
-
-
-def across(values) -> dict:
-    values = [v for v in values if v is not None and np.isfinite(v)]
-    n = len(values)
-    if n == 0:
-        return {"mean": None, "sem": None, "n": 0}
-    sem = float(np.std(values, ddof=1) / np.sqrt(n)) if n > 1 else None
-    ci = t_interval(float(np.mean(values)), sem, n)
-    p = float(stats.ttest_1samp(values, 0).pvalue) if n > 1 and np.std(values) > 0 else None
-    return {"mean": float(np.mean(values)), "sem": sem, "n": n, "ci95": list(ci) if ci else None, "p_vs_0": p,
-            "per_seed": values, "positive": int(sum(v > 0 for v in values)), "negative": int(sum(v < 0 for v in values))}
 
 
 def aggregate(per_seed: dict) -> dict:

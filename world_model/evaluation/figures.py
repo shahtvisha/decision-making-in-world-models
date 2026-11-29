@@ -41,6 +41,23 @@ def t_interval(mean: float | None, sem: float | None, n: int, level: float = 0.9
     return mean - half, mean + half
 
 
+def across_seeds(values) -> dict[str, Any]:
+    """Summary of one number per training seed: mean, SEM, 95% t-interval, one-sample p vs. 0, sign counts.
+
+    Missing (None) and non-finite values are dropped; `n` is the number kept.
+    """
+    values = [float(v) for v in values if v is not None and math.isfinite(v)]
+    n = len(values)
+    if n == 0:
+        return {"mean": None, "sem": None, "n": 0}
+    mean = sum(values) / n
+    sem = math.sqrt(sum((v - mean) ** 2 for v in values) / (n - 1) / n) if n > 1 else None
+    ci = t_interval(mean, sem, n)
+    p = float(stats.ttest_1samp(values, 0).pvalue) if n > 1 and sem else None
+    return {"mean": mean, "sem": sem, "n": n, "ci95": list(ci) if ci else None, "p_vs_0": p, "per_seed": values,
+            "positive": sum(v > 0 for v in values), "negative": sum(v < 0 for v in values)}
+
+
 @dataclass
 class Series:
     name: str

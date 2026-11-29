@@ -63,6 +63,14 @@ value_ranking:           # value head retrained with an added pairwise ranking t
   max_val_mse_ratio: 1.10   # selection constraint: mean val MSE <= ratio x baseline A'
   output_root: outputs/value_ranking
 
+value_rootcause:         # value bottleneck root cause, diagnostic with privileged labels (docs/value_rootcause_spec.md)
+  cells: [[D, EXP], [SYM, EXP], [SYM, UNI], [SYM, DENSE], [AE, EXP], [AE, UNI], [AE, DENSE]]   # [input, labels]
+  d_scale: 20.0          # D input = steps-to-goal / d_scale (max steps-to-goal in S9N2 is 19)
+  uniform_sample_seed: 0 # UNI pose draw; fixed, so every training seed sees the same UNI states
+  sufficiency_threshold: 0.90   # pre-registered: mean one-step greedy optimality on TestAll
+  visited_root: outputs/value_diagnostics
+  output_root: outputs/value_rootcause
+
 planning:
   method: exhaustive
   horizon: 4
