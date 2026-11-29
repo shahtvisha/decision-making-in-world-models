@@ -56,6 +56,13 @@ training:
   dynamics: {rollout_steps: 1, epochs: 300, patience: 15, batch_size: 256, learning_rate: 1.0e-3, weight_decay: 0.0}
   heads: {epochs: 300, patience: 15, batch_size: 256, learning_rate: 1.0e-3}
 
+value_ranking:           # value head retrained with an added pairwise ranking term (docs/value_ranking_spec.md)
+  weight_grid: [0.0, 0.001, 0.003, 0.01, 0.03, 0.1]   # lambda; 0.0 = baseline A' (regression only)
+  temperature: 0.01      # sigma: half the one-step V* gap (~0.02); fixed, not tuned
+  tie_tolerance: 1.0e-6  # |G_{t+1} - G_t| below this is a tie (target 1/2); labels are exact
+  max_val_mse_ratio: 1.10   # selection constraint: mean val MSE <= ratio x baseline A'
+  output_root: outputs/value_ranking
+
 planning:
   method: exhaustive
   horizon: 4

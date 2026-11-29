@@ -34,7 +34,8 @@ from world_model.evaluation.planning_experiment import (
     ExactValueFromLatent, LayoutCache, StepProbe, _check_matches, evaluation_seeds, task_objective)
 from world_model.evaluation.rollout import run_episode
 from world_model.planning.mpc import enumerate_action_sequences
-from world_model.training.run import BASE_SECTIONS, dataset_dir, load_features, load_trained, model_dir
+from world_model.training.run import BASE_SECTIONS, build_heads, dataset_dir, load_features, load_trained, model_dir
+from world_model.utils.checkpoint import load_checkpoint
 from world_model.training.train_heads import discounted_returns
 from world_model.utils.config import require
 
@@ -284,22 +285,37 @@ def logged_steps(directory: Path, horizon: int) -> dict[int, list[dict[str, Any]
     return steps
 
 
-def validate_against_logs(data: dict[str, np.ndarray], logged: dict[int, list[dict[str, Any]]]) -> dict[str, Any]:
-    """The re-run must reproduce the logged per-step metrics exactly (up to float tolerance)."""
-    expected = [row for seed in dict.fromkeys(data["env_seed"].tolist()) for row in logged[int(seed)]]
-    checks = {"num_steps": len(expected) == len(data["env_seed"])}
-    if checks["num_steps"]:
+def validate_against_logs(data: dict[str, np.ndarray], logged: dict[int, list[dict[str, Any]]] | None) -> dict[str, Any]:
+    """The re-run must reproduce the logged per-step metrics exactly (up to float tolerance).
+    `logged=None` (a substituted value head, for which no log exists) skips only the log comparison."""
+    checks: dict[str, Any] = {}
+    if logged is None:
+        checks["logs"] = "not applicable (substituted value head)"
+    else:
+        expected = [row for seed in dict.fromkeys(data["env_seed"].tolist()) for row in logged[int(seed)]]
+        checks["num_steps"] = len(expected) == len(data["env_seed"])
+    if checks.get("num_steps"):
         for key in ("regret", "top_agreement", "exploitation_gap"):
             checks[key] = bool(np.allclose(data[f"logged_{key}"], [r[key] for r in expected], atol=1e-6))
     checks["encoder_consistency"] = bool(data["encode_diff"].max() <= 1e-4)
     checks["score_recompute"] = bool(data["score_recompute_rel"].max() <= 1e-4)
-    checks["all_passed"] = all(checks.values())
+    checks["all_passed"] = all(v for v in checks.values() if isinstance(v, bool))
     return checks
 
 
-def run_value_diagnostics(config: dict[str, Any], horizons: list[int], out: Path) -> dict[str, Any]:
-    """Collect A, B and C for one trained model. Raises if any horizon fails validation against the logs."""
+def run_value_diagnostics(config: dict[str, Any], horizons: list[int], out: Path,
+                          value_checkpoint: Path | None = None) -> dict[str, Any]:
+    """Collect A, B and C for one trained model. Raises if any horizon fails validation against the logs.
+
+    `value_checkpoint` swaps in a retrained value head (same architecture). The core-suite logs were
+    produced with the original head, so the log comparison is then not applicable and is skipped; the
+    encoder-consistency and score-recompute checks still run.
+    """
     trained = load_trained(config)
+    if value_checkpoint is not None:
+        _, value = build_heads(config, trained["encoder"].feature_shape[0], len(require(config, "environment.action_ids")))
+        value.load_state_dict(load_checkpoint(value_checkpoint)["model"])
+        trained["value"] = value.eval()
     _check_matches(config, trained["config"], (*BASE_SECTIONS, "dynamics"))
     discount = float(require(config, "task.discount"))
     sim = make_minigrid_sim(config)
@@ -313,6 +329,7 @@ def run_value_diagnostics(config: dict[str, Any], horizons: list[int], out: Path
     report: dict[str, Any] = {"num_labelled_train": len(labelled),
                               "num_train_transitions": sum(t.num_steps for t in train_features),
                               "support_threshold_q95_A": float(np.quantile(expert["support"], 0.95)),
+                              "value_checkpoint": None if value_checkpoint is None else str(value_checkpoint),
                               "horizons": {}}
     objective = task_objective(config, trained["termination"], trained["value"])
     max_steps = int(require(config, "evaluation.max_episode_steps"))
@@ -329,7 +346,7 @@ def run_value_diagnostics(config: dict[str, Any], horizons: list[int], out: Path
             episodes.append({"env_seed": seed, "success": bool(record.success), "length": record.length,
                              "return": record.episode_return})
         data = stack_rows(probe.rows)
-        checks = validate_against_logs(data, logged_steps(logged_dir, horizon))
+        checks = validate_against_logs(data, None if value_checkpoint is not None else logged_steps(logged_dir, horizon))
         np.savez_compressed(out / f"H{horizon}.npz", **data)
         (out / f"H{horizon}_episodes.json").write_text(json.dumps(episodes, indent=2))
         report["horizons"][str(horizon)] = {"checks": checks, "num_steps": len(data["env_seed"])}

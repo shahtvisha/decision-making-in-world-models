@@ -26,10 +26,13 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--experiment", type=Path, default=None)
     parser.add_argument("--horizons", type=lambda v: [int(x) for x in v.split(",")], required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--value-checkpoint", type=Path, default=None,
+                        help="retrained value head to substitute (e.g. outputs/value_ranking/<run>/w0.003/value.pt)")
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
-    report = run_value_diagnostics(load_config(args.experiment, args.overrides), args.horizons, args.out)
+    report = run_value_diagnostics(load_config(args.experiment, args.overrides), args.horizons, args.out,
+                                   args.value_checkpoint)
     print(json.dumps(report, indent=2))
 
 
