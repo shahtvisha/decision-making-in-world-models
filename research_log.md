@@ -5,13 +5,14 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: Core suite. Milestone-6 implementation done and validated; the multi-seed core suite is next.
+- Phase: core suite complete (5 seeds × 2 observation settings × 4 dynamics conditions); results under review.
 - Completed:
-  - milestones 1–5;
-  - milestone 6 implementation: value/dynamics factorial, observation-constrained reference agent, probes, history dynamics, convergence criteria, seed-paired evaluation, suite runner, SLURM script;
-  - protocol pre-registered (spec §12).
-- In progress: core suite (5 seeds × 2 observation settings).
-- Next steps: aggregate across seeds; test H-a, H-b, H-c (spec §12.4).
+  - milestones 1–6;
+  - core suite;
+  - aggregation and figures (`outputs/core/results.md`, `outputs/core/figures/`);
+  - inspection system, with all 64 traced episodes validated against the logs.
+- Main caveat: the deployable agents perform close to a uniform-random policy (success 0.15, per-step regret 0.0177).
+- Next steps (to discuss): make the value head precise enough relative to the action gap, then re-run. Candidates: more expert coverage, a history-conditioned value, a TD target.
 
 ## Research Timeline
 
@@ -442,3 +443,264 @@ multi-seed suite:
 - **Smoke runs:** logs and metadata are archived in
   `experiments/smoke_2026-11-28/` with validity notes. Checkpoints and data
   are not versioned.
+
+**Validation results (seed 0, egocentric base; not findings):**
+
+| Component | Result |
+|---|---|
+| Encoder | validation FVU 0.00007; hit the 40-epoch cap, so flagged **not converged**, although reconstruction is near-perfect |
+| Termination head | converged (221 epochs); validation BCE ≈ 0 |
+| Value head | converged (78 epochs); validation **RMSE 0.0506**, unchanged from the smoke run |
+
+Value-head error vs. aliasing:
+- **Aliasing floor.** On the same validation states, the lowest RMSE any
+  function of the *current egocentric frame* can reach is **0.027**
+  (466 distinct frames over 1121 states; identical frames occur at poses
+  with different V*). The top-down floor is 0.
+- The floor accounts for 0.0274² / 0.0506² ≈ 29% of the head's
+  mean-squared error. The remaining ≈ 71% (RMSE ≈ 0.043) is reducible
+  estimation/generalization error on held-out layouts.
+- **Implication (to test, not yet established):** even a perfect
+  current-frame value errs by ~1.7× the one-step action gap (0.0165).
+  Short-horizon egocentric decisions are therefore limited by the
+  observation itself, independent of dynamics quality.
+- **Candidate next ablation:** history-conditioned value heads. They are
+  excluded from the core suite to keep the objective controlled
+  (spec §12.5).
+- **Top-down base (seed 0):**
+  - encoder FVU 0.00027 (hit the 40-epoch cap; not converged);
+  - termination validation BCE ≈ 0 (hit the 300-epoch cap; flagged unconverged);
+  - value RMSE **0.062** (converged).
+- Top-down has *no* aliasing floor, yet its value error exceeds the
+  egocentric one (0.051). All of it is estimation/generalization error.
+  One possible explanation (untested): a top-down value function must
+  generalize over entire unseen layouts. One seed; not a finding.
+
+### 2026-11-28: Core suite, probe bug found during result review
+
+- **Bug (now fixed).** `run_probe_evaluation` scored the binary `wall_ahead`
+  probe with `argmax` over its single output column. That always returns
+  0, so both L2 selection and the reported test accuracy collapsed to the
+  label-0 rate, which equals the majority baseline (0.656).
+  - **Found because** the probe matched the baseline exactly, although the
+    cell ahead is always visible and the AE reconstructs with FVU ≈ 1e-4.
+  - **Checks before the fix:**
+    - replay labels match all 735 stored frames;
+    - the `wall_ahead` label agrees 100% with the wall-grey pixel tile;
+    - a correctly scored ridge probe on the same features reaches ≈ 96%.
+  - **Fix.** `classification_accuracy` thresholds single-column scores.
+    The regression test is `tests/unit/test_probes.py`.
+  - **Rerun.** Probes were rerun for egocentric seeds 0–4 and top-down
+    seed 0, overwriting the invalid `probes.json`. Top-down seeds 1–4 ran
+    their probe stage after the fix.
+  - **Scope.** Only the binary probe was affected. Direction (4-class) and
+    the regression probes used the correct code paths.
+- **Metric caveat (added).** The conditional R² (`|goal_visible=v`) uses
+  the global train mean. Within the goal-visible subset the label spread is
+  small, so negative values there partly reflect the reference, not only
+  a bad probe. Subset RMSE and the subset label std are now reported next
+  to it.
+- **Aggregator bug (fixed).** The `*_seed*` glob also matched
+  `suite_*_seed0.log`. It now keeps only directories.
+
+### 2026-11-28: Visual and quantitative inspection system
+
+**Purpose.** Check that the aggregate conclusions match what the planner
+actually does in MiniGrid. For any logged evaluation episode, we can see
+exactly why the planner chose each action and whether a prediction error
+caused a worse outcome.
+
+**Implementation:**
+- `world_model/evaluation/inspection.py`: tracing, failure markers, rule-based selection, consistency checks.
+- `inspection_run.py`: orchestration.
+- `viewer.py`: self-contained HTML viewer.
+- `figures.py`: SVG experiment plots.
+- Scripts: `scripts/inspect_episodes.py`, `scripts/plot_core_suite.py`.
+- No new dependencies. matplotlib and PIL are not installed, so frames are raw RGB drawn on a canvas and charts are hand-written SVG.
+
+**Design decisions:**
+- **Re-run, not re-log.** The suite logs per-step summaries only.
+  Inspection re-runs the chosen episodes with the same model, agent class
+  and `StepProbe` (single-threaded, as in the suite) and records the full
+  candidate set: J_model, J_sim_latent and G_sim for all 3^H sequences.
+  Each trace is validated against the experiment logs. A trace that fails
+  validation is written but flagged, and the script exits non-zero.
+- **Planning-time predictor.** `TracingMPCAgent` keeps the predictor it
+  planned with. Rebuilding it after `act` would shift a history model's
+  action context by one step. The slow test covers a history model.
+- **Sequence values vs. first-action values.** These are stored and shown
+  separately: J_model, J_sim_latent and G_sim per candidate sequence;
+  V_model, V_sim_latent and Q* per first action, linked only by the max
+  reduction, which a check verifies.
+- **Latent predictions are never rendered as images.**
+  - Frames along a sequence are actual simulator observations at the true
+    future poses.
+  - Predictions appear as numbers: feature MSE against the encoded actual
+    observation, copy-baseline MSE, predicted termination, V̂(ẑ) vs. V̂(z)
+    vs. V*.
+  - The "believed path" on the map is a privileged nearest-latent
+    retrieval and is labelled as a reading aid. It is ambiguous under
+    egocentric aliasing and is drawn only over steps before the true
+    episode end.
+- **Separate panels.** The agent-side panel shows only quantities computed
+  from the agent's inputs. Simulator state, oracle values, true
+  counterfactual futures and the candidate scatter are in a separate,
+  visually distinct "PRIVILEGED" panel.
+- **Failure markers** (per episode):
+  - P: first one-step error of the *executed* action above a threshold.
+    Default: 2 × the model's own test-split one-step MSE, i.e. an outlier
+    for this model. This is a heuristic and is recorded in the manifest.
+    The first default, 1 × the copy-baseline MSE (≈ 1.70 egocentric), never
+    fired: the largest one-step error in 9 traced episodes was 1.15.
+  - O: first executed action that is not Q*-optimal.
+  - E: first step where J_model(c*) − G_sim(c*) exceeds the state's action
+    gap, i.e. an overestimate large enough to reorder first actions.
+  - D: first suboptimal step that the planner on encoded true futures,
+    with the same heads, would have got right.
+  - Each suboptimal step is attributed to "dynamics" or "not_dynamics" by
+    that same per-step counterfactual. The whole-episode counterfactual
+    (perfect dynamics, same learned value, same seed) comes from the base
+    diagnostics.
+  - Caveat: the per-step counterfactual is one-step. It does not say what
+    would have happened downstream.
+- **Selection is rule-based, not hand-picked:**
+  - categories: random successes, random failures, random any, the highest
+    and the lowest mean exploitation gap;
+  - seeded, with each category's population size recorded (e.g. "2 of 25
+    failures").
+- **Checks** (each recomputed from saved arrays or by replay, never read back from where it was written):
+  - replay of the executed actions reproduces poses, frames and outcome;
+  - per-step metrics match `H{h}_steps.jsonl` and the outcome matches `H{h}_episodes.json`;
+  - c* = argmax J_model, and its first action was executed;
+  - the objective on the saved predicted latents reproduces J_model(c*);
+  - the first-action reductions hold (V_model, Q*);
+  - the exploitation gap and regret recomputed from saved scores equal the experiment log;
+  - G_sim of every tracked sequence follows from its saved rewards and terminal V*;
+  - the true latent after the executed action equals the agent's next encoding.
+  - The slow test also edits a logged value and checks that two checks
+    fail, the log comparison and the recomputed gap.
+- **Experiment figures:**
+  - prediction error vs. k, with the copy baseline;
+  - exploitation gap, success, ranking agreement and regret vs. H;
+  - history − current, paired by seed.
+  - Each point is the mean over training seeds, with a 95% Student-t
+    interval over seeds (t = 2.78 at n = 5). Each chart has a table view.
+  - The aggregator now averages the copy baseline over seeds (it depends on
+    the encoder) and stores the prediction horizons.
+
+**Validation:** egocentric seed 0, `current_K4`, H = 8, 9 rule-selected
+episodes. All consistency checks passed for every episode, so the re-run
+reproduces the logged metrics.
+- **Pattern from the traces (a reading of the traces; not a finding):** the
+  60-step failures alternate optimal and suboptimal steps, i.e.
+  oscillation. In env seed 436 the agent turns to face the goal directly
+  ahead, then turns away instead of stepping forward. It repeats this for
+  60 steps. Perfect dynamics with the same value head solves the episode
+  in 2 steps, and 30/30 suboptimal steps are attributed to dynamics.
+
+**Tests.** `tests/unit/test_inspection.py` covers selection, markers, the
+viewer payload against the trace, scatter subsampling, the t-interval, and
+SVG/table output. The slow pipeline test adds tracing for both model types
+and the tampering check. Full suite: 109 passed.
+
+### 2026-11-28: Core suite results (5 training seeds)
+
+Run directories: `outputs/core/{egocentric,topdown}_seed{0..4}/`.
+Aggregates: `outputs/core/results.{json,md}` and `outputs/core/figures/index.html`.
+All stages completed; none failed.
+
+**Statistics used here:**
+- Uncertainty is across 5 training seeds (paired evaluation episodes).
+- The hypothesis tests below are one-sample t-tests on per-seed paired
+  differences, n = 5, **uncorrected** for the 16 H-b comparisons.
+
+**Validation (not findings):**
+- **Base models:**
+  - Egocentric heads converged in 5/5 seeds.
+  - Top-down termination heads hit the 300-epoch cap in 3/5 seeds; their
+    validation BCE is ≈ 0.
+  - All encoders hit the 40-epoch cap, with FVU ≤ 3e-4.
+  - Value RMSE: egocentric 0.0505, top-down 0.0577.
+  - All 40 dynamics models met the early-stopping criterion.
+- **Fully privileged cell (perfect dynamics + exact V\*) is not an oracle.**
+  The termination head stays learned in every cell, by design.
+  - Top-down success is 1.00 at H = 1 and 0.973 for H ≥ 2.
+  - The failures are layouts 4476 and 3572, in seeds 2 and 3. At steps-to-goal 4,
+    the agent turns away and never recovers (positive per-step regret).
+  - The 0.000 in the regret table is rounding (≈ 6e-4).
+  - The smoke-stage statement "fully exact cell has zero regret" holds only for seed 0.
+- **Random-policy reference (new, privileged, evaluation only).** A uniform
+  random policy on the same 30 episodes: per-step regret **0.0177**,
+  success **0.152** (20 repetitions).
+- **Observation-constrained reference agent (egocentric):**
+  - success 1.00, regret 0.0018;
+  - regret 0.0084 on steps where the goal has not yet been seen.
+- **Probes** (after the binary-accuracy fix; held-out layouts):
+  - `wall_ahead`: egocentric 0.992 / top-down 0.715 (majority baseline 0.656);
+  - direction: 0.42 / 0.47 (baseline 0.31);
+  - V\* R²: 0.32 / 0.73;
+  - goal-relative position is weak everywhere: subset RMSE is close to the label std.
+- **Inspection:** 8 seed-0 models at H = 8, 64 rule-selected episodes.
+  Every consistency check passed.
+  - **Tolerance change.** `objective_recomputed` initially failed in 5
+    top-down episodes. The cause was float32 batch-size differences, worst
+    relative difference 2.4e-5 at |J| ≈ 2. I changed the tolerance from
+    absolute 1e-5 to relative 1e-4 *after* seeing this failure. The executed
+    decision is checked exactly by a separate check, which passed.
+
+**Findings (5 seeds; Python-side statistics as above):**
+
+1. **The deployable agents perform close to a random policy.** This frames everything below.
+   - Best deployable success is ≈ 0.25 (e.g. egocentric `history_K4` at
+     H = 2: 0.26; top-down `history_K4` at H = 4–6: 0.25–0.27), against 0.15
+     for random.
+   - K = 1 models reach success 0 at H = 6–8, **below** random. Inspection
+     shows oscillation (e.g. turning to face the goal, then away).
+   - Per-step regret of every deployable cell is 0.014–0.018, against 0.0177 for random.
+   - Even with perfect dynamics, the learned value gives random-level
+     success at H = 1 in top-down (0.153). In egocentric it gives 0.31.
+     Value RMSE (0.05–0.06) is several times the typical action gap
+     (0.02–0.04). One-step decisions are therefore dominated by value error.
+2. **H-a supported (exploitation gap grows with horizon).**
+   - gap(H = 8) − gap(H = 2) > 0 in 5/5 seeds for all 8 (observation × condition) combinations.
+   - Training on 4-step rollouts (K = 4) shrinks the gap about 3–20×. Top-down
+     `current_K1` reaches 3.9, because diverged latents (|z| up to 18) push
+     the value head to J ≈ 2, above the maximum possible return of 1.
+3. **H-b not supported as stated.**
+   - **Egocentric:** history is *not* better. At matched capacity, its
+     exploitation gap is larger (+0.07 at H = 4 for K = 1 and K = 4, 5/5
+     seeds). For K = 4 at H = 8, regret is higher (+0.003, 5/5 seeds) and
+     success lower (−0.16 ± 0.05).
+   - **Top-down:** with K = 1, history helps substantially. Gap −0.10 at
+     H = 4 (5/5 seeds); 8-step prediction MSE 0.43–1.17 vs. 1.28–31.6.
+     Success +0.23 at H = 4.
+   - Pre-registered prediction: history helps egocentric and does nothing
+     top-down. The data show roughly the reverse.
+   - **Hypothesis (untested):** the top-down effect is rollout stabilization
+     of 1-step-trained models, not information. It mostly disappears with
+     K = 4.
+   - **Hypothesis (untested):** in egocentric, the extra history input
+     makes the multi-step error worse, and the planner exploits it.
+4. **H-c, mixed or not supported:**
+   - **Prediction error vs. regret by observability.** Across the 20 models,
+     the Spearman correlation of the last-horizon (k = 8) prediction MSE with
+     regret at H = 8 is similar in the two settings (egocentric 0.89,
+     top-down 0.91). One-step MSE correlates with regret *negatively*
+     (−0.63 egocentric, −0.28 top-down). Read with caution: models within a
+     seed share their encoder and heads, and the K = 1/K = 4 split drives
+     much of the correlation.
+   - **Regret higher when goal_seen = 0: not supported for the deployable
+     agents.** The sign varies across conditions and horizons, e.g.
+     `current_K1` H = 8 −0.0031, `current_K4` H = 4 +0.0055. The information
+     limitation is visible for the reference agent (0.0084 vs. 0.0018
+     overall), but deployable errors are random-level and swamp it.
+5. **Attribution (success, H = 8, 2×2 cells).** The dynamics effect (0.44–0.69)
+   exceeds the value effect (0.27–0.38) in every condition and observation
+   setting. At short horizons the order is reversed: in top-down at H = 1,
+   the exact value lifts success from about 0.15 to 0.96.
+
+**Interpretation limits:**
+- Agents near random leave little room to measure how prediction error
+  propagates into decisions. Fixing the value precision relative to the
+  action gap is the precondition for the next round.
+- n = 5 with uncorrected tests: effects with mixed signs across seeds are not claims.
