@@ -12,7 +12,7 @@ from world_model.utils.config import (
 
 EXPECTED_SECTIONS = {
     "environment", "task", "encoder", "dynamics", "heads", "data", "training",
-    "planning", "evaluation", "reproducibility", "logging", "value_ranking", "value_rootcause",
+    "planning", "evaluation", "reproducibility", "logging", "value_ranking", "value_rootcause", "value_labels",
 }
 
 

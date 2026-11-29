@@ -71,6 +71,16 @@ value_rootcause:         # value bottleneck root cause, diagnostic with privileg
   visited_root: outputs/value_diagnostics
   output_root: outputs/value_rootcause
 
+value_labels:            # deployable dense value labels: more expert episodes on the same layouts (docs/value_labels_spec.md)
+  base_dataset_id: core_s9n2_topdown_mixed_v2   # layouts and base labels come from here
+  dataset_id: core_s9n2_topdown_value_labels_v1 # the added episodes (train and val only)
+  collection_seed: 1     # prefix lengths and random prefix actions; the base data used 0
+  seed_range: [5000, 20000]   # fresh env seeds; used only if their layout is a labelled base layout of the split
+  max_multiplier: 4      # collect until the added labels reach max_multiplier x the base label count
+  multipliers: [0, 1, 2, 4]   # nested conditions: added labels = multiplier x base count
+  closed_loop_multiplier: 4
+  output_root: outputs/value_labels
+
 planning:
   method: exhaustive
   horizon: 4

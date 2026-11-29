@@ -86,9 +86,14 @@ def layout_tables(sim: MiniGridSim, cache: LayoutCache, env_seeds, d_scale: floa
 
 
 def expert_label_states(config, split: str, sim: MiniGridSim, cache: LayoutCache) -> list[tuple[int, int]]:
-    """(env_seed, pose index) of every labelled expert state, in dataset order (as `StateValues`)."""
+    """(env_seed, pose index) of every labelled expert state of the config's dataset, in dataset order."""
+    return label_states(load_trajectories(dataset_dir(config) / f"{split}.npz")[0], sim, cache)
+
+
+def label_states(trajectories, sim: MiniGridSim, cache: LayoutCache) -> list[tuple[int, int]]:
+    """(env_seed, pose index) of every labelled state, by replay, in the order `StateValues` uses."""
     states = []
-    for t in load_trajectories(dataset_dir(config) / f"{split}.npz")[0]:
+    for t in trajectories:
         start = t.value_label_start
         if not (t.terminated and 0 <= start < t.num_steps):
             continue

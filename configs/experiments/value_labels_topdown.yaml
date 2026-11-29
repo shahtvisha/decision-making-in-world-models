@@ -1,0 +1,15 @@
+# Deployable dense value labels (docs/value_labels_spec.md): top-down core suite, current_K4 dynamics.
+# The seed and run name are set per run: reproducibility.seed=<s> logging.run_name=topdown_seed<s>.
+environment:
+  name: MiniGrid-SimpleCrossingS9N2-v0
+  observation_mode: topdown
+data:
+  dataset_id: core_s9n2_topdown_mixed_v2
+  condition: mixed
+dynamics:
+  history_length: 1
+training:
+  dynamics: {rollout_steps: 4}
+logging:
+  output_root: outputs/core
+  model_name: current_K4
