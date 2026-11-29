@@ -101,3 +101,45 @@ def test_world_model_keeps_frozen_encoder_frozen_in_train_mode():
     torch.testing.assert_close(z, world_model.encode(images))  # dropout inactive: deterministic
     assert not z.requires_grad
     assert world_model.predict(z, torch.tensor([[0, 1], [1, 1]])).shape == (2, 2, 3)
+
+
+def test_history_dynamics_rollout_matches_manual_loop_and_padding():
+    from world_model.models.dynamics import HistoryMLPDynamics, onehot_with_padding, rollout_with_context
+
+    torch.manual_seed(0)
+    model = HistoryMLPDynamics(feature_dim=3, num_actions=3, history_length=4, hidden_dims=[8], predict_residual=True)
+    context = torch.randn(2, 4, 3)
+    past = torch.tensor([[-1, -1, 2], [0, 1, 2]])
+    actions = torch.tensor([[0, 1], [2, 2]])
+    predicted = rollout_with_context(model, context, past, actions)
+    z1 = model(context, past, actions[:, 0])
+    z2 = model(torch.cat([context[:, 1:], z1[:, None]], 1), torch.cat([past[:, 1:], actions[:, :1]], 1), actions[:, 1])
+    torch.testing.assert_close(predicted, torch.stack([z1, z2], 1))
+    torch.testing.assert_close(onehot_with_padding(torch.tensor([-1, 1]), 3, torch.float32),
+                               torch.tensor([[0.0, 0, 0], [0, 1, 0]]))
+
+
+def test_history_model_capacity_is_matched_to_current_frame_model():
+    from world_model.models.dynamics import build_dynamics, count_parameters
+
+    base = {"name": "mlp", "hidden_dims": [256, 256], "predict_residual": True, "match_capacity": True}
+    current = build_dynamics({"dynamics": {**base, "history_length": 1}}, 64, 3)
+    history = build_dynamics({"dynamics": {**base, "history_length": 4}}, 64, 3)
+    assert abs(count_parameters(history) - count_parameters(current)) / count_parameters(current) < 0.01
+
+
+def test_context_windows_are_identical_sample_sets_for_k1_and_k4():
+    import numpy as np
+
+    from world_model.data.dataset import ContextWindowDataset
+    from world_model.data.trajectory import Trajectory
+
+    obs = np.arange(6 * 2, dtype=np.float32).reshape(6, 2)
+    traj = Trajectory(obs, np.array([0, 1, 2, 0, 1]), np.zeros(5), 0, 0, False, True)
+    k1, k4 = ContextWindowDataset([traj], 1, 2), ContextWindowDataset([traj], 4, 2)
+    assert len(k1) == len(k4) == 4
+    item = k4[1]  # t = 1: context o_{-2..1} -> [o0, o0, o0, o1], past a_{-2..0} -> [-1, -1, 0]
+    np.testing.assert_array_equal(item["context"].numpy(), obs[[0, 0, 0, 1]])
+    assert item["past_actions"].tolist() == [-1, -1, 0]
+    np.testing.assert_array_equal(item["targets"].numpy(), obs[[2, 3]])
+    np.testing.assert_array_equal(k1[1]["targets"].numpy(), item["targets"].numpy())

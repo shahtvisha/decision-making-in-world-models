@@ -5,21 +5,13 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: Pipeline. The MiniGrid pipeline works end to end; first smoke experiments are done.
+- Phase: Core suite. Milestone-6 implementation done and validated; the multi-seed core suite is next.
 - Completed:
-  - repository setup;
-  - initial architecture;
-  - clarified research direction and protocol (`docs/research_specification.md`);
-  - MiniGrid adapter with validated exact oracles;
-  - layout-disjoint data collection;
-  - conv-AE / dynamics / heads training;
-  - prediction and closed-loop planning evaluation.
-- In progress: None.
-- Next steps (milestone 6):
-  - observation-constrained reference agent and stratification;
-  - representation probes;
-  - history-based dynamics;
-  - multi-seed runs for experiments 1–3.
+  - milestones 1–5;
+  - milestone 6 implementation: value/dynamics factorial, observation-constrained reference agent, probes, history dynamics, convergence criteria, seed-paired evaluation, suite runner, SLURM script;
+  - protocol pre-registered (spec §12).
+- In progress: core suite (5 seeds × 2 observation settings).
+- Next steps: aggregate across seeds; test H-a, H-b, H-c (spec §12.4).
 
 ## Research Timeline
 
@@ -394,3 +386,59 @@ Observations to test with more seeds:
 4. **Multi-seed (≥ 5) runs** for experiments 1–3 with controlled variants
    (rollout-loss K ∈ {1, 4}, data conditions), and the pre-registered
    iso-error test (spec §9).
+
+### 2026-11-28: Milestone 6, Implementation (value bottleneck, reference agent, probes, history)
+
+**Objective:** Implement the user's adjustments before running the
+multi-seed suite:
+1. resolve the value-head bottleneck (factorial value × dynamics ablation);
+2. add an observation-constrained reference and stratification;
+3. validate the representation with probes;
+4. compare history and current-frame models at matched capacity;
+5. train dynamics to convergence and compare K ∈ {1, 4};
+6. use ≥ 5 training seeds with paired evaluation.
+
+**Implemented (each with tests; 96 passing):**
+- **Factorial cells:** value ∈ {learned, exact V*} × dynamics ∈ {learned, perfect}.
+  - Exact V* = V* of the nearest pose latent in the layout's observation table, averaged over poses with identical latents (aliasing).
+  - Diagnostic only; the termination head stays learned.
+  - A fully exact cell (perfect dynamics, exact V*, exact termination) is tested to recover Q*-optimal actions with zero regret at H = 1 and 3.
+- **`OptimisticMappingAgent`:** observation-constrained reference.
+  - Input: the symbolic egocentric view, the same information as the RGB image.
+  - Own-frame map with exact odometry; optimistic shortest paths (unknown = free); frontier exploration until the goal is seen; no pose or compass.
+  - Tests: its map matches the true layout under the frame transform; it solves 30/30 episodes.
+- **Per-step stratification:** goal_visible, goal_seen, info_sufficient (from a shadow reference fed the same views and actions), and reference_regret. With top-down observations all labels are full-information.
+- **Linear probes** (ridge, L2 chosen on val layouts, scored on test layouts) for direction, wall ahead, relative goal position (split by visibility), and V*, with labels from deterministic replay.
+- **`HistoryMLPDynamics`** (k = 4 latents + 3 previous actions).
+  - Capacity matched: 99,648 vs. 99,624 parameters (hidden width 190 vs. 256).
+  - All dynamics models train and evaluate on identical `ContextWindowDataset` windows.
+  - `MPCAgent` keeps the matching context.
+- **Early stopping:** stop when validation loss fails to improve by 0.1% for `patience` epochs. Every summary records `converged`.
+- **Prefixed expert collection** (U{0..16} random steps, then the expert). Value labels come only from the expert segment (`value_label_start`).
+- **Base/model run layout** (encoder and heads shared within a seed), a resumable `scripts/run_core_suite.py`, `scripts/aggregate_core_suite.py` (uncertainty across seeds), and `slurm/core_suite.sh` (array over observation × seed; partition passed at submit time).
+
+**Bugs found and fixed (verified):**
+1. **Unsolvable episodes.** SimpleCrossing opens only the gaps on one
+   generated path, so some rooms are sealed. 15.4% of uniform random S9N2
+   starts could not reach the goal (500 seeds). 3/20 smoke evaluation
+   episodes were unsolvable. On solvable episodes the smoke perfect-dynamics
+   H = 8 success was 11/17 (egocentric) and 7/17 (top-down). Starts are now
+   drawn from goal-connected cells, tested for S9N1–S11N5 × 200 seeds.
+2. **Evaluation episodes depended on the training seed** (seed + 2). They
+   now use `evaluation.episode_seed`, so episodes are identical across seeds
+   and conditions.
+3. **Collected data depended on the training seed.** It now uses
+   `data.collection_seed`.
+4. **`encode_trajectories` dropped `value_label_start`.** It now uses
+   `dataclasses.replace`, so new fields cannot be dropped silently.
+
+**Decisions:**
+- **Compute:** the suite is CPU-bound (MiniGrid stepping, small MLPs), so a
+  GPU gives little benefit. The Brown CS cluster is useful for parallel
+  seeds: `slurm/core_suite.sh` runs one (observation, seed) per array task.
+  Locally, the runner uses single-thread worker processes.
+- **History-model heads stay current-frame,** keeping the objective
+  controlled. Limitation recorded in spec §12.5.
+- **Smoke runs:** logs and metadata are archived in
+  `experiments/smoke_2026-11-28/` with validity notes. Checkpoints and data
+  are not versioned.

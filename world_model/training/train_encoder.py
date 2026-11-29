@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Sequence
 
 import numpy as np
@@ -38,6 +39,7 @@ def train_autoencoder(
     seed: int,
     writer: MetricsWriter,
     max_fraction_unexplained: float = 0.9,
+    patience: int | None = None,
 ) -> dict[str, float]:
     """Fit encoder + decoder on the residual from the mean training image, then
     set the feature standardization from train-split latents.
@@ -65,7 +67,7 @@ def train_autoencoder(
         model, loss_fn,
         make_loader(FrameDataset(train), batch_size, shuffle=True, seed=seed),
         make_loader(FrameDataset(val), batch_size, shuffle=False, seed=seed),
-        epochs, learning_rate, writer, tag="encoder",
+        epochs, learning_rate, writer, tag="encoder", patience=patience,
     )
     val_frames = FrameDataset(val).frames.astype(np.float32) / 255.0
     mean_image_mse = float(((val_frames - mean_image.permute(1, 2, 0).numpy()) ** 2).mean())
@@ -95,11 +97,7 @@ def encode_frames(encoder: ConvEncoder, frames: np.ndarray, batch_size: int, sta
 
 def encode_trajectories(encoder: ConvEncoder, trajectories: Sequence[Trajectory], batch_size: int) -> list[Trajectory]:
     """Same trajectories with observations replaced by standardized features (T+1, D)."""
+    # dataclasses.replace carries every other field over, so new Trajectory fields cannot be dropped silently.
     return [
-        Trajectory(
-            observations=encode_frames(encoder, t.observations, batch_size),
-            actions=t.actions, rewards=t.rewards, episode_id=t.episode_id, env_seed=t.env_seed,
-            terminated=t.terminated, truncated=t.truncated, behavior=t.behavior,
-        )
-        for t in trajectories
+        dataclasses.replace(t, observations=encode_frames(encoder, t.observations, batch_size)) for t in trajectories
     ]

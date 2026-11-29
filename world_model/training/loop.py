@@ -44,8 +44,16 @@ def fit(
     writer: MetricsWriter,
     tag: str,
     weight_decay: float = 0.0,
+    patience: int | None = None,
+    min_relative_improvement: float = 1e-3,
 ) -> dict[str, float]:
     """Train with Adam. Restores the parameters with the lowest validation loss.
+
+    Early stopping: with `patience`, training stops once the validation loss
+    has not improved by more than `min_relative_improvement` (relative) for
+    `patience` consecutive epochs. `epochs` is then a cap. The returned
+    `converged` flag is True only if early stopping triggered. A run that hits
+    the cap is reported as not converged rather than silently accepted.
 
     Model selection uses validation data only; the test split is never touched
     here. Raises if the training loss becomes non-finite.
@@ -54,6 +62,8 @@ def fit(
                                  weight_decay=weight_decay)
     best = {"val_loss": float("inf"), "epoch": -1}
     best_state = copy.deepcopy(model.state_dict())
+    stale = 0
+    converged = False
     for epoch in range(epochs):
         model.train()
         running, count = 0.0, 0
@@ -69,9 +79,14 @@ def fit(
             count += size
         val_loss = evaluate_loss(model, val_loader, loss_fn)
         writer.write({"stage": tag, "epoch": epoch, "train_loss": running / count, "val_loss": val_loss})
+        improved = val_loss < best["val_loss"] * (1.0 - min_relative_improvement)
         if val_loss < best["val_loss"]:
             best = {"val_loss": val_loss, "epoch": epoch, "train_loss": running / count}
             best_state = copy.deepcopy(model.state_dict())
+        stale = 0 if improved else stale + 1
+        if patience is not None and stale >= patience:
+            converged = True
+            break
     model.load_state_dict(best_state)
     model.eval()
-    return best
+    return {**best, "epochs_run": epoch + 1, "converged": converged}

@@ -29,13 +29,15 @@ def test_discounted_returns_hand_values():
     np.testing.assert_allclose(discounted_returns(rewards, 0.9), [-0.01 - 0.009 + 0.81, -0.01 + 0.9, 1.0])
 
 
-def _traj(steps, behavior, terminated, dim=4, seed=0):
+def _traj(steps, behavior, terminated, dim=4, seed=0, label_start=None):
     rng = np.random.default_rng(seed)
     rewards = -0.01 * np.ones(steps)
     if terminated:
         rewards[-1] = 1.0
+    if label_start is None:
+        label_start = 0 if behavior == "expert" else -1
     return Trajectory(rng.normal(size=(steps + 1, dim)).astype(np.float32), rng.integers(0, 3, steps),
-                      rewards, seed, seed, terminated, not terminated, behavior)
+                      rewards, seed, seed, terminated, not terminated, behavior, label_start)
 
 
 def test_head_datasets_use_only_valid_labels():
@@ -45,6 +47,10 @@ def test_head_datasets_use_only_valid_labels():
     values = StateValues(trajs, discount=0.9)
     assert len(values) == 5  # only the terminated expert episode
     np.testing.assert_allclose(values.g.numpy(), discounted_returns(trajs[0].rewards, 0.9), rtol=1e-6)
+    prefixed = StateValues([_traj(6, "expert", True, seed=3, label_start=2)], discount=0.9)
+    assert len(prefixed) == 4  # random prefix of 2 steps is not labelled
+    np.testing.assert_allclose(prefixed.g.numpy(), discounted_returns(-0.01 * np.r_[np.ones(5), -100.0], 0.9)[2:],
+                               rtol=1e-6)
     with pytest.raises(ValueError, match="expert"):
         StateValues([trajs[1]], 0.9)
 

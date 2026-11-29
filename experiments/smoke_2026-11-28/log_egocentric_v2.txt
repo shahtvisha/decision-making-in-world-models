@@ -1,0 +1,12 @@
+2026-11-28 18:44:03,673 INFO world_model: training encoder on 685 train episodes
+2026-11-28 18:54:41,413 INFO world_model: training dynamics
+2026-11-28 18:54:46,797 INFO world_model: training termination and value heads
+2026-11-28 18:54:51,189 INFO world_model: done: outputs/smoke_s9n2_ego_seed0_v2
+outputs/smoke_s9n2_ego_seed0_v2
+outputs/smoke_s9n2_ego_seed0_v2/prediction.json
+/Users/tvishashah/research/decision-making-in-world-models/world_model/evaluation/planning_experiment.py:111: RuntimeWarning: Mean of empty slice
+  mean = {key: float(np.nanmean([m[key] for m in steps])) for key in steps[0]} if steps else {}
+/Users/tvishashah/research/decision-making-in-world-models/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+outputs/smoke_s9n2_ego_seed0_v2/planning/summary.json
+( .venv/bin/python -m scripts.train_world_model --experiment $E &&  -m   $E -)  323.67s user 19.56s system 38% cpu 14:59.27 total

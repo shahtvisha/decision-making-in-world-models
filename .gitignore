@@ -40,3 +40,4 @@ api_keys.yaml
 .DS_Store
 .vscode/
 .idea/
+/slurm_logs

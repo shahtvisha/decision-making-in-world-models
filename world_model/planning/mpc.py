@@ -37,6 +37,7 @@ from dataclasses import dataclass
 import numpy as np
 import torch
 
+from world_model.models.dynamics import rollout_with_context
 from world_model.models.world_model import WorldModel
 from world_model.planning.objectives import Objective
 
@@ -132,10 +133,15 @@ def first_action_values(candidates: torch.Tensor, scores: torch.Tensor, action_i
 
 
 class MPCAgent:
-    """Receding-horizon agent. Its only inputs are observation and goal images.
+    """Receding-horizon agent. Its only inputs are observation and goal images,
+    plus its own memory of past encoded observations and executed actions.
 
+    For a dynamics model with `history_length` k, the agent keeps its last k
+    latents and k-1 actions as rollout context. Before the episode start, the
+    context is padded like training windows (first frame repeated, action -1).
     `last_plan` keeps the most recent `PlanResult`, so that the evaluation
     harness can compare the planner's candidate scores with oracle values.
+    Subclasses (evaluation diagnostics) may override `_predictor`.
 
     Note: the constructor moves `world_model` to `device` and puts it in eval
     mode *in place*. Do not share the instance with a training loop.
@@ -155,6 +161,9 @@ class MPCAgent:
         self._z_goal: torch.Tensor | None = None
         self._started = False
         self.last_plan: PlanResult | None = None
+        self.history_length = int(getattr(world_model.dynamics, "history_length", 1))
+        self._latents: list[torch.Tensor] = []
+        self._actions: list[int] = []
 
     def _encode(self, observation: np.ndarray) -> torch.Tensor:
         batch = torch.as_tensor(observation).unsqueeze(0).to(self.device)
@@ -166,11 +175,33 @@ class MPCAgent:
         self._z_goal = None if goal_observation is None else self._encode(goal_observation)
         self.last_plan = None
         self._started = True
+        self._latents, self._actions = [], []
 
     def act(self, observation: np.ndarray) -> int:
         if not self._started:
             raise RuntimeError("call reset() before act()")
-        self.last_plan = plan(
-            self._encode(observation), self._z_goal, self.world_model.predict, self.candidates, self.objective
-        )
+        z = self._encode(observation)
+        self._latents = (self._latents + [z])[-self.history_length :]
+        self.last_plan = plan(z, self._z_goal, self._predictor(), self.candidates, self.objective)
+        self._actions = (self._actions + [self.last_plan.first_action])[-max(self.history_length - 1, 1) :]
         return self.last_plan.first_action
+
+    def context(self) -> tuple[torch.Tensor, torch.Tensor]:
+        """(1, k, D) latents and (1, k-1) past actions, padded as in ContextWindowDataset."""
+        k = self.history_length
+        latents = [self._latents[0]] * (k - len(self._latents)) + self._latents
+        past = self._actions[-(k - 1) :] if k > 1 and self._actions else []
+        past = [-1] * (k - 1 - len(past)) + past
+        return (torch.stack(latents).unsqueeze(0),
+                torch.tensor(past, dtype=torch.int64, device=self.device).view(1, k - 1))
+
+    def _predictor(self) -> PredictFn:
+        context, past = self.context()
+        dynamics = self.world_model.dynamics
+
+        def predict(_z_batch: torch.Tensor, candidates: torch.Tensor) -> torch.Tensor:
+            n = candidates.shape[0]
+            return rollout_with_context(dynamics, context.expand(n, *context.shape[1:]),
+                                        past.expand(n, past.shape[1]), candidates)
+
+        return predict

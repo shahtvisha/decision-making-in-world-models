@@ -30,7 +30,8 @@ dynamics:
   name: mlp
   hidden_dims: [256, 256]
   predict_residual: true
-  history_length: 1      # 1 = current frame only; history models are the next milestone
+  history_length: 1      # 1 = current frame; 4 = observation/action history (HistoryMLPDynamics)
+  match_capacity: true   # history model widths chosen to match the k=1 parameter count
 
 heads:                   # termination and value heads (shared objective components)
   hidden_dims: [128, 128]
@@ -41,16 +42,19 @@ data:
   layout_seed_range: [0, 5000]           # seeds scanned; split by layout content, not by seed
   split_fractions: {train: 0.7, val: 0.15, test: 0.15}   # fractions of distinct layouts
   split_seed: 0
+  collection_seed: 0                     # fixed per dataset; independent of training seeds
   condition: mixed                       # random | expert | mixed
   mixed_expert_fraction: 0.5             # fraction of *transitions* from the expert in "mixed"
   transitions: {train: 20000, val: 4000, test: 4000}     # equal budget across conditions
   max_episode_steps: 64                  # cap per collected episode (random walks rarely terminate)
+  expert_random_prefix_max: 16           # goal-directed episodes: U{0..16} random steps, then the expert
 
 training:
   device: cpu
-  encoder: {epochs: 10, batch_size: 128, learning_rate: 1.0e-3, max_fraction_unexplained: 0.9}  # FVU guard
-  dynamics: {rollout_steps: 1, epochs: 30, batch_size: 256, learning_rate: 1.0e-3, weight_decay: 0.0}
-  heads: {epochs: 30, batch_size: 256, learning_rate: 1.0e-3}
+  # epochs are caps; training stops when val loss fails to improve by 0.1% for `patience` epochs
+  encoder: {epochs: 40, patience: 5, batch_size: 128, learning_rate: 1.0e-3, max_fraction_unexplained: 0.9}
+  dynamics: {rollout_steps: 1, epochs: 300, patience: 15, batch_size: 256, learning_rate: 1.0e-3, weight_decay: 0.0}
+  heads: {epochs: 300, patience: 15, batch_size: 256, learning_rate: 1.0e-3}
 
 planning:
   method: exhaustive
@@ -62,7 +66,9 @@ evaluation:
   prediction_horizons: [1, 2, 4, 6, 8]
   planning_horizons: [1, 2, 4, 6, 8]
   num_eval_episodes: 30
-  max_episode_steps: 100
+  episode_seed: 0                        # fixed: identical held-out episodes for every seed and condition
+  max_episode_steps: 60                  # > 2x the longest S9N2 shortest path
+  factorial: true                        # value {learned, exact-V*} x dynamics {learned, perfect} diagnostics
   ranking_atol: 1.0e-9                   # oracle values are exact (deterministic), so ties are exact
 
 reproducibility:
@@ -71,4 +77,5 @@ reproducibility:
 
 logging:
   output_root: outputs
-  run_name: null                         # outputs/<run_name>/ holds models, features, metrics
+  run_name: null                         # outputs/<run_name>/: encoder, heads, features (shared within a seed)
+  model_name: default                    # outputs/<run_name>/models/<model_name>/: one dynamics model

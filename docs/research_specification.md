@@ -217,3 +217,84 @@ results are examined.
 
 Stretch goals, only after 1–6: a manipulation extension, and image-space
 vs. latent prediction (see research_log.md for the recommendation).
+
+## 12. Core suite protocol (pre-registered 2026-11-28, before any multi-seed results)
+
+### 12.1 Matrix
+
+| Factor | Levels | Notes |
+|---|---|---|
+| Observation O | egocentric (primary), top-down (fully observed control) | separate datasets, same layouts and seeds |
+| Dynamics input M | current frame (k = 1), history (k = 4 latents + 3 previous actions) | parameter counts matched within 1% (99.6k) |
+| Rollout loss K | 1 (teacher forcing), 4 (multi-step through own predictions) | same windows for every M (`ContextWindowDataset`) |
+| Training seed S | 0, 1, 2, 3, 4 | retrains encoder, heads, and dynamics; data fixed (`collection_seed` 0) |
+| Planning horizon H | 1, 2, 4, 6, 8 | exhaustive, 3^H candidates |
+| **Diagnostic** value V | learned V̂ / exact V* (decoded to the nearest pose latent, averaged over aliased poses) | privileged upper bound |
+| **Diagnostic** dynamics D | learned / perfect (encoded true future observations) | privileged; clairvoyant when egocentric |
+| References | state-informed oracle (Q*-greedy); observation-constrained mapping agent (egocentric) | the oracle has regret 0 and success 1 by construction |
+
+Within a seed, the encoder and heads are shared by all four (M, K) models,
+which keeps the representation and objective controlled. The perfect-dynamics
+cells depend only on (O, S).
+
+Totals per O: 5 bases, 20 dynamics models, and 20 × 2 learned-dynamics cells
+plus 5 × 2 perfect-dynamics cells, each at 5 horizons.
+
+**Fixed settings:**
+- S9N2, random goal-connected starts;
+- mixed data (50% expert transitions, expert prefix U{0..16}), budget 20k/4k/4k;
+- R = 1, c = 0.01, γ = 0.99;
+- conv-AE latent 64; dynamics MLP [256, 256] residual; heads [128, 128];
+- early stopping on validation loss (encoder patience 5; dynamics and heads 15); runs that hit the epoch cap are flagged unconverged;
+- 30 paired held-out-layout episodes (`episode_seed` 0), max 60 steps.
+
+### 12.2 Metrics
+
+- **Decision (primary):** success rate; mean per-step state-informed regret
+  V*(s) − Q*(s, a); cumulative regret.
+- **Prediction (primary):** per-horizon MSE on held-out windows (standardized
+  features) vs. the copy baseline; cosine distance (secondary).
+- **Mechanism:**
+  - exploitation gap J_model(c*) − J_sim_latent(c*) vs. the mean score bias;
+  - top-action agreement with Q*;
+  - sequence-level Spearman of J_model vs. G_sim;
+  - agreement of the model's decision with the perfect-dynamics decision.
+- **Stratification:**
+  - goal_seen (the goal has entered the egocentric view at some point this episode);
+  - info_sufficient (the observation-constrained reference, shadowing the same views and actions, picks a Q*-optimal action).
+- **Attribution (2 × 2, per seed):** value effect = mean over D of (exact − learned V);
+  dynamics effect = mean over V of (perfect − learned D); interaction.
+- **Representation:** linear-probe accuracy / R² on held-out layouts for
+  direction, wall ahead, relative goal position (split by goal visibility),
+  and V*.
+
+### 12.3 Analysis plan
+
+- **Unit of replication: the training seed** (n = 5). Each seed contributes
+  its mean over the 30 paired episodes. Conditions are compared by
+  **paired per-seed differences** (history − current at equal K; K4 − K1;
+  across H), reported as mean ± SEM together with the five per-seed values.
+  Episode-level SEM is reported only as within-seed precision.
+- Correlations across models (20 per O) are reported with the caveat that
+  models within a seed share the encoder and heads.
+
+### 12.4 Hypotheses
+
+| Hypothesis | Operationalized as | Prediction |
+|---|---|---|
+| H-a | exploitation gap(H = 8) − gap(H = 2), deployable cell, per seed | > 0 for both O |
+| H-b | history − current, regret and exploitation gap at H ∈ {4, 8} | < 0 for egocentric; ≈ 0 for top-down |
+| H-c | prediction-vs-decision relationship by observability | correlation of MSE with regret differs between O; regret higher when goal_seen = 0 |
+
+Everything else is exploratory.
+
+### 12.5 Known limitations
+
+- One dataset per O, so data variance is not sampled.
+- One difficulty level (S9N2).
+- The heads are current-frame even for history dynamics, so memory can help
+  only through the dynamics. History-conditioned heads are a separate
+  ablation.
+- Exact V* depends on nearest-latent decoding.
+- The termination head is learned in every cell.
+- Perfect dynamics are clairvoyant under partial observability.

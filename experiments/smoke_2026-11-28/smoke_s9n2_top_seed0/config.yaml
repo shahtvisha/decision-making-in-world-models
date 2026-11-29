@@ -1,0 +1,95 @@
+environment:
+  name: MiniGrid-SimpleCrossingS9N2-v0
+  observation_mode: topdown
+  tile_size: 8
+  action_ids:
+  - 0
+  - 1
+  - 2
+  max_episode_steps: null
+  randomize_start: true
+task:
+  goal_reward: 1.0
+  step_cost: 0.01
+  lava_reward: null
+  discount: 0.99
+encoder:
+  name: conv_ae
+  latent_dim: 64
+  channels:
+  - 32
+  - 64
+  - 64
+  freeze: true
+dynamics:
+  name: mlp
+  hidden_dims:
+  - 256
+  - 256
+  predict_residual: true
+  history_length: 1
+heads:
+  hidden_dims:
+  - 128
+  - 128
+data:
+  root: data
+  dataset_id: s9n2_top_mixed_v1
+  layout_seed_range:
+  - 0
+  - 5000
+  split_fractions:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  split_seed: 0
+  condition: mixed
+  mixed_expert_fraction: 0.5
+  transitions:
+    train: 20000
+    val: 4000
+    test: 4000
+  max_episode_steps: 64
+training:
+  device: cpu
+  encoder:
+    epochs: 10
+    batch_size: 128
+    learning_rate: 0.001
+  dynamics:
+    rollout_steps: 1
+    epochs: 30
+    batch_size: 256
+    learning_rate: 0.001
+    weight_decay: 0.0
+  heads:
+    epochs: 30
+    batch_size: 256
+    learning_rate: 0.001
+planning:
+  method: exhaustive
+  horizon: 4
+  objective: task
+  max_candidates: 10000
+evaluation:
+  prediction_horizons:
+  - 1
+  - 2
+  - 4
+  - 6
+  - 8
+  planning_horizons:
+  - 1
+  - 2
+  - 4
+  - 6
+  - 8
+  num_eval_episodes: 20
+  max_episode_steps: 100
+  ranking_atol: 1.0e-09
+reproducibility:
+  seed: 0
+  deterministic_algorithms: false
+logging:
+  output_root: outputs
+  run_name: smoke_s9n2_top_seed0

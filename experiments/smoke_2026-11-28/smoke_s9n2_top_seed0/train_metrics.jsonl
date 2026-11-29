@@ -1,0 +1,8 @@
+{"stage": "encoder", "epoch": 0, "train_loss": 0.017064019142071757, "val_loss": 0.004947605251493766}
+{"stage": "encoder", "epoch": 1, "train_loss": 0.00221817244869143, "val_loss": 0.0018943295167766195}
+{"stage": "encoder", "epoch": 2, "train_loss": 0.001109973165936986, "val_loss": 0.0013225181891470114}
+{"stage": "encoder", "epoch": 3, "train_loss": 0.0009304846536157196, "val_loss": 0.0009950112813984276}
+{"stage": "encoder", "epoch": 4, "train_loss": 0.0008809880484267899, "val_loss": 0.0009303040616180839}
+{"stage": "encoder", "epoch": 5, "train_loss": 0.0008657814468206494, "val_loss": 0.0009031927880357154}
+{"stage": "encoder", "epoch": 6, "train_loss": 0.0008421212021431719, "val_loss": 0.0008520430174670479}
+{"stage": "encoder", "epoch": 7, "train_loss": 0.0006775619545004093, "val_loss": 0.0007567315400233015}

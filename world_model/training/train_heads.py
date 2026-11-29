@@ -4,10 +4,11 @@ Labels come only from agent-visible data:
 * termination: 1 for the last transition of an episode that *terminated*,
   0 for every other transition (time-limit truncation is not termination);
 * value: discounted Monte Carlo return-to-go, from the stored rewards, of
-  every state in *terminated expert* episodes. For an optimal expert in a
-  deterministic environment these returns equal V*(s). Random-walk and
-  truncated episodes are excluded because their returns are censored or
-  reflect a different policy.
+  every state from `value_label_start` onward in *terminated* episodes, i.e.
+  states from which an optimal expert acted to the goal. For an optimal
+  expert in a deterministic environment these returns equal V*(s). Random
+  prefixes, random-walk episodes, and truncated episodes are excluded,
+  because their returns are censored or reflect a different policy.
 """
 
 from __future__ import annotations
@@ -59,11 +60,13 @@ class StateValues(Dataset):
     def __init__(self, trajectories: Sequence[Trajectory], discount: float) -> None:
         z, g = [], []
         for t in trajectories:
-            if t.behavior == "expert" and t.terminated:
-                z.append(t.observations[:-1])  # exclude the terminal observation (value 0 by definition)
-                g.append(discounted_returns(t.rewards, discount))
+            start = t.value_label_start
+            if t.terminated and 0 <= start < t.num_steps:
+                # Exclude the terminal observation (value 0 by definition).
+                z.append(t.observations[start:-1])
+                g.append(discounted_returns(t.rewards, discount)[start:])
         if not z:
-            raise ValueError("no terminated expert episodes: value labels unavailable (data condition 'random'?)")
+            raise ValueError("no labelled expert segments: value labels unavailable (data condition 'random'?)")
         self.z = torch.as_tensor(np.concatenate(z), dtype=torch.float32)
         self.g = torch.as_tensor(np.concatenate(g), dtype=torch.float32)
 
@@ -85,6 +88,7 @@ def train_heads(
     learning_rate: float,
     seed: int,
     writer: MetricsWriter,
+    patience: int | None = None,
 ) -> dict[str, dict[str, float]]:
     term_train, term_val = TransitionTermination(train), TransitionTermination(val)
     positives = float(term_train.y.sum())
@@ -102,9 +106,9 @@ def train_heads(
 
     term_best = fit(termination, termination_loss,
                     make_loader(term_train, batch_size, True, seed), make_loader(term_val, batch_size, False, seed),
-                    epochs, learning_rate, writer, tag="termination")
+                    epochs, learning_rate, writer, tag="termination", patience=patience)
     value_best = fit(value, value_loss,
                      make_loader(StateValues(train, discount), batch_size, True, seed),
                      make_loader(StateValues(val, discount), batch_size, False, seed),
-                     epochs, learning_rate, writer, tag="value")
+                     epochs, learning_rate, writer, tag="value", patience=patience)
     return {"termination": term_best, "value": value_best}

@@ -203,3 +203,14 @@ def test_task_objective_with_exact_components_equals_planning_aligned_oracle():
         poses, _, _, _ = graph.rollout(start, sequences.numpy())
         scores = objective(eye[start], eye[torch.as_tensor(poses)], sequences)
         np.testing.assert_allclose(scores.numpy(), graph.sequence_values(start, sequences.numpy()), atol=1e-12)
+
+
+@pytest.mark.parametrize("env_id", ["MiniGrid-SimpleCrossingS9N1-v0", "MiniGrid-SimpleCrossingS9N2-v0",
+                                    "MiniGrid-SimpleCrossingS9N3-v0", "MiniGrid-SimpleCrossingS11N5-v0"])
+def test_random_starts_are_always_solvable(env_id):
+    """Regression: some rooms are sealed off; random starts must never land there."""
+    sim = MiniGridSim(env_id, "egocentric", 8, REWARD, randomize_start=True)
+    for seed in range(200):
+        sim.reset(seed)
+        graph = PoseGraph(sim, GAMMA)
+        assert np.isfinite(graph.steps_to_goal[graph.index[sim.pose()]]), seed

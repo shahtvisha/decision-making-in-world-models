@@ -45,6 +45,9 @@ def test_collect_script_writes_budgeted_agent_only_splits(tmp_path):
     # The expert reaches the goal unless the 20-step collection cap cuts the episode first.
     assert all((t.terminated and t.rewards[-1] == 1.0) or (t.truncated and t.num_steps == 20) for t in expert)
     assert any(t.terminated for t in expert)
+    assert all(0 <= t.value_label_start <= 16 for t in expert) and all(t.value_label_start == -1 for t in train
+                                                                      if t.behavior == "random")
+    assert len({t.value_label_start for t in expert}) > 1  # prefixes actually vary
     assert len({t.env_seed for t in train}) == len(train)  # every episode has a fresh seed
     assert metadata["git"]["commit"] is not None or "error" in metadata["git"]
 

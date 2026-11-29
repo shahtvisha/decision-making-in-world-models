@@ -1,0 +1,20 @@
+{
+  "timestamp_utc": "2026-11-28T23:44:03.240049+00:00",
+  "command": [
+    "/Users/tvishashah/research/decision-making-in-world-models/scripts/train_world_model.py",
+    "--experiment",
+    "configs/experiments/smoke_s9n2_egocentric.yaml"
+  ],
+  "python": "3.12.12 (main, Dec  5 2025, 21:10:47) [Clang 21.1.4 ]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "PyYAML": "6.0.4"
+  },
+  "cuda": null,
+  "git": {
+    "commit": "dda9d0a4c7233ddea5c722e014d2485dffb20e2e",
+    "dirty": true
+  }
+}

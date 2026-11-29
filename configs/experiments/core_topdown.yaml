@@ -1,0 +1,10 @@
+# Core suite (milestone 6): topdown observations, S9N2, mixed data.
+# Seeds, model names, and dynamics conditions are set by scripts/run_core_suite.py.
+environment:
+  name: MiniGrid-SimpleCrossingS9N2-v0
+  observation_mode: topdown
+data:
+  dataset_id: core_s9n2_topdown_mixed_v2
+  condition: mixed
+logging:
+  output_root: outputs/core

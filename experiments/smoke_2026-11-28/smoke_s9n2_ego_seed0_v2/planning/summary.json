@@ -1,0 +1,594 @@
+{
+  "seeds": [
+    4692,
+    1195,
+    4175,
+    1540,
+    1840,
+    4369,
+    3205,
+    2330,
+    3826,
+    626,
+    4561,
+    1268,
+    587,
+    1126,
+    62,
+    3289,
+    3464,
+    3284,
+    1099,
+    1111
+  ],
+  "horizons": {
+    "1": {
+      "num_episodes": 20,
+      "success": {
+        "mean": 0.05,
+        "sem": 0.04999999999999999,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "length": {
+        "mean": 95.25,
+        "sem": 4.75,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "cumulative_regret": {
+        "mean": 1.4237658170808218,
+        "sem": 0.16410845830970772,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_regret": {
+        "mean": 0.01423765817080822,
+        "sem": 0.0016410845830970775,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_regret_perfect_dynamics": {
+        "mean": 0.0069579027824026255,
+        "sem": 0.00227591737460934,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_model_matches_perfect_dynamics": {
+        "mean": 0.426,
+        "sem": 0.11003683593759817,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_top_agreement": {
+        "mean": 0.22749999999999998,
+        "sem": 0.091995065657149,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_top_agreement_perfect_dynamics": {
+        "mean": 0.6485,
+        "sem": 0.10870112331768386,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_kendall_first_action": {
+        "mean": -0.4250369073790731,
+        "sem": 0.11280156080837858,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_kendall_first_action_perfect_dynamics": {
+        "mean": 0.35058452628083087,
+        "sem": 0.15704818999416795,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_sequences": {
+        "mean": -0.48765412428421584,
+        "sem": 0.12502562948866539,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_sequences_perfect_dynamics": {
+        "mean": 0.3668449217271465,
+        "sem": 0.17220929454750353,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_model_vs_perfect_dynamics": {
+        "mean": -0.10774999999999998,
+        "sem": 0.16850014641567898,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_exploitation_gap": {
+        "mean": -0.010749599605798719,
+        "sem": 0.002738857913135918,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_mean_score_bias": {
+        "mean": -0.09567611268659433,
+        "sem": 0.005091811755240153,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_action_gap": {
+        "mean": 0.010022524333900011,
+        "sem": 0.0024748501953997205,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_steps_to_goal": {
+        "mean": Infinity,
+        "sem": NaN,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_goal_visible": {
+        "mean": 0.065,
+        "sem": 0.04604059993207369,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "excess_steps_successful": {
+        "mean": 0.0,
+        "sem": NaN,
+        "n": 1
+      }
+    },
+    "2": {
+      "num_episodes": 20,
+      "success": {
+        "mean": 0.1,
+        "sem": 0.06882472016116853,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "length": {
+        "mean": 90.95,
+        "sem": 6.228742797877054,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "cumulative_regret": {
+        "mean": 1.336804222162701,
+        "sem": 0.17789847047128896,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_regret": {
+        "mean": 0.01336804222162701,
+        "sem": 0.0017789847047128898,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_regret_perfect_dynamics": {
+        "mean": 0.007497686787155605,
+        "sem": 0.0022175906019138974,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_model_matches_perfect_dynamics": {
+        "mean": 0.47438888888888897,
+        "sem": 0.08782970834129213,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_top_agreement": {
+        "mean": 0.4325,
+        "sem": 0.08951881601681644,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_top_agreement_perfect_dynamics": {
+        "mean": 0.7198888888888888,
+        "sem": 0.08937411059095707,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_kendall_first_action": {
+        "mean": 0.004733916666020756,
+        "sem": 0.11723481621252854,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_kendall_first_action_perfect_dynamics": {
+        "mean": 0.5225265076928037,
+        "sem": 0.11702780045439248,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_sequences": {
+        "mean": -0.2496882044758193,
+        "sem": 0.08877288272209616,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_sequences_perfect_dynamics": {
+        "mean": 0.33259506231331937,
+        "sem": 0.10192486311511698,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_model_vs_perfect_dynamics": {
+        "mean": 0.20707759891488986,
+        "sem": 0.08012907391946274,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_exploitation_gap": {
+        "mean": 0.02278730620940526,
+        "sem": 0.013264702390517876,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_mean_score_bias": {
+        "mean": -0.12728149058384658,
+        "sem": 0.006155536082346707,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_action_gap": {
+        "mean": 0.0186839012206883,
+        "sem": 0.0026190023877110413,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_steps_to_goal": {
+        "mean": Infinity,
+        "sem": NaN,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_goal_visible": {
+        "mean": 0.17238888888888887,
+        "sem": 0.07041754587268462,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "excess_steps_successful": {
+        "mean": 0.0,
+        "sem": 0.0,
+        "n": 2
+      }
+    },
+    "4": {
+      "num_episodes": 20,
+      "success": {
+        "mean": 0.0,
+        "sem": 0.0,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "length": {
+        "mean": 100.0,
+        "sem": 0.0,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "cumulative_regret": {
+        "mean": 1.519511063873762,
+        "sem": 0.14754800049429492,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_regret": {
+        "mean": 0.01519511063873762,
+        "sem": 0.0014754800049429494,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_regret_perfect_dynamics": {
+        "mean": 0.00526639120148524,
+        "sem": 0.002127796708707429,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_model_matches_perfect_dynamics": {
+        "mean": 0.266,
+        "sem": 0.05535721319423133,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_top_agreement": {
+        "mean": 0.47450000000000003,
+        "sem": 0.0672328044930449,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_top_agreement_perfect_dynamics": {
+        "mean": 0.8254999999999999,
+        "sem": 0.06532701141987618,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_kendall_first_action": {
+        "mean": -0.03460504376714234,
+        "sem": 0.06498340944649784,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_kendall_first_action_perfect_dynamics": {
+        "mean": 0.5427525967166704,
+        "sem": 0.12309934851910513,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_sequences": {
+        "mean": -0.2209627963317789,
+        "sem": 0.046425535780192304,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_sequences_perfect_dynamics": {
+        "mean": 0.277737550114896,
+        "sem": 0.06539050265580733,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_model_vs_perfect_dynamics": {
+        "mean": -0.036603228626771595,
+        "sem": 0.03900985681240215,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_exploitation_gap": {
+        "mean": 0.1284143322408199,
+        "sem": 0.011606914126597295,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_mean_score_bias": {
+        "mean": -0.16439421631184256,
+        "sem": 0.004851263525385954,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_action_gap": {
+        "mean": 0.010725070412308382,
+        "sem": 0.0016657168816711784,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_steps_to_goal": {
+        "mean": Infinity,
+        "sem": NaN,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_goal_visible": {
+        "mean": 0.0745,
+        "sem": 0.04036983631637025,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "excess_steps_successful": null
+    },
+    "6": {
+      "num_episodes": 20,
+      "success": {
+        "mean": 0.0,
+        "sem": 0.0,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "length": {
+        "mean": 100.0,
+        "sem": 0.0,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "cumulative_regret": {
+        "mean": 1.5253884652925516,
+        "sem": 0.14805527639315366,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_regret": {
+        "mean": 0.01525388465292552,
+        "sem": 0.0014805527639315363,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_regret_perfect_dynamics": {
+        "mean": 0.006978439951754486,
+        "sem": 0.0026836565709739695,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_model_matches_perfect_dynamics": {
+        "mean": 0.31399999999999995,
+        "sem": 0.053120518386817445,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_top_agreement": {
+        "mean": 0.525,
+        "sem": 0.05640781954005276,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_top_agreement_perfect_dynamics": {
+        "mean": 0.788,
+        "sem": 0.0785547077218365,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_kendall_first_action": {
+        "mean": 0.023620649592892774,
+        "sem": 0.060246160153432524,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_kendall_first_action_perfect_dynamics": {
+        "mean": 0.5469801879718769,
+        "sem": 0.1315361304578833,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_sequences": {
+        "mean": -0.12396310244533876,
+        "sem": 0.03754000239346463,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_sequences_perfect_dynamics": {
+        "mean": 0.2594965110430896,
+        "sem": 0.06025627430607193,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_model_vs_perfect_dynamics": {
+        "mean": -0.016473103802626073,
+        "sem": 0.03425257498749286,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_exploitation_gap": {
+        "mean": 0.2510511714816094,
+        "sem": 0.012729848017186863,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_mean_score_bias": {
+        "mean": -0.17285900978145124,
+        "sem": 0.004538167053445717,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_action_gap": {
+        "mean": 0.017195093182785268,
+        "sem": 0.0019035200801195713,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_steps_to_goal": {
+        "mean": Infinity,
+        "sem": NaN,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_goal_visible": {
+        "mean": 0.151,
+        "sem": 0.05848931526355903,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "excess_steps_successful": null
+    },
+    "8": {
+      "num_episodes": 20,
+      "success": {
+        "mean": 0.0,
+        "sem": 0.0,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "length": {
+        "mean": 100.0,
+        "sem": 0.0,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "cumulative_regret": {
+        "mean": 1.5214838057175506,
+        "sem": 0.1477238054720414,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_regret": {
+        "mean": 0.015214838057175505,
+        "sem": 0.0014772380547204138,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_regret_perfect_dynamics": {
+        "mean": 0.0064384271707217085,
+        "sem": 0.002391699954644019,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_model_matches_perfect_dynamics": {
+        "mean": 0.238,
+        "sem": 0.055491108818393024,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_top_agreement": {
+        "mean": 0.5135,
+        "sem": 0.058034812601439584,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_top_agreement_perfect_dynamics": {
+        "mean": 0.8,
+        "sem": 0.0759223980543014,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_kendall_first_action": {
+        "mean": 0.05627941125419131,
+        "sem": 0.04898144570203101,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_kendall_first_action_perfect_dynamics": {
+        "mean": 0.5386192448026909,
+        "sem": 0.13755526785236727,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_sequences": {
+        "mean": -0.08595028010959435,
+        "sem": 0.030850098427639427,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_sequences_perfect_dynamics": {
+        "mean": 0.2506997096882025,
+        "sem": 0.06127030034055611,
+        "n": 17,
+        "n_undefined": 3
+      },
+      "mean_spearman_model_vs_perfect_dynamics": {
+        "mean": -0.028052442784991527,
+        "sem": 0.027281397872216263,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_exploitation_gap": {
+        "mean": 0.39932186329364777,
+        "sem": 0.019977649147076594,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_mean_score_bias": {
+        "mean": -0.17175130790722654,
+        "sem": 0.0037155276438165107,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_action_gap": {
+        "mean": 0.017404344184334123,
+        "sem": 0.002150179527937067,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_steps_to_goal": {
+        "mean": Infinity,
+        "sem": NaN,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "mean_goal_visible": {
+        "mean": 0.1485,
+        "sem": 0.06241741912740637,
+        "n": 20,
+        "n_undefined": 0
+      },
+      "excess_steps_successful": null
+    }
+  }
+}

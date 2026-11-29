@@ -12,14 +12,12 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from world_model.evaluation.planning_experiment import run_perfect_dynamics_control, run_planning_evaluation
+from world_model.evaluation.planning_experiment import run_planning_evaluation
 from world_model.utils.config import config_from_cli
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    config = config_from_cli(argv, description=__doc__)
-    print(run_planning_evaluation(config))
-    print(run_perfect_dynamics_control(config))  # same episodes, true future latents: perfect-dynamics bound
+    print(run_planning_evaluation(config_from_cli(argv, description=__doc__)))
 
 
 if __name__ == "__main__":

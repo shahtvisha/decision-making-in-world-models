@@ -102,14 +102,104 @@ def rollout(dynamics: nn.Module, z0: torch.Tensor, actions: torch.Tensor) -> tor
     return torch.stack(predictions, dim=1)
 
 
+def onehot_with_padding(actions: torch.Tensor, num_actions: int, dtype: torch.dtype) -> torch.Tensor:
+    """One-hot encode int64 actions; index -1 (padding before the episode start) maps to all zeros."""
+    valid = (actions >= 0).unsqueeze(-1)
+    return F.one_hot(actions.clamp_min(0), num_actions).to(dtype) * valid
+
+
+class HistoryMLPDynamics(nn.Module):
+    """Provisional history model: z_hat_{t+1} = f(z_{t-k+1..t}, a_{t-k+1..t-1}, a_t).
+
+    The input is the concatenation of the last k latents, the k-1 previous
+    actions (one-hot, zeros for padding before the episode start), and the
+    current action. Missing frames before the episode start are filled by
+    repeating the first frame. With `predict_residual` the output is z_t + delta.
+    """
+
+    def __init__(self, feature_dim: int, num_actions: int, history_length: int, hidden_dims: Sequence[int],
+                 predict_residual: bool) -> None:
+        super().__init__()
+        if history_length < 2:
+            raise ValueError("use MLPDynamics for history_length 1")
+        self.feature_dim, self.num_actions, self.history_length = feature_dim, num_actions, history_length
+        self.predict_residual = predict_residual
+        in_dim = history_length * feature_dim + history_length * num_actions
+        self.net = build_mlp(in_dim, hidden_dims, feature_dim)
+
+    def forward(self, context: torch.Tensor, past_actions: torch.Tensor, actions: torch.Tensor) -> torch.Tensor:
+        """context: (B, k, D), past_actions: (B, k-1) int64 (-1 = padding), actions: (B,) -> (B, D)."""
+        batch, k = context.shape[0], self.history_length
+        if context.shape[1:] != (k, self.feature_dim) or past_actions.shape != (batch, k - 1):
+            raise ValueError(f"bad context shapes {tuple(context.shape)}, {tuple(past_actions.shape)}")
+        _check_actions(actions, batch, self.num_actions)
+        all_actions = torch.cat([past_actions, actions.unsqueeze(1)], dim=1)
+        inputs = torch.cat([context.flatten(1), onehot_with_padding(all_actions, self.num_actions, context.dtype)
+                            .flatten(1)], dim=-1)
+        out = self.net(inputs)
+        return context[:, -1] + out if self.predict_residual else out
+
+
+def rollout_with_context(
+    dynamics: nn.Module, context: torch.Tensor, past_actions: torch.Tensor, actions: torch.Tensor
+) -> torch.Tensor:
+    """Autoregressive rollout for current-frame (k = 1) and history (k > 1) models.
+
+    Args:
+        context: (B, k, D) the last k latents (z_t last); past_actions: (B, k-1) int64.
+        actions: (B, H) actions a_t..a_{t+H-1}.
+
+    Returns:
+        (B, H, D) predictions for steps t+1..t+H. Predicted latents and the
+        planned actions are shifted into the context, so no ground truth is
+        used after time t.
+    """
+    k = getattr(dynamics, "history_length", 1)
+    if context.ndim != 3 or context.shape[1] != k:
+        raise ValueError(f"context must be (B, {k}, D), got {tuple(context.shape)}")
+    if k == 1:
+        return rollout(dynamics, context[:, -1], actions)
+    if actions.ndim != 2 or actions.shape[1] < 1:
+        raise ValueError(f"actions must be (B, H>=1), got {tuple(actions.shape)}")
+    predictions = []
+    for step in range(actions.shape[1]):
+        z = dynamics(context, past_actions, actions[:, step])
+        predictions.append(z)
+        context = torch.cat([context[:, 1:], z.unsqueeze(1)], dim=1)
+        past_actions = torch.cat([past_actions[:, 1:], actions[:, step : step + 1]], dim=1)
+    return torch.stack(predictions, dim=1)
+
+
+def count_parameters(module: nn.Module) -> int:
+    return sum(p.numel() for p in module.parameters())
+
+
+def matched_hidden_width(target: int, in_dim: int, out_dim: int, depth: int) -> int:
+    """Width w of a depth-`depth` MLP (in -> w x depth -> out) whose parameter count is closest to `target`."""
+    def params(w: int) -> int:
+        return in_dim * w + w + (depth - 1) * (w * w + w) + w * out_dim + out_dim
+    return min(range(1, 4097), key=lambda w: abs(params(w) - target))
+
+
 def build_dynamics(config: dict[str, Any], feature_dim: int, num_actions: int) -> nn.Module:
-    """Construct the dynamics model named by `dynamics.name`."""
+    """Construct the dynamics model named by `dynamics.name`.
+
+    With `dynamics.history_length` k > 1 and `dynamics.match_capacity`, the
+    history model's hidden widths are chosen so that its parameter count
+    matches the k = 1 model with `dynamics.hidden_dims` (closest width,
+    uniform across layers). The comparison then isolates the input, not
+    capacity.
+    """
     name = require(config, "dynamics.name")
-    if name == "mlp":
-        return MLPDynamics(
-            feature_dim=feature_dim,
-            num_actions=num_actions,
-            hidden_dims=require(config, "dynamics.hidden_dims"),
-            predict_residual=require(config, "dynamics.predict_residual"),
-        )
-    raise ValueError(f"unknown dynamics.name {name!r}")
+    if name != "mlp":
+        raise ValueError(f"unknown dynamics.name {name!r}")
+    hidden = list(require(config, "dynamics.hidden_dims"))
+    residual = require(config, "dynamics.predict_residual")
+    k = int(require(config, "dynamics.history_length"))
+    if k == 1:
+        return MLPDynamics(feature_dim, num_actions, hidden, residual)
+    if require(config, "dynamics.match_capacity"):
+        target = count_parameters(MLPDynamics(feature_dim, num_actions, hidden, residual))
+        width = matched_hidden_width(target, k * (feature_dim + num_actions), feature_dim, len(hidden))
+        hidden = [width] * len(hidden)
+    return HistoryMLPDynamics(feature_dim, num_actions, k, hidden, residual)

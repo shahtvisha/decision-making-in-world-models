@@ -45,6 +45,9 @@ from world_model.utils.config import get, require
 
 NUM_ACTIONS = 3  # left, right, forward
 LEFT, RIGHT, FORWARD = 0, 1, 2
+# Symbolic egocentric view codes (`MiniGridSim.symbolic_view`).
+UNSEEN, EMPTY, WALL, GOAL, LAVA = 0, 1, 2, 3, 4
+_CELL_CODES = {"wall": WALL, "goal": GOAL, "lava": LAVA}
 OBSERVATION_MODES = ("topdown", "egocentric")
 
 Pose = tuple[int, int, int]  # (x, y, direction); direction 0=east, 1=south, 2=west, 3=north
@@ -97,11 +100,18 @@ class MiniGridSim:
 
     def reset(self, seed: int) -> None:
         """Generate the layout for `seed`. With `randomize_start`, the start
-        pose is then drawn from the same seeded RNG, so it is deterministic too."""
+        pose is then drawn from the same seeded RNG, so it is deterministic too.
+
+        Random starts are restricted to empty cells *connected to the goal*.
+        SimpleCrossing opens only the gaps on one generated path, so some rooms
+        are sealed off. Uniform starts would make about 15% of S9N2 episodes
+        unsolvable (measured 2026-11-28).
+        """
         self._env.reset(seed=seed)
         if self.randomize_start:
             rng = self._env.np_random
-            free = [(x, y) for x, y in self._cells() if self._env.grid.get(x, y) is None]
+            reachable = self._cells_connected_to_goal()
+            free = [(x, y) for x, y in self._cells() if self._env.grid.get(x, y) is None and (x, y) in reachable]
             x, y = free[int(rng.integers(len(free)))]
             self._env.agent_pos = (x, y)
             self._env.agent_dir = int(rng.integers(4))
@@ -204,6 +214,26 @@ class MiniGridSim:
                     return True
         return False
 
+    def symbolic_view(self) -> np.ndarray:
+        """Egocentric view as cell codes: (V, V) int8 indexed [i, j], agent at (V//2, V-1) facing -j.
+
+        It carries the same information as the egocentric RGB observation
+        (that image is a deterministic rendering of exactly these visible
+        cells), so it is the "perfect perception" input of the
+        observation-constrained reference agent. It exposes no pose.
+        """
+        grid, visible = self._env.gen_obs_grid()
+        view = np.full((grid.width, grid.height), UNSEEN, dtype=np.int8)
+        for i in range(grid.width):
+            for j in range(grid.height):
+                if visible[i, j]:
+                    cell = grid.get(i, j)
+                    view[i, j] = EMPTY if cell is None else _CELL_CODES.get(cell.type, WALL)
+        return view
+
+    def step_count(self) -> int:
+        return int(self._env.step_count)
+
     def layout_cells(self) -> dict[tuple[int, int], str]:
         """Cell type for every grid cell ("empty", "wall", "goal", "lava", ...)."""
         return {
@@ -217,6 +247,22 @@ class MiniGridSim:
 
     def _cells(self):
         return ((x, y) for x in range(self._env.width) for y in range(self._env.height))
+
+    def _cells_connected_to_goal(self) -> set[tuple[int, int]]:
+        """Cells from which the goal is reachable without crossing walls or lava (4-connectivity)."""
+        goal = self.goal_position()
+        reachable, frontier = {goal}, [goal]
+        while frontier:
+            x, y = frontier.pop()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nxt = (x + dx, y + dy)
+                inside = 0 <= nxt[0] < self._env.width and 0 <= nxt[1] < self._env.height
+                cell = self._env.grid.get(*nxt) if inside else None
+                blocked = not inside or (cell is not None and cell.type in ("wall", "lava"))
+                if nxt not in reachable and not blocked:
+                    reachable.add(nxt)
+                    frontier.append(nxt)
+        return reachable
 
     def _egocentric_render(self) -> np.ndarray:
         grid, visible = self._env.gen_obs_grid()
@@ -354,6 +400,28 @@ class PoseGraph:
 def expert_policy(sim: MiniGridSim, graph: PoseGraph):
     """Shortest-path behavior/continuation policy. Reads privileged pose; ignores its input."""
     return lambda *_args: graph.expert_action(graph.index[sim.pose()])
+
+
+class PrefixedExpertPolicy:
+    """Goal-directed behavior policy: `prefix_length` uniformly random actions, then the expert.
+
+    The random prefix moves expert segments off the shortest path from
+    the (already random) start pose. Value labels therefore cover states the
+    planner may actually visit, not only optimal paths.
+    `value_label_start = prefix_length` marks where Monte Carlo returns
+    become V* labels.
+    """
+
+    def __init__(self, sim: MiniGridSim, graph: PoseGraph, prefix_length: int, rng: np.random.Generator) -> None:
+        self.sim, self.graph, self.rng = sim, graph, rng
+        self.value_label_start = prefix_length
+        self._t = 0
+
+    def __call__(self, _observation: np.ndarray) -> int:
+        self._t += 1
+        if self._t <= self.value_label_start:
+            return int(self.rng.integers(NUM_ACTIONS))
+        return self.graph.expert_action(self.graph.index[self.sim.pose()])
 
 
 def make_minigrid_sim(config: dict[str, Any]) -> MiniGridSim:

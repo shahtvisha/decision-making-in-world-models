@@ -30,8 +30,8 @@ def test_save_load_roundtrip(tmp_path):
         np.testing.assert_array_equal(original.observations, restored.observations)
         np.testing.assert_array_equal(original.actions, restored.actions)
         np.testing.assert_array_equal(original.rewards, restored.rewards)
-        assert (original.episode_id, original.env_seed, original.terminated, original.truncated, original.behavior) == (
-            restored.episode_id, restored.env_seed, restored.terminated, restored.truncated, restored.behavior)
+        fields = ("episode_id", "env_seed", "terminated", "truncated", "behavior", "value_label_start")
+        assert [getattr(original, f) for f in fields] == [getattr(restored, f) for f in fields]
 
 
 def test_window_dataset_never_crosses_episodes():

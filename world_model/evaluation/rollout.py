@@ -66,11 +66,14 @@ def run_episode(
     step_metrics: StepMetricsFn | None = None,
     metadata: dict[str, Any] | None = None,
     goal_image: bool = False,
+    observation_fn: Callable[[Simulator], np.ndarray] | None = None,
 ) -> EpisodeRecord:
     """Run one closed-loop episode and record outcome metrics.
 
     `goal_image=True` hands the agent `sim.goal_observation()`. That is needed
     only for goal-image objectives; task-reward agents receive None.
+    `observation_fn` replaces `sim.observe` as the agent's input (e.g. the
+    symbolic egocentric view for the reference agent).
     """
     if max_steps < 1:
         raise ValueError(f"max_steps must be >= 1, got {max_steps}")
@@ -81,7 +84,8 @@ def run_episode(
     terminated = truncated = False
     length = 0
     while length < max_steps:
-        action = int(agent.act(np.array(sim.observe(), copy=True)))
+        observation = sim.observe() if observation_fn is None else observation_fn(sim)
+        action = int(agent.act(np.array(observation, copy=True)))
         if not 0 <= action < sim.num_actions:
             raise ValueError(f"agent returned invalid action {action}")
         if step_metrics is not None:

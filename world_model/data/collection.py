@@ -28,7 +28,9 @@ from world_model.utils.config import get, require
 
 BehaviorPolicy = Callable[[np.ndarray], int]
 # Called after env.reset(), so per-episode policies (e.g. an expert built for
-# the freshly generated layout) can be constructed.
+# the freshly generated layout) can be constructed. A policy may expose an int
+# attribute `value_label_start`: the step from which an optimal expert acts to
+# the end of the episode. It is recorded in the trajectory.
 PolicyFactory = Callable[[], BehaviorPolicy]
 
 
@@ -79,6 +81,7 @@ def collect_trajectory(
         terminated=terminated,
         truncated=truncated,
         behavior=behavior,
+        value_label_start=int(getattr(policy, "value_label_start", -1)),
     )
 
 
@@ -149,7 +152,7 @@ def collect_dataset(
     condition = require(config, "data.condition")
     expert_fraction = float(get(config, "data.mixed_expert_fraction") or 0.0)
     max_steps = int(require(config, "data.max_episode_steps"))
-    rng = np.random.default_rng(int(require(config, "reproducibility.seed")))
+    rng = np.random.default_rng(int(require(config, "data.collection_seed")))
     paths = {}
     for split, budget in require(config, "data.transitions").items():
         seeds = iter(rng.permutation(split_seeds[split]).tolist())

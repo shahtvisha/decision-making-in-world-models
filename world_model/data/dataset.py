@@ -84,3 +84,44 @@ class WindowDataset(Dataset):
             "observations": torch.from_numpy(np.ascontiguousarray(traj.observations[start : start + self.window + 1])),
             "actions": torch.from_numpy(traj.actions[start : start + self.window].astype(np.int64)),
         }
+
+
+class ContextWindowDataset(Dataset):
+    """Windows with a history context, used for *all* dynamics models.
+
+    Item for start time t (t = 0..T-K):
+        context:      (k, *F)  observations o_{t-k+1..t}; indices before 0 repeat o_0
+        past_actions: (k-1,)   a_{t-k+1..t-1}; -1 for positions before the episode start
+        actions:      (K,)     a_t..a_{t+K-1}
+        targets:      (K, *F)  o_{t+1..t+K}
+    The set of (episode, t) windows depends only on K, not on k. Current-frame
+    (k = 1) and history models are therefore trained and evaluated on exactly
+    the same samples.
+    """
+
+    def __init__(self, trajectories: Sequence[Trajectory], history_length: int, rollout_steps: int) -> None:
+        if history_length < 1 or rollout_steps < 1:
+            raise ValueError(f"history_length and rollout_steps must be >= 1, got {history_length}, {rollout_steps}")
+        self.trajectories = list(trajectories)
+        self.k, self.horizon = history_length, rollout_steps
+        self._index = [
+            (e, t) for e, traj in enumerate(self.trajectories) for t in range(traj.num_steps - rollout_steps + 1)
+        ]
+        if not self._index:
+            raise ValueError(f"no trajectory has at least {rollout_steps} steps")
+
+    def __len__(self) -> int:
+        return len(self._index)
+
+    def __getitem__(self, i: int) -> dict[str, torch.Tensor]:
+        episode, t = self._index[i]
+        traj = self.trajectories[episode]
+        context_idx = np.maximum(np.arange(t - self.k + 1, t + 1), 0)
+        past_idx = np.arange(t - self.k + 1, t)
+        past = np.where(past_idx >= 0, traj.actions[np.maximum(past_idx, 0)], -1) if self.k > 1 else np.zeros(0)
+        return {
+            "context": torch.from_numpy(np.ascontiguousarray(traj.observations[context_idx])),
+            "past_actions": torch.from_numpy(past.astype(np.int64)),
+            "actions": torch.from_numpy(traj.actions[t : t + self.horizon].astype(np.int64)),
+            "targets": torch.from_numpy(np.ascontiguousarray(traj.observations[t + 1 : t + 1 + self.horizon])),
+        }

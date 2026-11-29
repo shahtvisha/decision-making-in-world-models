@@ -40,6 +40,9 @@ class Trajectory:
     terminated: bool
     truncated: bool
     behavior: str = "unknown"  # behavior policy that generated the episode, e.g. "random", "expert"
+    # First step from which an optimal expert acted until the end of the episode;
+    # -1 if never. Monte Carlo returns from here on are V* labels.
+    value_label_start: int = -1
 
     def __post_init__(self) -> None:
         if self.actions.ndim != 1 or not np.issubdtype(self.actions.dtype, np.integer):
@@ -80,6 +83,7 @@ def save_trajectories(
         actions=np.concatenate([t.actions.astype(np.int64) for t in trajectories]),
         rewards=np.concatenate([t.rewards.astype(np.float64) for t in trajectories]),
         behaviors=np.array([t.behavior for t in trajectories]),
+        value_label_starts=np.array([t.value_label_start for t in trajectories], dtype=np.int64),
         num_steps=np.array([t.num_steps for t in trajectories], dtype=np.int64),
         episode_ids=np.array([t.episode_id for t in trajectories], dtype=np.int64),
         env_seeds=np.array([t.env_seed for t in trajectories], dtype=np.int64),
@@ -93,6 +97,10 @@ def load_trajectories(path: str | Path) -> tuple[list[Trajectory], dict[str, Any
     """Inverse of `save_trajectories`. Returns (trajectories, metadata)."""
     with np.load(path, allow_pickle=False) as data:
         observations, actions, rewards = data["observations"], data["actions"], data["rewards"]
+        if "value_label_starts" in data:
+            label_starts = data["value_label_starts"]
+        else:  # files written before 2026-11-28 (milestone 6): expert episodes had no random prefix
+            label_starts = np.where(data["behaviors"] == "expert", 0, -1)
         num_steps = data["num_steps"]
         trajectories = []
         obs_start = act_start = 0
@@ -108,6 +116,7 @@ def load_trajectories(path: str | Path) -> tuple[list[Trajectory], dict[str, Any
                     terminated=bool(data["terminated"][i]),
                     truncated=bool(data["truncated"][i]),
                     behavior=str(data["behaviors"][i]),
+                    value_label_start=int(label_starts[i]),
                 )
             )
             obs_start += steps + 1
