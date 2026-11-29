@@ -200,6 +200,20 @@ python -m scripts.run_value_rootcause --experiment configs/experiments/value_roo
 python -m scripts.report_value_rootcause            # -> outputs/value_rootcause/{summary.json,tables.md,figures/}
 ```
 
+**Added value labels** (`docs/value_labels_spec.md`; needs the ranking-experiment A' heads and the root-cause results):
+
+```bash
+python -m scripts.collect_value_labels --experiment configs/experiments/value_labels_topdown.yaml
+python -m scripts.train_value_labels --experiment configs/experiments/value_labels_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0     # repeat for seeds 0-4
+python -m scripts.eval_value_labels --experiment configs/experiments/value_labels_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0
+python -m scripts.run_value_diagnostics --experiment configs/experiments/value_labels_topdown.yaml --horizons 1,4,8 \
+    --value-checkpoint outputs/value_labels/topdown_seed0/m4/value.pt \
+    --out outputs/value_labels/topdown_seed0/closed_loop/m4 reproducibility.seed=0 logging.run_name=topdown_seed0
+python -m scripts.report_value_labels               # -> outputs/value_labels/{summary.json,tables.md,figures/}
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.

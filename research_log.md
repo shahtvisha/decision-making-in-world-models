@@ -5,20 +5,22 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: value bottleneck root cause complete (top-down, 5 seeds). Awaiting approval for the next experiment.
+- Phase: deployable dense value labels (step 1) complete, criterion not met. Awaiting approval for the next experiment.
 - Completed:
   - core suite;
   - inspection system;
   - value-target audit (labels are exact V\*);
   - value diagnostics (`docs/value_diagnostics_results.md`);
   - local value ranking, negative for planning (`docs/value_ranking_experiment_results.md`);
-  - value root cause (`docs/value_rootcause_results.md`).
+  - value root cause (`docs/value_rootcause_results.md`);
+  - added expert labels, step 1 (`docs/value_labels_results.md`).
 - Main results:
   - local ranking by the value head is the strongest decision bottleneck (dominant at H = 1; comparable to input shift at H ≥ 4);
   - a RankNet term on consecutive expert pairs does not fix it;
   - root cause: **too few labelled states per layout** (largest lever) **and** conv-AE features that do not carry value across layouts. Each alone is insufficient; together (symbolic input, dense labels) one-step greedy optimality is 0.94;
-  - a constant value already scores 0.48 one-step optimality on test poses (tie-breaking); the deployed head scores 0.57.
-- Proposed next (needs approval): MC labels from expert continuations started at many states per layout (deployable dense labels); then a representation that transfers across layouts (DINOv2 or an auxiliary value/reward loss).
+  - a constant value already scores 0.48 one-step optimality on test poses (tie-breaking); the deployed head scores 0.57;
+  - 4x more expert-episode labels: +0.058 on test poses (24% of the dense-label gain), nothing on visited states or in closed loop; they cover only 30% of poses (expert paths overlap).
+- Proposed next (needs approval): start-state-only MC labels from many short episodes (linear pose coverage), together with step 2, a representation that transfers across layouts (DINOv2 or an auxiliary value/reward loss).
 - Deferred by agreement: data scaling, the dynamics × value ablation, the iso-error experiment, the predicted-latent training arm, branching data collection.
 
 ## Research Timeline
@@ -827,3 +829,32 @@ code `world_model/evaluation/value_rootcause.py` (in `evaluation`: privileged la
   - the decision threshold is read from the config, not duplicated in the report script.
 - **Reporting change:** first-action-optimality numbers should carry the constant-value baseline
   (0.48 on test poses, 0.37–0.40 on visited states). Earlier deployed-agent figures (0.31–0.36) are below it.
+
+### 2026-11-29: Deployable dense value labels (step 1; criterion not met)
+
+Spec `docs/value_labels_spec.md` (before any run), results `docs/value_labels_results.md`;
+data `data/core_s9n2_topdown_value_labels_v1/`, outputs `outputs/value_labels/`.
+
+- **Design:** more goal-directed episodes of the core-suite kind on the same 219/49 labelled
+  layouts (fresh seeds from [5000, 20000), round-robin over layouts).
+  - Nested budgets: +0 / +1x / +2x / +4x added labels; value head only.
+  - Fixed-state metrics as in the root cause; closed loop for +4x against A'.
+- **Validation:**
+  - +0 equals A' bit for bit;
+  - added labels equal V* by replay; layouts are base layouts of the same split, never test;
+  - all heads converged; all closed-loop checks passed.
+- **Results:**
+  - +4x: test-pose greedy optimality +0.058 [+0.015, +0.100] (5/5), visited H = 1 +0.026 (CI includes 0);
+  - closed loop unchanged at every H;
+  - RMSE 0.080 -> 0.059, calibration slope 0.47 -> 0.71.
+  - **Criterion not met.** Recovery: 24% of the privileged dense-label gain.
+- **Mechanism (measured):** 27.6k expert labels cover 29.6% of poses (dense: 100% with 30k),
+  because expert continuations share shortest paths. Coverage, not count, drives decisions.
+- **Decisions:**
+  - disk limits the budget to +4x (11 GB free; 16 kB per frame);
+  - the recovery fraction is reported as a ratio of seed means, because the per-seed privileged
+    gain was 0 in one seed for visited states (division by zero in the first report run);
+  - closed loop only at +4x, as pre-registered.
+- **Next (needs approval):** start-state-only MC labels (linear coverage) plus a representation
+  that transfers across layouts. Bellman backups through the learned dynamics are not recommended:
+  they would mix dynamics error into the value.

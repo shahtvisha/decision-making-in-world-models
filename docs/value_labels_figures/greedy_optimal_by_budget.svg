@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="one-step greedy optimality vs. added expert labels (AE input)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">one-step greedy optimality vs. added expert labels (AE input)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>test_all</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">test_all</text>
+<line x1="137.6" y1="32" x2="155.6" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="142.1" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>visited_H1</title></rect>
+<text x="159.6" y="36" font-size="11" fill="var(--text-secondary)">visited_H1</text>
+<line x1="229.6" y1="32" x2="247.6" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="238.6,26.5 233.1,36.5 244.1,36.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>visited_H8</title></polygon>
+<text x="251.6" y="36" font-size="11" fill="var(--text-secondary)">visited_H8</text>
+<line x1="58" y1="48" x2="76" y2="48" stroke="var(--series-4)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="80" y="52" font-size="11" fill="var(--text-secondary)">AE × DENSE (privileged, test_all)</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="235.20000000000002" y2="235.20000000000002" stroke="var(--grid)"/>
+<text x="52" y="239.20000000000002" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="194.39999999999998" y2="194.39999999999998" stroke="var(--grid)"/>
+<text x="52" y="198.39999999999998" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="153.60000000000002" y2="153.60000000000002" stroke="var(--grid)"/>
+<text x="52" y="157.60000000000002" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="112.79999999999998" y2="112.79999999999998" stroke="var(--grid)"/>
+<text x="52" y="116.79999999999998" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="72.0" y2="72.0" stroke="var(--grid)"/>
+<text x="52" y="76.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">0</text>
+<text x="169.5" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="281.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">added labels (× base count)</text>
+<text x="14" y="174.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 174.0)">one-step greedy optimality</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="50.5,159.6 162.0,156.3 273.5,154.5 496.5,147.8"/>
+<line x1="50.5" x2="50.5" y1="177.09341808917904" y2="142.02037101858457" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="50.5" cy="159.55689455388182" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>test_all, added labels (× base count) 0: 0.5708 [95% CI 0.4848, 0.6568], n=5 seeds</title></circle>
+<line x1="162.0" x2="162.0" y1="171.52871429263797" y2="140.98994155904222" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="162.0" cy="156.25932792584007" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>test_all, added labels (× base count) 1: 0.5870 [95% CI 0.5121, 0.6618], n=5 seeds</title></circle>
+<line x1="273.5" x2="273.5" y1="169.53146169816384" y2="139.51233899708532" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="273.5" cy="154.52190034762458" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>test_all, added labels (× base count) 2: 0.5955 [95% CI 0.5219, 0.6691], n=5 seeds</title></circle>
+<line x1="496.5" x2="496.5" y1="160.56258582858345" y2="135.0900213556576" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="496.5" cy="147.82630359212052" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>test_all, added labels (× base count) 4: 0.6283 [95% CI 0.5659, 0.6907], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="55.5,148.8 167.0,148.3 278.5,144.2 501.5,143.5"/>
+<line x1="55.5" x2="55.5" y1="167.98288228700812" y2="129.6927289191367" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="51.0" y="144.3378056030724" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>visited_H1, added labels (× base count) 0: 0.6233 [95% CI 0.5295, 0.7172], n=5 seeds</title></rect>
+<line x1="167.0" x2="167.0" y1="155.96862823813376" y2="140.65201808549295" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="162.5" y="143.81032316181336" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>visited_H1, added labels (× base count) 1: 0.6259 [95% CI 0.5884, 0.6635], n=5 seeds</title></rect>
+<line x1="278.5" x2="278.5" y1="160.53087192524885" y2="127.94950349894503" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="274.0" y="139.74018771209694" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>visited_H1, added labels (× base count) 2: 0.6459 [95% CI 0.5660, 0.7257], n=5 seeds</title></rect>
+<line x1="501.5" x2="501.5" y1="167.55818512193878" y2="119.40576654964846" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="497.0" y="138.9819758357936" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>visited_H1, added labels (× base count) 4: 0.6496 [95% CI 0.5316, 0.7676], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="60.5,145.4 172.0,142.4 283.5,141.0 506.5,137.3"/>
+<line x1="60.5" x2="60.5" y1="162.88012834381516" y2="127.94285540325788" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="60.5,139.9114918735365 55.0,149.9114918735365 66.0,149.9114918735365" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>visited_H8, added labels (× base count) 0: 0.6401 [95% CI 0.5545, 0.7258], n=5 seeds</title></polygon>
+<line x1="172.0" x2="172.0" y1="149.45433419872342" y2="135.3931650954838" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="172.0,136.92374964710362 166.5,146.92374964710362 177.5,146.92374964710362" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>visited_H8, added labels (× base count) 1: 0.6548 [95% CI 0.6203, 0.6892], n=5 seeds</title></polygon>
+<line x1="283.5" x2="283.5" y1="155.17302531980545" y2="126.78033540620075" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="283.5,135.47668036300308 278.0,145.47668036300308 289.0,145.47668036300308" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>visited_H8, added labels (× base count) 2: 0.6619 [95% CI 0.5923, 0.7315], n=5 seeds</title></polygon>
+<line x1="506.5" x2="506.5" y1="156.08016165296766" y2="118.54541351389626" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="506.5,131.81278758343197 501.0,141.81278758343197 512.0,141.81278758343197" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>visited_H8, added labels (× base count) 4: 0.6798 [95% CI 0.5878, 0.7718], n=5 seeds</title></polygon>
+<polyline fill="none" stroke="var(--series-4)" stroke-width="2" stroke-dasharray="5 4" points="65.5,112.6 511.5,112.6"/>
+<line x1="65.5" x2="65.5" y1="121.22628008665691" y2="103.98368515088652" stroke="var(--series-4)" stroke-width="1.5"/>
+<circle cx="65.5" cy="112.60498261877171" r="8" fill="transparent"><title>AE × DENSE (privileged, test_all), added labels (× base count) 0: 0.8010 [95% CI 0.7587, 0.8432], n=5 seeds</title></circle>
+<line x1="511.5" x2="511.5" y1="121.22628008665691" y2="103.98368515088652" stroke="var(--series-4)" stroke-width="1.5"/>
+<circle cx="511.5" cy="112.60498261877171" r="8" fill="transparent"><title>AE × DENSE (privileged, test_all), added labels (× base count) 4: 0.8010 [95% CI 0.7587, 0.8432], n=5 seeds</title></circle>
+</svg>
