@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Value MAE by steps-to-goal (A, B, C)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Value MAE by steps-to-goal (A, B, C)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">A expert validation</text>
+<line x1="205.8" y1="32" x2="223.8" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="210.3" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1)</title></rect>
+<text x="227.8" y="36" font-size="11" fill="var(--text-secondary)">B planner-visited (H=1)</text>
+<line x1="58" y1="48" x2="76" y2="48" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="67,42.5 61.5,52.5 72.5,52.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8)</title></polygon>
+<text x="80" y="52" font-size="11" fill="var(--text-secondary)">B planner-visited (H=8)</text>
+<line x1="230.6" y1="48" x2="248.6" y2="48" stroke="var(--series-4)" stroke-width="2"/>
+<polygon points="239.6,42.5 245.1,48 239.6,53.5 234.1,48" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8</title></polygon>
+<text x="252.6" y="52" font-size="11" fill="var(--text-secondary)">C predicted latent, k=H=8</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">-0.1</text>
+<line x1="58" x2="504" y1="218.70523112018404" y2="218.70523112018404" stroke="var(--grid)"/>
+<text x="52" y="222.70523112018404" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="161.41046224036802" y2="161.41046224036802" stroke="var(--grid)"/>
+<text x="52" y="165.41046224036802" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.1</text>
+<line x1="58" x2="504" y1="104.11569336055203" y2="104.11569336055203" stroke="var(--grid)"/>
+<text x="52" y="108.11569336055203" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="81.47368421052632" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="104.94736842105263" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="128.42105263157896" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="151.89473684210526" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">5</text>
+<text x="175.36842105263156" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">6</text>
+<text x="198.8421052631579" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">7</text>
+<text x="222.3157894736842" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="245.78947368421052" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">9</text>
+<text x="269.2631578947368" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">10</text>
+<text x="292.7368421052631" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">11</text>
+<text x="316.2105263157895" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">12</text>
+<text x="339.6842105263158" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">13</text>
+<text x="363.15789473684214" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">14</text>
+<text x="386.6315789473684" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">15</text>
+<text x="410.10526315789474" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">16</text>
+<text x="433.57894736842104" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">17</text>
+<text x="457.0526315789474" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">18</text>
+<text x="480.52631578947364" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">19</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">20</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">steps to goal d</text>
+<text x="14" y="174.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 174.0)">mean |V̂ − V*|</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="50.5,200.2 74.0,200.5 97.4,197.9 120.9,196.7 144.4,195.5 167.9,196.9 191.3,195.6 214.8,195.1 238.3,196.1 261.8,196.1 285.2,194.7 308.7,192.3 332.2,188.0 355.7,179.2 379.1,173.9 402.6,176.0 426.1,161.0 449.6,157.6 473.0,152.7 496.5,136.8"/>
+<line x1="50.5" x2="50.5" y1="202.99604921588542" y2="197.4508693877492" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="50.5" cy="200.22345930181731" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 1: 0.0323 [95% CI 0.0274, 0.0371], n=5 seeds</title></circle>
+<line x1="73.97368421052632" x2="73.97368421052632" y1="202.94176007873907" y2="198.03386294196727" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="73.97368421052632" cy="200.4878115103532" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 2: 0.0318 [95% CI 0.0275, 0.0361], n=5 seeds</title></circle>
+<line x1="97.44736842105263" x2="97.44736842105263" y1="201.30378991921526" y2="194.4873051088033" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="97.44736842105263" cy="197.89554751400925" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 3: 0.0363 [95% CI 0.0304, 0.0423], n=5 seeds</title></circle>
+<line x1="120.92105263157896" x2="120.92105263157896" y1="198.75483929916783" y2="194.69302560069985" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="120.92105263157896" cy="196.72393244993384" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 4: 0.0384 [95% CI 0.0348, 0.0419], n=5 seeds</title></circle>
+<line x1="144.39473684210526" x2="144.39473684210526" y1="199.76917805044496" y2="191.3219313612163" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="144.39473684210526" cy="195.54555470583063" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 5: 0.0404 [95% CI 0.0331, 0.0478], n=5 seeds</title></circle>
+<line x1="167.86842105263156" x2="167.86842105263156" y1="199.8169154308171" y2="194.0090136040984" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="167.86842105263156" cy="196.91296451745777" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 6: 0.0380 [95% CI 0.0330, 0.0431], n=5 seeds</title></circle>
+<line x1="191.3421052631579" x2="191.3421052631579" y1="201.8399699652857" y2="189.4371587752059" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="191.3421052631579" cy="195.63856437024577" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 7: 0.0403 [95% CI 0.0294, 0.0511], n=5 seeds</title></circle>
+<line x1="214.8157894736842" x2="214.8157894736842" y1="199.7918342358052" y2="190.38788144460287" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="214.8157894736842" cy="195.08985784020405" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 8: 0.0412 [95% CI 0.0330, 0.0494], n=5 seeds</title></circle>
+<line x1="238.28947368421052" x2="238.28947368421052" y1="202.4067027562931" y2="189.81787523680475" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="238.28947368421052" cy="196.1122889965489" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 9: 0.0394 [95% CI 0.0284, 0.0504], n=5 seeds</title></circle>
+<line x1="261.7631578947368" x2="261.7631578947368" y1="198.82713993711616" y2="193.36365486805158" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="261.7631578947368" cy="196.0953974025839" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 10: 0.0395 [95% CI 0.0347, 0.0442], n=5 seeds</title></circle>
+<line x1="285.2368421052631" x2="285.2368421052631" y1="198.12039299297845" y2="191.22727330192677" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="285.2368421052631" cy="194.67383314745263" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 11: 0.0419 [95% CI 0.0359, 0.0480], n=5 seeds</title></circle>
+<line x1="308.7105263157895" x2="308.7105263157895" y1="197.95782071088232" y2="186.62773811799343" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="308.7105263157895" cy="192.29277941443786" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 12: 0.0461 [95% CI 0.0362, 0.0560], n=5 seeds</title></circle>
+<line x1="332.1842105263158" x2="332.1842105263158" y1="194.28162573852487" y2="181.63097290408103" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="332.1842105263158" cy="187.95629932130296" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 13: 0.0537 [95% CI 0.0426, 0.0647], n=5 seeds</title></circle>
+<line x1="355.65789473684214" x2="355.65789473684214" y1="181.00520493736798" y2="177.41648931161234" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="355.65789473684214" cy="179.21084712449016" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 14: 0.0689 [95% CI 0.0658, 0.0721], n=5 seeds</title></circle>
+<line x1="379.1315789473684" x2="379.1315789473684" y1="181.51780839777913" y2="166.32933663530645" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="379.1315789473684" cy="173.92357251654278" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 15: 0.0782 [95% CI 0.0649, 0.0914], n=5 seeds</title></circle>
+<line x1="402.60526315789474" x2="402.60526315789474" y1="182.6392196982876" y2="169.40153783963325" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="402.60526315789474" cy="176.02037876896043" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 16: 0.0745 [95% CI 0.0629, 0.0861], n=5 seeds</title></circle>
+<line x1="426.07894736842104" x2="426.07894736842104" y1="173.56676083764518" y2="148.49253625135142" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="426.07894736842104" cy="161.02964854449831" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 17: 0.1007 [95% CI 0.0788, 0.1225], n=5 seeds</title></circle>
+<line x1="449.5526315789474" x2="449.5526315789474" y1="170.51304366737287" y2="144.62046154244342" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="449.5526315789474" cy="157.56675260490815" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 18: 0.1067 [95% CI 0.0841, 0.1293], n=5 seeds</title></circle>
+<line x1="473.02631578947364" x2="473.02631578947364" y1="159.36950736334146" y2="145.99639332743052" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="473.02631578947364" cy="152.68295034538602" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 19: 0.1152 [95% CI 0.1036, 0.1269], n=5 seeds</title></circle>
+<line x1="496.5" x2="496.5" y1="146.1750641098365" y2="127.43695555257474" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="496.5" cy="136.80600983120564" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, steps to goal d 20: 0.1429 [95% CI 0.1266, 0.1593], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="55.5,199.2 79.0,189.9 102.4,188.3 125.9,192.9 149.4,198.5 172.9,194.3 196.3,191.1 219.8,193.4 243.3,195.8 266.8,200.2 290.2,185.4 313.7,200.0 337.2,178.2 360.7,149.2 384.1,160.0 407.6,157.9 431.1,134.2 454.6,160.9 478.0,151.3 501.5,115.5"/>
+<line x1="55.5" x2="55.5" y1="213.7236702753005" y2="184.6944199956584" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="51.0" y="194.70904513547944" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 1: 0.0340 [95% CI 0.0087, 0.0594], n=5 seeds</title></rect>
+<line x1="78.97368421052632" x2="78.97368421052632" y1="204.55893508376676" y2="175.1575015197845" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="74.47368421052632" y="185.35821830177565" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 2: 0.0503 [95% CI 0.0247, 0.0760], n=5 seeds</title></rect>
+<line x1="102.44736842105263" x2="102.44736842105263" y1="202.48590938616977" y2="174.14845903239348" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="97.94736842105263" y="183.8171842092816" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 3: 0.0530 [95% CI 0.0283, 0.0778], n=5 seeds</title></rect>
+<line x1="125.92105263157896" x2="125.92105263157896" y1="203.05499764167263" y2="182.73555536165037" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="121.42105263157896" y="188.3952765016615" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 4: 0.0450 [95% CI 0.0273, 0.0628], n=5 seeds</title></rect>
+<line x1="149.39473684210526" x2="149.39473684210526" y1="214.7821288066212" y2="182.162146393152" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="144.89473684210526" y="193.9721375998866" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 5: 0.0353 [95% CI 0.0068, 0.0638], n=5 seeds</title></rect>
+<line x1="172.86842105263156" x2="172.86842105263156" y1="204.3264295997128" y2="184.33641051955962" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="168.36842105263156" y="189.83142005963623" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 6: 0.0425 [95% CI 0.0251, 0.0600], n=5 seeds</title></rect>
+<line x1="196.3421052631579" x2="196.3421052631579" y1="206.56444171361343" y2="175.72640672752198" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="191.8421052631579" y="186.64542422056772" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 7: 0.0481 [95% CI 0.0212, 0.0750], n=5 seeds</title></rect>
+<line x1="219.8157894736842" x2="219.8157894736842" y1="204.21110653856616" y2="182.5844678883892" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="215.3157894736842" y="188.89778721347767" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 8: 0.0442 [95% CI 0.0253, 0.0630], n=5 seeds</title></rect>
+<line x1="243.28947368421052" x2="243.28947368421052" y1="223.84379663458154" y2="167.7971939193543" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="238.78947368421052" y="191.32049527696793" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 9: 0.0399 [95% CI -0.0090, 0.0889], n=5 seeds</title></rect>
+<line x1="266.7631578947368" x2="266.7631578947368" y1="208.52286664104224" y2="191.9223570246021" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="262.2631578947368" y="195.72261183282217" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 10: 0.0323 [95% CI 0.0178, 0.0467], n=5 seeds</title></rect>
+<line x1="290.2368421052631" x2="290.2368421052631" y1="191.79616040145208" y2="179.01386793893778" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="285.7368421052631" y="180.90501417019496" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 11: 0.0581 [95% CI 0.0470, 0.0693], n=5 seeds</title></rect>
+<line x1="313.7105263157895" x2="313.7105263157895" y1="215.65155959604368" y2="184.30183580319942" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="309.2105263157895" y="195.47669769962155" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 12: 0.0327 [95% CI 0.0053, 0.0600], n=5 seeds</title></rect>
+<line x1="337.1842105263158" x2="337.1842105263158" y1="204.31417069805494" y2="152.1358054557864" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="332.6842105263158" y="173.72498807692068" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 13: 0.0707 [95% CI 0.0251, 0.1162], n=5 seeds</title></rect>
+<line x1="360.65789473684214" x2="360.65789473684214" y1="172.9044364162411" y2="125.58574621972116" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="356.15789473684214" y="144.74509131798112" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 14: 0.1212 [95% CI 0.0799, 0.1625], n=5 seeds</title></rect>
+<line x1="384.1315789473684" x2="384.1315789473684" y1="202.3753361916708" y2="117.67232820680259" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="379.6315789473684" y="155.52383219923672" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 15: 0.1024 [95% CI 0.0285, 0.1763], n=5 seeds</title></rect>
+<line x1="407.60526315789474" x2="407.60526315789474" y1="201.10497610723914" y2="114.76451225713888" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="403.10526315789474" y="153.434744182189" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 16: 0.1061 [95% CI 0.0307, 0.1814], n=5 seeds</title></rect>
+<line x1="431.07894736842104" x2="431.07894736842104" y1="153.8020698507445" y2="114.61281787801644" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="426.57894736842104" y="129.70744386438048" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 17: 0.1475 [95% CI 0.1133, 0.1817], n=5 seeds</title></rect>
+<line x1="454.5526315789474" x2="454.5526315789474" y1="175.60367947010027" y2="146.14111565423087" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="450.0526315789474" y="156.3723975621656" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 18: 0.1009 [95% CI 0.0752, 0.1267], n=5 seeds</title></rect>
+<line x1="478.02631578947364" x2="478.02631578947364" y1="201.84664388865514" y2="100.76674931174672" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="473.52631578947364" y="146.80669660020092" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 19: 0.1176 [95% CI 0.0294, 0.2058], n=5 seeds</title></rect>
+<line x1="501.5" x2="501.5" y1="148.54304827248956" y2="82.37400103654996" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="497.0" y="110.95852465451976" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=1), steps to goal d 20: 0.1802 [95% CI 0.1225, 0.2379], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="60.5,202.1 84.0,183.2 107.4,182.9 130.9,191.5 154.4,191.5 177.9,194.9 201.3,192.1 224.8,191.9 248.3,194.7 271.8,196.8 295.2,191.7 318.7,189.2 342.2,192.0 365.7,167.6 389.1,159.9 412.6,170.6 436.1,149.6 459.6,154.9 483.0,151.9 506.5,120.3"/>
+<line x1="60.5" x2="60.5" y1="217.1484379879063" y2="186.97853948018818" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="60.5,196.56348873404724 55.0,206.56348873404724 66.0,206.56348873404724" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 1: 0.0290 [95% CI 0.0027, 0.0554], n=5 seeds</title></polygon>
+<line x1="83.97368421052632" x2="83.97368421052632" y1="200.7386702561128" y2="165.64129470344523" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="83.97368421052632,177.68998247977902 78.47368421052632,187.68998247977902 89.47368421052632,187.68998247977902" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 2: 0.0620 [95% CI 0.0314, 0.0926], n=5 seeds</title></polygon>
+<line x1="107.44736842105263" x2="107.44736842105263" y1="205.15722569505047" y2="160.593131031246" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="107.44736842105263,177.37517836314822 101.94736842105263,187.37517836314822 112.94736842105263,187.37517836314822" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 3: 0.0625 [95% CI 0.0236, 0.1014], n=5 seeds</title></polygon>
+<line x1="130.92105263157896" x2="130.92105263157896" y1="208.23850819086164" y2="174.70236622794528" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="130.92105263157896,185.97043720940346 125.42105263157896,195.97043720940346 136.42105263157896,195.97043720940346" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 4: 0.0475 [95% CI 0.0183, 0.0768], n=5 seeds</title></polygon>
+<line x1="154.39473684210526" x2="154.39473684210526" y1="201.13654557663187" y2="181.86033670448498" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="154.39473684210526,185.99844114055844 148.89473684210526,195.99844114055844 159.89473684210526,195.99844114055844" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 5: 0.0475 [95% CI 0.0307, 0.0643], n=5 seeds</title></polygon>
+<line x1="177.86842105263156" x2="177.86842105263156" y1="203.15609257149686" y2="186.7375675042893" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="177.86842105263156,189.4468300378931 172.36842105263156,199.4468300378931 183.36842105263156,199.4468300378931" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 6: 0.0415 [95% CI 0.0271, 0.0558], n=5 seeds</title></polygon>
+<line x1="201.3421052631579" x2="201.3421052631579" y1="203.9211646688494" y2="180.32321324150132" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="201.3421052631579,186.62218895517535 195.8421052631579,196.62218895517535 206.8421052631579,196.62218895517535" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 7: 0.0464 [95% CI 0.0258, 0.0670], n=5 seeds</title></polygon>
+<line x1="224.8157894736842" x2="224.8157894736842" y1="205.8848895066474" y2="177.85900797212486" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="224.8157894736842,186.3719487393861 219.3157894736842,196.3719487393861 230.3157894736842,196.3719487393861" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 8: 0.0468 [95% CI 0.0224, 0.0713], n=5 seeds</title></polygon>
+<line x1="248.28947368421052" x2="248.28947368421052" y1="209.3601090873715" y2="180.13925460269218" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="248.28947368421052,189.24968184503186 242.78947368421052,199.24968184503186 253.78947368421052,199.24968184503186" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 9: 0.0418 [95% CI 0.0163, 0.0673], n=5 seeds</title></polygon>
+<line x1="271.7631578947368" x2="271.7631578947368" y1="205.94545800706663" y2="187.63071676772367" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="271.7631578947368,191.28808738739514 266.2631578947368,201.28808738739514 277.2631578947368,201.28808738739514" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 10: 0.0383 [95% CI 0.0223, 0.0542], n=5 seeds</title></polygon>
+<line x1="295.2368421052631" x2="295.2368421052631" y1="213.87549378816072" y2="169.54388138181218" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="295.2368421052631,186.20968758498645 289.7368421052631,196.20968758498645 300.7368421052631,196.20968758498645" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 11: 0.0471 [95% CI 0.0084, 0.0858], n=5 seeds</title></polygon>
+<line x1="318.7105263157895" x2="318.7105263157895" y1="207.313095000533" y2="171.0210454162636" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="318.7105263157895,183.6670702083983 313.2105263157895,193.6670702083983 324.2105263157895,193.6670702083983" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 12: 0.0516 [95% CI 0.0199, 0.0832], n=5 seeds</title></polygon>
+<line x1="342.1842105263158" x2="342.1842105263158" y1="210.72835004418693" y2="173.3259990656222" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="342.1842105263158,186.52717455490455 336.6842105263158,196.52717455490455 347.6842105263158,196.52717455490455" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 13: 0.0466 [95% CI 0.0139, 0.0792], n=5 seeds</title></polygon>
+<line x1="365.65789473684214" x2="365.65789473684214" y1="204.81357847396328" y2="130.47541339309768" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="365.65789473684214,162.1444959335305 360.15789473684214,172.1444959335305 371.15789473684214,172.1444959335305" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 14: 0.0891 [95% CI 0.0242, 0.1540], n=5 seeds</title></polygon>
+<line x1="389.1315789473684" x2="389.1315789473684" y1="182.2358379400277" y2="137.50038734683363" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="389.1315789473684,154.36811264343066 383.6315789473684,164.36811264343066 394.6315789473684,164.36811264343066" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 15: 0.1027 [95% CI 0.0637, 0.1417], n=5 seeds</title></polygon>
+<line x1="412.60526315789474" x2="412.60526315789474" y1="196.50565700687233" y2="144.70773589140202" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="412.60526315789474,165.1066964491372 407.10526315789474,175.1066964491372 418.10526315789474,175.1066964491372" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 16: 0.0839 [95% CI 0.0387, 0.1292], n=5 seeds</title></polygon>
+<line x1="436.07894736842104" x2="436.07894736842104" y1="182.09070174048122" y2="117.0901579613195" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="436.07894736842104,144.09042985090036 430.57894736842104,154.09042985090036 441.57894736842104,154.09042985090036" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 17: 0.1206 [95% CI 0.0639, 0.1774], n=5 seeds</title></polygon>
+<line x1="459.5526315789474" x2="459.5526315789474" y1="167.51324288748495" y2="142.37686720841566" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="459.5526315789474,149.4450550479503 454.0526315789474,159.4450550479503 465.0526315789474,159.4450550479503" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 18: 0.1113 [95% CI 0.0893, 0.1332], n=5 seeds</title></polygon>
+<line x1="483.02631578947364" x2="483.02631578947364" y1="203.6215197375019" y2="100.23235543924207" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="483.02631578947364,146.426937588372 477.52631578947364,156.426937588372 488.52631578947364,156.426937588372" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 19: 0.1166 [95% CI 0.0263, 0.2068], n=5 seeds</title></polygon>
+<line x1="506.5" x2="506.5" y1="168.59319299823488" y2="72.0" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="506.5,114.79659649911746 501.0,124.79659649911746 512.0,124.79659649911746" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited (H=8), steps to goal d 20: 0.1718 [95% CI 0.0875, 0.2561], n=5 seeds</title></polygon>
+<polyline fill="none" stroke="var(--series-4)" stroke-width="2" points="65.5,153.9 89.0,152.4 112.4,157.0 135.9,163.6 159.4,170.0 182.9,175.6 206.3,181.4 229.8,187.4 253.3,189.1 276.8,192.6 300.2,189.7 323.7,183.8 347.2,184.6 370.7,184.6 394.1,176.4 417.6,167.9 441.1,161.4 464.6,160.1 488.0,156.4 511.5,126.5"/>
+<line x1="65.5" x2="65.5" y1="163.82277963088887" y2="143.88423723166628" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="65.5,148.3535084312776 71.0,153.8535084312776 65.5,159.3535084312776 60.0,153.8535084312776" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 1: 0.1132 [95% CI 0.0958, 0.1306], n=5 seeds</title></polygon>
+<line x1="88.97368421052632" x2="88.97368421052632" y1="169.01536565714088" y2="135.7030579522513" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="88.97368421052632,146.8592118046961 94.47368421052632,152.3592118046961 88.97368421052632,157.8592118046961 83.47368421052632,152.3592118046961" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 2: 0.1158 [95% CI 0.0867, 0.1449], n=5 seeds</title></polygon>
+<line x1="112.44736842105263" x2="112.44736842105263" y1="173.91407112903744" y2="139.9970920495336" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="112.44736842105263,151.4555815892855 117.94736842105263,156.9555815892855 112.44736842105263,162.4555815892855 106.94736842105263,156.9555815892855" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 3: 0.1078 [95% CI 0.0782, 0.1374], n=5 seeds</title></polygon>
+<line x1="135.92105263157896" x2="135.92105263157896" y1="173.3711431338833" y2="153.75382564739778" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="135.92105263157896,158.06248439064052 141.42105263157896,163.56248439064052 135.92105263157896,169.06248439064052 130.42105263157896,163.56248439064052" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 4: 0.0962 [95% CI 0.0791, 0.1134], n=5 seeds</title></polygon>
+<line x1="159.39473684210526" x2="159.39473684210526" y1="179.05807220443853" y2="160.91956937652571" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="159.39473684210526,164.48882079048212 164.89473684210526,169.98882079048212 159.39473684210526,175.48882079048212 153.89473684210526,169.98882079048212" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 5: 0.0850 [95% CI 0.0692, 0.1009], n=5 seeds</title></polygon>
+<line x1="182.86842105263156" x2="182.86842105263156" y1="183.65441581353184" y2="167.4905208446638" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="182.86842105263156,170.0724683290978 188.36842105263156,175.5724683290978 182.86842105263156,181.0724683290978 177.36842105263156,175.5724683290978" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 6: 0.0753 [95% CI 0.0612, 0.0894], n=5 seeds</title></polygon>
+<line x1="206.3421052631579" x2="206.3421052631579" y1="187.59466926578054" y2="175.23020300574055" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="206.3421052631579,175.91243613576054 211.8421052631579,181.41243613576054 206.3421052631579,186.91243613576054 200.8421052631579,181.41243613576054" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 7: 0.0651 [95% CI 0.0543, 0.0759], n=5 seeds</title></polygon>
+<line x1="229.8157894736842" x2="229.8157894736842" y1="193.37247673026735" y2="181.39445893558758" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="229.8157894736842,181.88346783292747 235.3157894736842,187.38346783292747 229.8157894736842,192.88346783292747 224.3157894736842,187.38346783292747" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 8: 0.0547 [95% CI 0.0442, 0.0651], n=5 seeds</title></polygon>
+<line x1="253.28947368421052" x2="253.28947368421052" y1="192.04817220454055" y2="186.1966534857699" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="253.28947368421052,183.62241284515522 258.7894736842105,189.12241284515522 253.28947368421052,194.62241284515522 247.78947368421052,189.12241284515522" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 9: 0.0516 [95% CI 0.0465, 0.0567], n=5 seeds</title></polygon>
+<line x1="276.7631578947368" x2="276.7631578947368" y1="198.442179656345" y2="186.6909276543685" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="276.7631578947368,187.06655365535673 282.2631578947368,192.56655365535673 276.7631578947368,198.06655365535673 271.2631578947368,192.56655365535673" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 10: 0.0456 [95% CI 0.0354, 0.0559], n=5 seeds</title></polygon>
+<line x1="300.2368421052631" x2="300.2368421052631" y1="195.6285239517312" y2="183.81897792475513" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="300.2368421052631,184.22375093824314 305.7368421052631,189.72375093824314 300.2368421052631,195.22375093824314 294.7368421052631,189.72375093824314" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 11: 0.0506 [95% CI 0.0403, 0.0609], n=5 seeds</title></polygon>
+<line x1="323.7105263157895" x2="323.7105263157895" y1="187.5420136582636" y2="179.98278985247308" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="323.7105263157895,178.2624017553684 329.2105263157895,183.7624017553684 323.7105263157895,189.2624017553684 318.2105263157895,183.7624017553684" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 12: 0.0610 [95% CI 0.0544, 0.0676], n=5 seeds</title></polygon>
+<line x1="347.1842105263158" x2="347.1842105263158" y1="189.0292557840339" y2="180.09530405446856" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="347.1842105263158,179.0622799192512 352.6842105263158,184.5622799192512 347.1842105263158,190.0622799192512 341.6842105263158,184.5622799192512" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 13: 0.0596 [95% CI 0.0518, 0.0674], n=5 seeds</title></polygon>
+<line x1="370.65789473684214" x2="370.65789473684214" y1="193.79320350244083" y2="175.4210523040058" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="370.65789473684214,179.1071279032233 376.15789473684214,184.6071279032233 370.65789473684214,190.1071279032233 365.15789473684214,184.6071279032233" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 14: 0.0595 [95% CI 0.0435, 0.0755], n=5 seeds</title></polygon>
+<line x1="394.1315789473684" x2="394.1315789473684" y1="189.77604090565234" y2="163.11052891722437" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="394.1315789473684,170.94328491143835 399.6315789473684,176.44328491143835 394.1315789473684,181.94328491143835 388.6315789473684,176.44328491143835" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 15: 0.0738 [95% CI 0.0505, 0.0970], n=5 seeds</title></polygon>
+<line x1="417.60526315789474" x2="417.60526315789474" y1="182.71015555024377" y2="153.0341538518539" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="417.60526315789474,162.37215470104883 423.10526315789474,167.87215470104883 417.60526315789474,173.37215470104883 412.10526315789474,167.87215470104883" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 16: 0.0887 [95% CI 0.0628, 0.1146], n=5 seeds</title></polygon>
+<line x1="441.07894736842104" x2="441.07894736842104" y1="174.90137512928146" y2="147.99529932002196" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="441.07894736842104,155.9483372246517 446.57894736842104,161.4483372246517 441.07894736842104,166.9483372246517 435.57894736842104,161.4483372246517" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 17: 0.0999 [95% CI 0.0765, 0.1234], n=5 seeds</title></polygon>
+<line x1="464.5526315789474" x2="464.5526315789474" y1="172.94428248391253" y2="147.20243184946946" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="464.5526315789474,154.57335716669098 470.0526315789474,160.07335716669098 464.5526315789474,165.57335716669098 459.0526315789474,160.07335716669098" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 18: 0.1023 [95% CI 0.0799, 0.1248], n=5 seeds</title></polygon>
+<line x1="488.02631578947364" x2="488.02631578947364" y1="164.78572063871604" y2="148.04443731422165" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="488.02631578947364,150.91507897646886 493.52631578947364,156.41507897646886 488.02631578947364,161.91507897646886 482.52631578947364,156.41507897646886" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 19: 0.1087 [95% CI 0.0941, 0.1233], n=5 seeds</title></polygon>
+<line x1="511.5" x2="511.5" y1="140.6397731339736" y2="112.4514563762461" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="511.5,121.04561475510985 517.0,126.54561475510985 511.5,132.04561475510985 506.0,126.54561475510985" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>C predicted latent, k=H=8, steps to goal d 20: 0.1609 [95% CI 0.1363, 0.1855], n=5 seeds</title></polygon>
+</svg>

@@ -5,14 +5,15 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: core suite complete (5 seeds × 2 observation settings × 4 dynamics conditions); results under review.
+- Phase: value diagnostics complete (top-down, `current_K4`, 5 seeds). Awaiting approval for the next intervention.
 - Completed:
-  - milestones 1–6;
   - core suite;
-  - aggregation and figures (`outputs/core/results.md`, `outputs/core/figures/`);
-  - inspection system, with all 64 traced episodes validated against the logs.
-- Main caveat: the deployable agents perform close to a uniform-random policy (success 0.15, per-step regret 0.0177).
-- Next steps (to discuss): make the value head precise enough relative to the action gap, then re-run. Candidates: more expert coverage, a history-conditioned value, a TD target.
+  - inspection system;
+  - value-target audit (labels are exact V\*);
+  - value diagnostics (`docs/value_diagnostics_results.md`).
+- Main result: local ranking by the value head on real states is the strongest bottleneck (dominant at H = 1; comparable to input shift at H ≥ 4). Feature-space coverage is the weakest explanation.
+- Proposed next (not started): add a pairwise ranking term on consecutive expert states to the value loss; second arm, value training on predicted latents.
+- Deferred by agreement: data scaling, the dynamics × value ablation, the iso-error experiment.
 
 ## Research Timeline
 
@@ -704,3 +705,47 @@ All stages completed; none failed.
   propagates into decisions. Fixing the value precision relative to the
   action gap is the precondition for the next round.
 - n = 5 with uncorrected tests: effects with mixed signs across seeds are not claims.
+
+### 2026-11-28: Value-target audit and value diagnostics
+
+**Audit (before any implementation):**
+- The value head's target is already the discounted Monte Carlo return of
+  the expert continuation. Simulator replay shows it equals V\* on all
+  5,525 training and 1,121 validation states (max |Δ| = 0).
+- All goal-directed episodes terminated; random walks truncated at 64 steps
+  are excluded.
+- The planned MC-vs-n-step target comparison was therefore dropped.
+  - Other MC targets would label prefix or random states with returns of
+    other policies, which fall short of V\* by 0.10 / 0.29 on average.
+  - n-step bootstrapping on expert segments can only add the head's own error.
+
+**Value diagnostics** (spec `docs/value_diagnostics_spec.md`, results
+`docs/value_diagnostics_results.md`, code
+`world_model/evaluation/value_diagnostics{,_analysis}.py`):
+- The deployable agent was re-run for 5 seeds × H ∈ {1, 4, 8}. All 15 runs
+  reproduce the logged metrics. Encoder consistency and score-recompute
+  checks pass. An independent cross-check (H = 1 sequence ranking =
+  successor ranking) agrees exactly.
+- **Results (5 seeds):**
+  - **Value error by distribution:**
+    - MAE: expert validation 0.044, planner-visited (unique) 0.057–0.060, predicted ẑ_H up to 0.080 at H = 8.
+    - Calibration slope 0.71 (A) and 0.50 (B), i.e. a compressed head.
+    - About half of the B − A gap is distance-to-goal composition.
+  - **Local ranking is weak.** Successor ranking at |Δd| = 1 is 0.66 on the
+    head's own validation states and 0.57–0.61 on visited states.
+  - **Order-free counterfactuals** (fraction of optimal first actions):
+    - H = 1: fixing the value 0.96 vs. fixing the input 0.38.
+    - H = 4 / 8: 0.65 / 0.61 vs. 0.69 / 0.65; both together 0.97 / 0.86.
+  - **The sequential attribution over-credits whichever term comes first;**
+    the results document says so.
+  - **Coverage:** visited states fall outside the feature-space support at
+    about the validation rate (5–8%).
+- **Implementation decisions:**
+  - per-candidate detail on a 128-candidate subset (512 was planned; storage);
+  - successor ranking reported per unique state, because per-visit figures over-weight the oscillation states;
+  - integration tests use `cdist` in exact mode (the matrix-multiplication
+    shortcut leaves ~1e-3 error between identical rows).
+    `ExactValueFromLatent` was checked and is unaffected: identical rows get
+    identical rounded distances.
+- **Interpretation and recommendation** are in the results document. No
+  value heads were trained and no data were collected.

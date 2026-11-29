@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Decomposition at k=H (signed mean; all candidates)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Decomposition at k=H (signed mean; all candidates)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>input shift V̂(ẑ_H) − V̂(z_H)</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">input shift V̂(ẑ_H) − V̂(z_H)</text>
+<line x1="58" y1="48" x2="76" y2="48" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="62.5" y="43.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>real-state error V̂(z_H) − V*(s_H)</title></rect>
+<text x="80" y="52" font-size="11" fill="var(--text-secondary)">real-state error V̂(z_H) − V*(s_H)</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">-0.04</text>
+<line x1="58" x2="504" y1="228.22031717079912" y2="228.22031717079912" stroke="var(--grid)"/>
+<text x="52" y="232.22031717079912" text-anchor="end" font-size="11" fill="var(--text-secondary)">-0.02</text>
+<line x1="58" x2="504" y1="180.44063434159824" y2="180.44063434159824" stroke="var(--grid)"/>
+<text x="52" y="184.44063434159824" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="132.66095151239736" y2="132.66095151239736" stroke="var(--grid)"/>
+<text x="52" y="136.66095151239736" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.02</text>
+<line x1="58" x2="504" y1="84.8812686831965" y2="84.8812686831965" stroke="var(--grid)"/>
+<text x="52" y="88.8812686831965" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.04</text>
+<line x1="58" x2="504" y1="180.44063434159824" y2="180.44063434159824" stroke="var(--text-secondary)"/>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">planning horizon H</text>
+<text x="14" y="174.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 174.0)">signed mean</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="55.5,187.5 246.6,194.1 501.5,202.7"/>
+<line x1="55.5" x2="55.5" y1="203.0258245700744" y2="172.00077363692475" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="55.5" cy="187.51329910349958" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>input shift V̂(ẑ_H) − V̂(z_H), planning horizon H 1: -0.0030 [95% CI -0.0095, 0.0035], n=5 seeds</title></circle>
+<line x1="246.64285714285714" x2="246.64285714285714" y1="223.6218256593656" y2="164.6310784605422" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="246.64285714285714" cy="194.12645205995392" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>input shift V̂(ẑ_H) − V̂(z_H), planning horizon H 4: -0.0057 [95% CI -0.0181, 0.0066], n=5 seeds</title></circle>
+<line x1="501.5" x2="501.5" y1="255.24988755152955" y2="150.14305512908166" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="501.5" cy="202.69647134030558" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>input shift V̂(ẑ_H) − V̂(z_H), planning horizon H 8: -0.0093 [95% CI -0.0313, 0.0127], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="60.5,103.1 251.6,126.3 506.5,137.3"/>
+<line x1="60.5" x2="60.5" y1="134.16614503718895" y2="72.0" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="56.0" y="98.58307251859448" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>real-state error V̂(z_H) − V*(s_H), planning horizon H 1: 0.0324 [95% CI 0.0194, 0.0454], n=5 seeds</title></rect>
+<line x1="251.64285714285714" x2="251.64285714285714" y1="168.25779766337513" y2="84.29199125245482" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="247.14285714285714" y="121.77489445791497" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>real-state error V̂(z_H) − V*(s_H), planning horizon H 4: 0.0227 [95% CI 0.0051, 0.0402], n=5 seeds</title></rect>
+<line x1="506.5" x2="506.5" y1="171.26181744973735" y2="103.33808388362183" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="502.0" y="132.7999506666796" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>real-state error V̂(z_H) − V*(s_H), planning horizon H 8: 0.0181 [95% CI 0.0038, 0.0323], n=5 seeds</title></rect>
+</svg>

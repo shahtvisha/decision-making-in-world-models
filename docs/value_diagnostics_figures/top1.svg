@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Top-1: argmax&#x27;s first action is Q*-optimal">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Top-1: argmax&#x27;s first action is Q*-optimal</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>model</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">model</text>
+<line x1="119.0" y1="32" x2="137.0" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="123.5" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>realV</title></rect>
+<text x="141.0" y="36" font-size="11" fill="var(--text-secondary)">realV</text>
+<line x1="180.0" y1="32" x2="198.0" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="189.0,26.5 183.5,36.5 194.5,36.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_actual</title></polygon>
+<text x="202.0" y="36" font-size="11" fill="var(--text-secondary)">vstar_actual</text>
+<line x1="284.4" y1="32" x2="302.4" y2="32" stroke="var(--series-4)" stroke-width="2"/>
+<polygon points="293.4,26.5 298.9,32 293.4,37.5 287.9,32" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_belief</title></polygon>
+<text x="306.4" y="36" font-size="11" fill="var(--text-secondary)">vstar_belief</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="232.0" y2="232.0" stroke="var(--grid)"/>
+<text x="52" y="236.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="188.0" y2="188.0" stroke="var(--grid)"/>
+<text x="52" y="192.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="144.0" y2="144.0" stroke="var(--grid)"/>
+<text x="52" y="148.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="100.0" y2="100.0" stroke="var(--grid)"/>
+<text x="52" y="104.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="56.0" y2="56.0" stroke="var(--grid)"/>
+<text x="52" y="60.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">planning horizon H</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">fraction of steps</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="50.5,207.3 241.6,197.5 496.5,201.5"/>
+<line x1="50.5" x2="50.5" y1="214.02115762631723" y2="200.56362533074596" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="50.5" cy="207.29239147853158" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>model, planning horizon H 1: 0.3123 [95% CI 0.2817, 0.3429], n=5 seeds</title></circle>
+<line x1="241.64285714285714" x2="241.64285714285714" y1="212.59932658768184" y2="182.3171537517944" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="241.64285714285714" cy="197.4582401697381" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>model, planning horizon H 4: 0.3570 [95% CI 0.2882, 0.4258], n=5 seeds</title></circle>
+<line x1="496.5" x2="496.5" y1="217.6648486432733" y2="185.42894923216448" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="496.5" cy="201.54689893771888" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>model, planning horizon H 8: 0.3384 [95% CI 0.2652, 0.4117], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="55.5,192.2 246.6,124.6 501.5,132.6"/>
+<line x1="55.5" x2="55.5" y1="217.2402740317782" y2="167.0693923624837" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="51.0" y="187.65483319713096" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>realV, planning horizon H 1: 0.3811 [95% CI 0.2671, 0.4951], n=5 seeds</title></rect>
+<line x1="246.64285714285714" x2="246.64285714285714" y1="145.0624776699466" y2="104.17333586457829" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="242.14285714285714" y="120.11790676726245" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>realV, planning horizon H 4: 0.6881 [95% CI 0.5952, 0.7810], n=5 seeds</title></rect>
+<line x1="501.5" x2="501.5" y1="157.4778164368666" y2="107.74478813483637" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="497.0" y="128.11130228585148" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>realV, planning horizon H 8: 0.6518 [95% CI 0.5387, 0.7648], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="60.5,56.0 251.6,61.6 506.5,86.2"/>
+<line x1="60.5" x2="60.5" y1="56.0" y2="56.0" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="60.5,50.5 55.0,60.5 66.0,60.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_actual, planning horizon H 1: 1.0000 [95% CI 1.0000, 1.0000], n=5 seeds</title></polygon>
+<line x1="251.64285714285714" x2="251.64285714285714" y1="69.29667301759935" y2="53.84764078721959" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="251.64285714285714,56.07215690240947 246.14285714285714,66.07215690240946 257.1428571428571,66.07215690240946" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_actual, planning horizon H 4: 0.9747 [95% CI 0.9396, 1.0098], n=5 seeds</title></polygon>
+<line x1="506.5" x2="506.5" y1="100.05355389573889" y2="72.38719990486382" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="506.5,80.72037690030135 501.0,90.72037690030135 512.0,90.72037690030135" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_actual, planning horizon H 8: 0.8626 [95% CI 0.7998, 0.9255], n=5 seeds</title></polygon>
+<polyline fill="none" stroke="var(--series-4)" stroke-width="2" points="65.5,63.9 256.6,132.1 511.5,141.8"/>
+<line x1="65.5" x2="65.5" y1="77.87869416566875" y2="49.89156159381633" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="65.5,58.38512787974254 71.0,63.88512787974254 65.5,69.38512787974254 60.0,63.88512787974254" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_belief, planning horizon H 1: 0.9642 [95% CI 0.9006, 1.0278], n=5 seeds</title></polygon>
+<line x1="256.6428571428571" x2="256.6428571428571" y1="158.60065862800292" y2="105.57267759179949" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="256.6428571428571,126.58666810990121 262.1428571428571,132.0866681099012 256.6428571428571,137.5866681099012 251.1428571428571,132.0866681099012" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_belief, planning horizon H 4: 0.6542 [95% CI 0.5336, 0.7747], n=5 seeds</title></polygon>
+<line x1="511.5" x2="511.5" y1="165.0874308140431" y2="118.49720035108164" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="511.5,136.29231558256237 517.0,141.79231558256237 511.5,147.29231558256237 506.0,141.79231558256237" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_belief, planning horizon H 8: 0.6100 [95% CI 0.5041, 0.7159], n=5 seeds</title></polygon>
+</svg>

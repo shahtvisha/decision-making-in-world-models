@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="State-value ranking of successor states">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">State-value ranking of successor states</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">A expert validation</text>
+<line x1="205.8" y1="32" x2="223.8" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="210.3" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=1)</title></rect>
+<text x="227.8" y="36" font-size="11" fill="var(--text-secondary)">B planner-visited, unique states (H=1)</text>
+<line x1="58" y1="48" x2="76" y2="48" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="67,42.5 61.5,52.5 72.5,52.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=4)</title></polygon>
+<text x="80" y="52" font-size="11" fill="var(--text-secondary)">B planner-visited, unique states (H=4)</text>
+<line x1="58" y1="64" x2="76" y2="64" stroke="var(--series-4)" stroke-width="2"/>
+<polygon points="67,58.5 72.5,64 67,69.5 61.5,64" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=8)</title></polygon>
+<text x="80" y="68" font-size="11" fill="var(--text-secondary)">B planner-visited, unique states (H=8)</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="238.4" y2="238.4" stroke="var(--grid)"/>
+<text x="52" y="242.4" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="200.8" y2="200.8" stroke="var(--grid)"/>
+<text x="52" y="204.8" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="163.2" y2="163.2" stroke="var(--grid)"/>
+<text x="52" y="167.2" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="125.6" y2="125.6" stroke="var(--grid)"/>
+<text x="52" y="129.6" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="88.0" y2="88.0" stroke="var(--grid)"/>
+<text x="52" y="92.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="281.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">|Δ steps to goal| (3 = ≥3)</text>
+<text x="14" y="182.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 182.0)">pairwise accuracy</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="50.5,151.7 273.5,141.4 496.5,150.9"/>
+<line x1="50.5" x2="50.5" y1="162.01971872865278" y2="141.30755399861997" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="50.5" cy="151.66363636363636" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, |Δ steps to goal| (3 = ≥3) 1: 0.6614 [95% CI 0.6063, 0.7164], n=5 seeds</title></circle>
+<line x1="273.5" x2="273.5" y1="147.0495039699539" y2="135.73362716811658" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="273.5" cy="141.39156556903524" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, |Δ steps to goal| (3 = ≥3) 2: 0.7160 [95% CI 0.6859, 0.7461], n=5 seeds</title></circle>
+<line x1="496.5" x2="496.5" y1="166.93664278205625" y2="134.9082551771274" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="496.5" cy="150.92244897959182" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A expert validation, |Δ steps to goal| (3 = ≥3) 3: 0.6653 [95% CI 0.5801, 0.7505], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="55.5,167.9 278.5,141.2 501.5,138.8"/>
+<line x1="55.5" x2="55.5" y1="188.33125159268235" y2="147.56327006283254" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="51.0" y="163.44726082775745" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=1), |Δ steps to goal| (3 = ≥3) 1: 0.5747 [95% CI 0.4663, 0.6832], n=5 seeds</title></rect>
+<line x1="278.5" x2="278.5" y1="159.2750906141987" y2="123.07799898670702" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="274.0" y="136.67654480045286" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=1), |Δ steps to goal| (3 = ≥3) 2: 0.7171 [95% CI 0.6209, 0.8134], n=5 seeds</title></rect>
+<line x1="501.5" x2="501.5" y1="180.5177343821748" y2="97.00226561782517" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="497.0" y="134.26" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=1), |Δ steps to goal| (3 = ≥3) 3: 0.7300 [95% CI 0.5079, 0.9521], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="60.5,161.9 283.5,146.7 506.5,151.0"/>
+<line x1="60.5" x2="60.5" y1="184.5530860975985" y2="139.27926724953744" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="60.5,156.41617667356797 55.0,166.41617667356797 66.0,166.41617667356797" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=4), |Δ steps to goal| (3 = ≥3) 1: 0.6068 [95% CI 0.4864, 0.7272], n=5 seeds</title></polygon>
+<line x1="283.5" x2="283.5" y1="161.1332159763612" y2="132.2530549125716" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="283.5,141.1931354444664 278.0,151.1931354444664 289.0,151.1931354444664" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=4), |Δ steps to goal| (3 = ≥3) 2: 0.6878 [95% CI 0.6110, 0.7646], n=5 seeds</title></polygon>
+<line x1="506.5" x2="506.5" y1="193.78324556914262" y2="108.27441676851971" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="506.5,145.52883116883118 501.0,155.52883116883118 512.0,155.52883116883118" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=4), |Δ steps to goal| (3 = ≥3) 3: 0.6647 [95% CI 0.4373, 0.8922], n=5 seeds</title></polygon>
+<polyline fill="none" stroke="var(--series-4)" stroke-width="2" points="65.5,165.2 288.5,142.6 511.5,138.3"/>
+<line x1="65.5" x2="65.5" y1="186.23729219220994" y2="144.2063845907772" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="65.5,159.72183839149358 71.0,165.22183839149358 65.5,170.72183839149358 60.0,165.22183839149358" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=8), |Δ steps to goal| (3 = ≥3) 1: 0.5892 [95% CI 0.4775, 0.7010], n=5 seeds</title></polygon>
+<line x1="288.5" x2="288.5" y1="153.56844604172804" y2="131.6447602769189" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="288.5,137.10660315932347 294.0,142.60660315932347 288.5,148.10660315932347 283.0,142.60660315932347" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=8), |Δ steps to goal| (3 = ≥3) 2: 0.7095 [95% CI 0.6512, 0.7678], n=5 seeds</title></polygon>
+<line x1="511.5" x2="511.5" y1="176.88647513042116" y2="99.80068215673619" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="511.5,132.84357864357867 517.0,138.34357864357867 511.5,143.84357864357867 506.0,138.34357864357867" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>B planner-visited, unique states (H=8), |Δ steps to goal| (3 = ≥3) 3: 0.7322 [95% CI 0.5272, 0.9372], n=5 seeds</title></polygon>
+</svg>

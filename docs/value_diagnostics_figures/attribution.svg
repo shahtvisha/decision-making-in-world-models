@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Attribution of suboptimal executed actions">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Attribution of suboptimal executed actions</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>input_shift</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">input_shift</text>
+<line x1="156.2" y1="32" x2="174.2" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="160.7" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>value_real_state</title></rect>
+<text x="178.2" y="36" font-size="11" fill="var(--text-secondary)">value_real_state</text>
+<line x1="285.4" y1="32" x2="303.4" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="294.4,26.5 288.9,36.5 299.9,36.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>termination_reward</title></polygon>
+<text x="307.4" y="36" font-size="11" fill="var(--text-secondary)">termination_reward</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="232.0" y2="232.0" stroke="var(--grid)"/>
+<text x="52" y="236.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="188.0" y2="188.0" stroke="var(--grid)"/>
+<text x="52" y="192.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="144.0" y2="144.0" stroke="var(--grid)"/>
+<text x="52" y="148.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="100.0" y2="100.0" stroke="var(--grid)"/>
+<text x="52" y="104.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="56.0" y2="56.0" stroke="var(--grid)"/>
+<text x="52" y="60.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">planning horizon H</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">share of suboptimal steps</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="53.0,230.3 244.1,132.3 499.0,143.8"/>
+<line x1="53.0" x2="53.0" y1="254.8325648270586" y2="205.70300452679245" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="53.0" cy="230.26778467692552" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>input_shift, planning horizon H 1: 0.2079 [95% CI 0.0962, 0.3195], n=5 seeds</title></circle>
+<line x1="244.14285714285714" x2="244.14285714285714" y1="153.10255265481135" y2="111.57368621797899" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="244.14285714285714" cy="132.33811943639517" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>input_shift, planning horizon H 4: 0.6530 [95% CI 0.5586, 0.7474], n=5 seeds</title></circle>
+<line x1="499.0" x2="499.0" y1="166.4623604648997" y2="121.10844901015983" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="499.0" cy="143.78540473752975" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>input_shift, planning horizon H 8: 0.6010 [95% CI 0.4979, 0.7041], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="58.0,101.7 249.1,201.1 504.0,216.7"/>
+<line x1="58.0" x2="58.0" y1="126.29699547320756" y2="77.16743517294137" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="53.5" y="97.23221532307446" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>value_real_state, planning horizon H 1: 0.7921 [95% CI 0.6805, 0.9038], n=5 seeds</title></rect>
+<line x1="249.14285714285714" x2="249.14285714285714" y1="220.31915678142013" y2="181.79782162423663" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="244.64285714285714" y="196.55848920282838" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>value_real_state, planning horizon H 4: 0.3406 [95% CI 0.2531, 0.4282], n=5 seeds</title></rect>
+<line x1="504.0" x2="504.0" y1="235.04950461292782" y2="198.38152374587366" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="499.5" y="212.21551417940074" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>value_real_state, planning horizon H 8: 0.2695 [95% CI 0.1861, 0.3528], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="63.0,276.0 254.1,274.6 509.0,247.5"/>
+<line x1="63.0" x2="63.0" y1="276.0" y2="276.0" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="63.0,270.5 57.5,280.5 68.5,280.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>termination_reward, planning horizon H 1: 0.0000 [95% CI 0.0000, 0.0000], n=5 seeds</title></polygon>
+<line x1="254.14285714285714" x2="254.14285714285714" y1="278.19929093727626" y2="271.0074917842767" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="254.14285714285714,269.1033913607764 248.64285714285714,279.1033913607764 259.6428571428571,279.1033913607764" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>termination_reward, planning horizon H 4: 0.0063 [95% CI -0.0100, 0.0227], n=5 seeds</title></polygon>
+<line x1="509.0" x2="509.0" y1="266.39410677294603" y2="228.60405539319302" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="509.0,241.99908108306954 503.5,251.99908108306954 514.5,251.99908108306954" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>termination_reward, planning horizon H 8: 0.1295 [95% CI 0.0437, 0.2154], n=5 seeds</title></polygon>
+</svg>

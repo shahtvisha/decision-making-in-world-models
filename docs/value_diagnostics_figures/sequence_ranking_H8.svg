@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Candidate-sequence ranking vs. G_sim (H=8)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Candidate-sequence ranking vs. G_sim (H=8)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>model</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">model</text>
+<line x1="119.0" y1="32" x2="137.0" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="123.5" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>realV</title></rect>
+<text x="141.0" y="36" font-size="11" fill="var(--text-secondary)">realV</text>
+<line x1="180.0" y1="32" x2="198.0" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="189.0,26.5 183.5,36.5 194.5,36.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_actual</title></polygon>
+<text x="202.0" y="36" font-size="11" fill="var(--text-secondary)">vstar_actual</text>
+<line x1="284.4" y1="32" x2="302.4" y2="32" stroke="var(--series-4)" stroke-width="2"/>
+<polygon points="293.4,26.5 298.9,32 293.4,37.5 287.9,32" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_belief</title></polygon>
+<text x="306.4" y="36" font-size="11" fill="var(--text-secondary)">vstar_belief</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="232.0" y2="232.0" stroke="var(--grid)"/>
+<text x="52" y="236.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="188.0" y2="188.0" stroke="var(--grid)"/>
+<text x="52" y="192.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="144.0" y2="144.0" stroke="var(--grid)"/>
+<text x="52" y="148.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="100.0" y2="100.0" stroke="var(--grid)"/>
+<text x="52" y="104.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="56.0" y2="56.0" stroke="var(--grid)"/>
+<text x="52" y="60.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">0</text>
+<text x="206.66666666666666" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="355.3333333333333" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">|ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06)</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">pairwise accuracy</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="50.5,161.6 199.2,155.1 347.8,149.5 496.5,132.4"/>
+<line x1="50.5" x2="50.5" y1="165.48164445730242" y2="157.63661793855363" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="50.5" cy="161.55913119792802" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>model, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 0: 0.5202 [95% CI 0.5024, 0.5380], n=5 seeds</title></circle>
+<line x1="199.16666666666666" x2="199.16666666666666" y1="162.25682292493119" y2="147.95677304949817" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="199.16666666666666" cy="155.1067979872147" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>model, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 1: 0.5495 [95% CI 0.5170, 0.5820], n=5 seeds</title></circle>
+<line x1="347.8333333333333" x2="347.8333333333333" y1="160.47059560261062" y2="138.60196727885645" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="347.8333333333333" cy="149.53628144073352" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>model, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 2: 0.5748 [95% CI 0.5251, 0.6245], n=5 seeds</title></circle>
+<line x1="496.5" x2="496.5" y1="148.89902748523718" y2="115.95809588169482" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="496.5" cy="132.428561683466" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>model, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 3: 0.6526 [95% CI 0.5777, 0.7275], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="55.5,155.6 204.2,143.5 352.8,128.1 501.5,101.6"/>
+<line x1="55.5" x2="55.5" y1="164.2306398802023" y2="147.01500699995017" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="51.0" y="151.12282344007622" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>realV, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 0: 0.5472 [95% CI 0.5080, 0.5863], n=5 seeds</title></rect>
+<line x1="204.16666666666666" x2="204.16666666666666" y1="155.5032341387859" y2="131.4316755482273" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="199.66666666666666" y="138.96745484350663" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>realV, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 1: 0.6024 [95% CI 0.5477, 0.6571], n=5 seeds</title></rect>
+<line x1="352.8333333333333" x2="352.8333333333333" y1="143.4366355857416" y2="112.80573519241831" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="348.3333333333333" y="123.62118538907995" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>realV, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 2: 0.6722 [95% CI 0.6026, 0.7418], n=5 seeds</title></rect>
+<line x1="501.5" x2="501.5" y1="117.22863977060807" y2="86.00374318278826" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="497.0" y="97.11619147669816" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>realV, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 3: 0.7927 [95% CI 0.7217, 0.8636], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="60.5,57.4 209.2,58.0 357.8,60.0 506.5,77.4"/>
+<line x1="60.5" x2="60.5" y1="59.05798456745022" y2="55.832857611642495" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="60.5,51.94542108954637 55.0,61.94542108954637 66.0,61.94542108954637" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_actual, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 0: 0.9934 [95% CI 0.9861, 1.0008], n=5 seeds</title></polygon>
+<line x1="209.16666666666666" x2="209.16666666666666" y1="59.972742152175236" y2="56.06951562610929" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="209.16666666666666,52.52112888914227 203.66666666666666,62.52112888914227 214.66666666666666,62.52112888914227" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_actual, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 1: 0.9908 [95% CI 0.9819, 0.9997], n=5 seeds</title></polygon>
+<line x1="357.8333333333333" x2="357.8333333333333" y1="63.64025178820816" y2="56.323471322186315" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="357.8333333333333,54.481861555197234 352.3333333333333,64.48186155519724 363.3333333333333,64.48186155519724" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_actual, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 2: 0.9819 [95% CI 0.9653, 0.9985], n=5 seeds</title></polygon>
+<line x1="506.5" x2="506.5" y1="93.51051839449028" y2="61.28339311645026" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="506.5,71.89695575547026 501.0,81.89695575547026 512.0,81.89695575547026" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_actual, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 3: 0.9027 [95% CI 0.8295, 0.9760], n=5 seeds</title></polygon>
+<polyline fill="none" stroke="var(--series-4)" stroke-width="2" points="65.5,158.9 214.2,146.0 362.8,137.9 511.5,126.7"/>
+<line x1="65.5" x2="65.5" y1="179.85056954207144" y2="138.01840453354544" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="65.5,153.43448703780842 71.0,158.93448703780842 65.5,164.43448703780842 60.0,158.93448703780842" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_belief, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 0: 0.5321 [95% CI 0.4370, 0.6272], n=5 seeds</title></polygon>
+<line x1="214.16666666666666" x2="214.16666666666666" y1="168.40507446308177" y2="123.62571492733767" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="214.16666666666666,140.51539469520972 219.66666666666666,146.01539469520972 214.16666666666666,151.51539469520972 208.66666666666666,146.01539469520972" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_belief, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 1: 0.5908 [95% CI 0.4891, 0.6926], n=5 seeds</title></polygon>
+<line x1="362.8333333333333" x2="362.8333333333333" y1="160.2525059911796" y2="115.51325376686647" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="362.8333333333333,132.38287987902305 368.3333333333333,137.88287987902305 362.8333333333333,143.38287987902305 357.3333333333333,137.88287987902305" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_belief, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 2: 0.6278 [95% CI 0.5261, 0.7295], n=5 seeds</title></polygon>
+<line x1="511.5" x2="511.5" y1="150.17121214754252" y2="103.28977725317814" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="511.5,121.23049470036032 517.0,126.73049470036032 511.5,132.23049470036034 506.0,126.73049470036032" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>vstar_belief, |ΔG_sim| bin (0: &lt;0.02, 1: 0.02–0.04, 2: 0.04–0.06, 3: ≥0.06) 3: 0.6785 [95% CI 0.5719, 0.7850], n=5 seeds</title></polygon>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="C: value error along imagined rollouts (mae)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">C: value error along imagined rollouts (mae)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="62.5" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=4</title></rect>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">H=4</text>
+<line x1="106.6" y1="32" x2="124.6" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="115.6,26.5 110.1,36.5 121.1,36.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=8</title></polygon>
+<text x="128.6" y="36" font-size="11" fill="var(--text-secondary)">H=8</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.05</text>
+<line x1="58" x2="504" y1="223.25044774866194" y2="223.25044774866194" stroke="var(--grid)"/>
+<text x="52" y="227.25044774866194" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.06</text>
+<line x1="58" x2="504" y1="170.5008954973238" y2="170.5008954973238" stroke="var(--grid)"/>
+<text x="52" y="174.5008954973238" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.07</text>
+<line x1="58" x2="504" y1="117.75134324598574" y2="117.75134324598574" stroke="var(--grid)"/>
+<text x="52" y="121.75134324598574" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.08</text>
+<line x1="58" x2="504" y1="65.00179099464768" y2="65.00179099464768" stroke="var(--grid)"/>
+<text x="52" y="69.00179099464768" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.09</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="121.71428571428571" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="185.42857142857142" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="312.85714285714283" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">5</text>
+<text x="376.57142857142856" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">6</text>
+<text x="440.2857142857143" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">7</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">rollout step k</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">mean |V̂(ẑ_k) − V*(s_k)|</text>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="55.5,183.1 119.2,187.4 182.9,179.7 246.6,177.6"/>
+<line x1="55.5" x2="55.5" y1="214.9707586964473" y2="151.30743343339975" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="51.0" y="178.6390960649235" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=4, rollout step k 1: 0.0676 [95% CI 0.0616, 0.0736], n=5 seeds</title></rect>
+<line x1="119.21428571428571" x2="119.21428571428571" y1="219.8561717641031" y2="154.88258909331645" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="114.71428571428571" y="182.86938042870977" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=4, rollout step k 2: 0.0668 [95% CI 0.0606, 0.0730], n=5 seeds</title></rect>
+<line x1="182.92857142857142" x2="182.92857142857142" y1="217.34190597069437" y2="142.06822705927038" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="178.42857142857142" y="175.20506651498238" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=4, rollout step k 3: 0.0683 [95% CI 0.0611, 0.0754], n=5 seeds</title></rect>
+<line x1="246.64285714285714" x2="246.64285714285714" y1="217.3338065176907" y2="137.94811101699582" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="242.14285714285714" y="173.14095876734325" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=4, rollout step k 4: 0.0686 [95% CI 0.0611, 0.0762], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="60.5,179.2 124.2,178.3 187.9,168.3 251.6,163.8 315.4,153.1 379.1,142.6 442.8,131.9 506.5,120.4"/>
+<line x1="60.5" x2="60.5" y1="221.5357650920023" y2="136.76789938094095" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="60.5,173.65183223647162 55.0,183.65183223647162 66.0,183.65183223647162" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=8, rollout step k 1: 0.0684 [95% CI 0.0603, 0.0764], n=5 seeds</title></polygon>
+<line x1="124.21428571428571" x2="124.21428571428571" y1="228.8915538439637" y2="127.67631935001019" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="124.21428571428571,172.78393659698693 118.71428571428571,182.78393659698693 129.71428571428572,182.78393659698693" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=8, rollout step k 2: 0.0685 [95% CI 0.0589, 0.0781], n=5 seeds</title></polygon>
+<line x1="187.92857142857142" x2="187.92857142857142" y1="224.96314546967244" y2="111.71848902023979" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="187.92857142857142,162.84081724495613 182.42857142857142,172.84081724495613 193.42857142857142,172.84081724495613" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=8, rollout step k 3: 0.0704 [95% CI 0.0597, 0.0811], n=5 seeds</title></polygon>
+<line x1="251.64285714285714" x2="251.64285714285714" y1="219.4768973914577" y2="108.18397655233221" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="251.64285714285714,158.33043697189498 246.14285714285714,168.33043697189498 257.1428571428571,168.33043697189498" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=8, rollout step k 4: 0.0713 [95% CI 0.0607, 0.0818], n=5 seeds</title></polygon>
+<line x1="315.35714285714283" x2="315.35714285714283" y1="214.55083111598287" y2="91.56427318795376" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="315.35714285714283,147.5575521519683 309.85714285714283,157.5575521519683 320.85714285714283,157.5575521519683" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=8, rollout step k 5: 0.0733 [95% CI 0.0616, 0.0850], n=5 seeds</title></polygon>
+<line x1="379.07142857142856" x2="379.07142857142856" y1="202.63752277907872" y2="82.59925340013132" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="379.07142857142856,137.11838808960502 373.57142857142856,147.11838808960502 384.57142857142856,147.11838808960502" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=8, rollout step k 6: 0.0753 [95% CI 0.0639, 0.0867], n=5 seeds</title></polygon>
+<line x1="442.7857142857143" x2="442.7857142857143" y1="196.8181855716475" y2="66.88631281484075" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="442.7857142857143,126.35224919324412 437.2857142857143,136.35224919324412 448.2857142857143,136.35224919324412" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=8, rollout step k 7: 0.0773 [95% CI 0.0650, 0.0896], n=5 seeds</title></polygon>
+<line x1="506.5" x2="506.5" y1="184.7517455498122" y2="56.0" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="506.5,114.8758727749061 501.0,124.8758727749061 512.0,124.8758727749061" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>H=8, rollout step k 8: 0.0795 [95% CI 0.0673, 0.0917], n=5 seeds</title></polygon>
+</svg>
