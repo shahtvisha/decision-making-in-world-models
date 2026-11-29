@@ -167,6 +167,15 @@ python -m scripts.inspect_episodes --experiment configs/experiments/core_egocent
 # -> outputs/core/egocentric_seed0/models/current_K4/inspection/H8/index.html
 ```
 
+**Value diagnostics** (`docs/value_diagnostics_spec.md`): collect per seed, then aggregate.
+
+```bash
+python -m scripts.run_value_diagnostics --experiment configs/experiments/core_topdown.yaml --horizons 1,4,8 \
+    --out outputs/value_diagnostics/topdown_seed0 reproducibility.seed=0 logging.run_name=topdown_seed0 \
+    logging.model_name=current_K4 dynamics.history_length=1 training.dynamics.rollout_steps=4
+python -m scripts.report_value_diagnostics       # -> outputs/value_diagnostics/{results.json,tables.md,figures/}
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.
