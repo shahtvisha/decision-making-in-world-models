@@ -5,7 +5,7 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: K = 8 vs K = 4 rollout-loss dynamics complete (negative, reading C). Awaiting review.
+- Phase: multi-step predicted-latent value experiment complete (primary not met; D ≈ B, guardrail violated) and cross-experiment synthesis done. Awaiting review; final write-up phase.
 - Completed:
   - core suite;
   - inspection system;
@@ -21,7 +21,8 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - blocked-transition diagnostic (`docs/blocked_transition_diagnostic.md`);
   - blocked-transition dynamics intervention (`docs/dynamics_blocked_results.md`; V1 failure analysis and audit in `docs/v1_failure_analysis.md`);
   - rollout-error attribution (`docs/rollout_attribution_results.md`);
-  - K = 8 vs K = 4 rollout-loss dynamics (`docs/dynamics_k8_results.md`; negative).
+  - K = 8 vs K = 4 rollout-loss dynamics (`docs/dynamics_k8_results.md`; negative);
+  - multi-step predicted-latent value heads D / D-true (`docs/value_multistep_results.md`; primary not met) and the cross-experiment synthesis (`docs/synthesis_table.md`).
 - Main results:
   - **value on real states:** label *coverage* (distinct states) is what helps. 4x start-state labels: 0.76 held-out greedy optimality (A' 0.57); at equal count +0.135 over expert-episode labels;
   - **representation:** the 64-d bottleneck discards value-relevant information (pre-bottleneck grid + dense labels: 0.97 held-out; capacity-matched 64-d head: 0.90, small head 0.80);
@@ -32,7 +33,8 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - **blocked-move intervention:** V1 / V2 improve blocked decoding but not success; a perfect blocked-only correction gives +0.04 (6-10% of the perfect-dynamics gain); non-blocked dynamics errors dominate.
   - **rollout attribution:** teacher forcing (no accumulation) recovers 61% / 76% of the model-vs-perfect-dynamics decision gap at H = 4 / 8; no single transition class reaches 50%. Pose accuracy falls 0.83 -> 0.24 over 8 steps, against a flat 0.84 without accumulation. At H = 1, turn errors matter most (55% of the gap).
   - **K = 8 rollout loss (matched updates):** worse, not better. H = 8 success −0.040 [−0.101, +0.021], H = 4 −0.124, H = 1 −0.093; step-1 pose accuracy 0.83 -> 0.22. 4/5 K = 8 runs early-stopped at about 10% of the update budget on a validation plateau (hypothesis: optimization difficulty).
-- Next: not yet chosen; to be designed and specified separately (needs approval). Status overview: `docs/current_research_status.md`; literature: `docs/literature_integration_memo.md`.
+  - **multi-step predicted-latent value head D (frozen dynamics):** no gain over one-step B at H = 8 (+0.017 [−0.067, +0.101]) or H = 4; H = 1 much worse (−0.148). D beats the coverage control D-true at H = 8 (+0.211, 5/5); D-true is similar to A (descriptive). At identical prediction accuracy the value layer moves H = 8 success from 0.13 to 0.36 (top-down only); sibling ranking at depth 8 is near chance for every head (post hoc).
+- Next: none started; to be decided together after review. Status overview: `docs/current_research_status.md`; literature: `docs/literature_integration_memo.md`.
 - Not authorized: auxiliary-value-loss encoder retraining. Deferred: data scaling, the dynamics x value ablation, the iso-error experiment.
 
 ## Research Timeline
@@ -1106,4 +1108,40 @@ outputs `outputs/dynamics_k8/`.
   by convention (core 0, new epochs run).
 - **Next:** not chosen. The warm-start variant changes budget and initialization and needs its own rationale and
   spec. Open problem: improve long-horizon consistency without sacrificing one-step model competence.
+
+### 2026-11-30: Value heads on multi-step model-predicted latents (D vs B, D-true control)
+
+Spec `docs/value_multistep_spec.md` (approved; two clarifications before results: depth-1 subset, zero-variance
+states), results `docs/value_multistep_results.md`, code `world_model/evaluation/value_multistep.py`,
+`scripts/{run,eval,report}_value_multistep.py`, `scripts/report_synthesis.py`, `run_closed_loop_eval --heads-root`,
+`rollout_attribution.heldout_sample` (refactor, behaviour unchanged); outputs `outputs/value_multistep/`,
+`outputs/synthesis/`.
+
+- **Design:** frozen encoder, current_K4 dynamics, termination head and planner. D: B's examples extended to depth
+  k ~ U{1..8} with uniform random continuations, target V*(s_k), input the planner's autoregressive rollout. D-true:
+  the same examples, true latents. Same head protocol as B.
+- **Validation:** B retrained from the rebuilt examples equals the existing B checkpoint bit for bit (5/5); D's
+  depth-1 subset equals B's examples bit for bit; targets equal PoseGraph rollouts exactly and expert Monte Carlo
+  returns within 3.3e-16; evaluator gate (B's logged H = 1 run reproduced exactly); the fixed-state evaluator
+  reproduces the rollout attribution's head-A results exactly at H = 1/2/4/8; dynamics hash unchanged.
+- **Tolerance change after a failure:** the "D input = planner rollout" check (1e-4) failed in seeds 1 and 2 at
+  1.2e-4. A float64 reference showed the builder (<= 9.0e-5) and the planner's own float32 rollout (<= 6.9e-5)
+  deviate from exact arithmetic by the same order. The tolerance was raised to 5e-4 after the failure.
+- **Results (5 seeds, mean [95% t-CI]):**
+  - primary, H = 8 success D − B: +0.017 [−0.067, +0.101] (not met); H = 4: −0.016 (not met);
+  - fixed-state optimality D − B: −0.006 (H = 8), −0.016 (H = 4) (not met);
+  - attribution D − D-true: H = 8 success +0.211 [+0.042, +0.380] (5/5), fixed-state optimality +0.048 (met);
+  - guardrail H = 1 success D − B: −0.148 [−0.189, −0.107] (violated).
+- **Established:** multi-step predicted-latent training adds nothing over one-step (B) at H = 4 / 8 and costs H = 1
+  performance. Training on model-predicted inputs beats training on true inputs with identical targets and
+  coverage; D-true is similar to A (not a pre-registered comparison). At identical prediction accuracy, the value layer moves
+  H = 8 success from 0.13 (A) to 0.34-0.36 (B / C / D); perfect dynamics (privileged) reaches 0.86.
+- **Supported (post hoc):** at depth 8, sibling ranking on predicted end states is near chance (0.53) for every
+  head, including D, while true-latent ranking stays at 0.76-0.80. Drift appears to remove the information needed
+  to order neighbouring end states, at least for this head class. B / D's remaining H = 8 advantage coincides with
+  less spurious value spread across sequences (1.37 vs 1.57).
+- **Not established:** that no value function could recover these decisions; anything about partial observability.
+- **Exploratory:** ranking errors concentrate on blocked sibling pairs; distant starts (>= 10 steps) give poor
+  decisions for every head (H = 8 optimality 0.52-0.54).
+- **Synthesis:** `docs/synthesis_table.md`, `docs/value_multistep_figures/synthesis_prediction_decision_success.svg`.
 

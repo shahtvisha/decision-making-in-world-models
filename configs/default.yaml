@@ -136,6 +136,13 @@ dynamics_k8:             # rollout-loss horizon K = 8 vs the K = 4 baseline, eve
   budget_rollout_steps: 4  # updates per epoch = the batches per pass of this K (matched optimizer updates)
   output_root: outputs/dynamics_k8
 
+value_multistep:         # value heads on multi-step model-predicted latents, D vs B, D-true control (docs/value_multistep_spec.md)
+  example_seed: 0        # depth k ~ U{1..8} and continuations (val uses example_seed + 1); fixed, not tuned
+  depths: [1, 2, 4, 6, 8]  # fixed-state diagnostics; the 1,000 states of rollout_attribution (num_states, sample_seed)
+  heads: [A, B, C, D, D_true]
+  distance_bins: [4, 9]  # exploratory: start steps-to-goal <= 4, 5-9, >= 10
+  output_root: outputs/value_multistep
+
 planning:
   method: exhaustive
   horizon: 4

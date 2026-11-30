@@ -29,6 +29,7 @@ import torch
 
 from world_model.envs.minigrid import PoseGraph
 from world_model.evaluation.value_diagnostics import objective_parts
+from world_model.evaluation.value_rootcause import all_eligible
 from world_model.planning.mpc import first_action_values
 
 BLOCKED, VALID_FWD, TURN, FROZEN = 0, 1, 2, 3
@@ -135,3 +136,13 @@ def run_lengths(cls: np.ndarray) -> np.ndarray:
     for k in range(1, cls.shape[1]):
         out[:, k] = np.where(cls[:, k] == cls[:, k - 1], out[:, k - 1] + 1, 1)
     return out
+
+
+def heldout_sample(tables: dict, test_keys, num: int, sample_seed: int) -> list[tuple[str, int]]:
+    """The fixed sample of eligible held-out start states (layout key, pose), identical for every training seed.
+
+    Depends only on the held-out layouts' tables and `sample_seed` (not on the training seed).
+    """
+    pool = all_eligible(tables, set(test_keys))
+    rng = np.random.default_rng(sample_seed)
+    return [pool[i] for i in sorted(rng.choice(len(pool), size=min(num, len(pool)), replace=False))]

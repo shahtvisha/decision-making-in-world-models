@@ -296,6 +296,21 @@ python -m scripts.run_rollout_attribution --experiment configs/experiments/value
 python -m scripts.report_dynamics_k8               # -> outputs/dynamics_k8/{summary.json,tables.md,figures/}
 ```
 
+**Multi-step predicted-latent value heads** (`docs/value_multistep_spec.md`) and the cross-experiment synthesis:
+
+```bash
+ARGS="reproducibility.seed=0 logging.run_name=topdown_seed0"; R=outputs/value_multistep/topdown_seed0   # repeat for seeds 0-4
+python -m scripts.run_value_multistep --experiment configs/experiments/value_labels_topdown.yaml $ARGS   # B_check, D, D_true
+python -m scripts.run_closed_loop_eval --experiment configs/experiments/value_labels_topdown.yaml --conditions B --horizons 1 \
+    --heads-root outputs/value_predicted/topdown_seed0 --out outputs/value_multistep/gate_seed0 \
+    --compare-to outputs/closed_loop_eval/topdown_seed0 $ARGS          # evaluator gate (exact reproduction of B)
+for c in D D_true; do python -m scripts.run_closed_loop_eval --experiment configs/experiments/value_labels_topdown.yaml \
+    --conditions $c --horizons 1,4,8 --heads-root $R --out $R/closed_loop_$c $ARGS; done
+python -m scripts.eval_value_multistep --experiment configs/experiments/value_labels_topdown.yaml $ARGS  # fixed-state depths
+python -m scripts.report_value_multistep           # -> outputs/value_multistep/{summary.json,tables.md,figures/}
+python -m scripts.report_synthesis                 # -> outputs/synthesis/{summary.json,table.md,figure.svg}
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.

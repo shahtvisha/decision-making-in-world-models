@@ -28,9 +28,9 @@ from world_model.envs.minigrid import make_minigrid_sim
 from world_model.evaluation.closed_loop_eval import first_divergence
 from world_model.evaluation.planning_experiment import LayoutCache, _check_matches, task_objective
 from world_model.evaluation.rollout_attribution import (
-    BLOCKED, CLASS_NAMES, FROZEN, TURN, VALID_FWD, VARIANTS, corrected_rollout, decision_metrics, persistence,
-    run_lengths, score_variant, step_semantics, true_rollout)
-from world_model.evaluation.value_rootcause import all_eligible, expert_label_states, layout_tables
+    BLOCKED, CLASS_NAMES, FROZEN, TURN, VALID_FWD, VARIANTS, corrected_rollout, decision_metrics, heldout_sample,
+    persistence, run_lengths, score_variant, step_semantics, true_rollout)
+from world_model.evaluation.value_rootcause import expert_label_states, layout_tables
 from world_model.planning.mpc import enumerate_action_sequences
 from world_model.training.run import BASE_SECTIONS, load_trained
 from world_model.utils.checkpoint import load_checkpoint
@@ -177,9 +177,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     layout_index = {k: i for i, k in enumerate(sorted(tables))}
 
     # Part A: a fixed sample of held-out start states, identical for every seed (sample_seed is not the training seed)
-    pool = all_eligible(tables, set(test_keys))
-    rng = np.random.default_rng(int(ra["sample_seed"]))
-    states_a = [pool[i] for i in sorted(rng.choice(len(pool), size=min(int(ra["num_states"]), len(pool)), replace=False))]
+    states_a = heldout_sample(tables, test_keys, int(ra["num_states"]), int(ra["sample_seed"]))
     cand8 = enumerate_action_sequences(action_ids, H_MAX, 100_000)
     results = {"seed": int(require(config, "reproducibility.seed")),
                "dynamics_checkpoint": str(args.dynamics_checkpoint) if args.dynamics_checkpoint else None, "partA_states": len(states_a),

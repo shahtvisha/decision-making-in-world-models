@@ -98,6 +98,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--compare-to", type=Path, default=None, help="earlier closed-loop dir with <cond>/H<h> logs")
     parser.add_argument("--dynamics-checkpoint", type=Path, default=None, help="swap in a retrained dynamics model")
     parser.add_argument("--agent", default="mpc", choices=("mpc", "blocked_oracle", "perfect_dynamics"))
+    parser.add_argument("--heads-root", type=Path, default=None,
+                        help="directory with <cond>/value.pt (default <value_predicted.output_root>/<run>)")
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
@@ -116,7 +118,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     save_config(config, out / "config.yaml")
     sim = make_minigrid_sim(config)
     seeds = evaluation_seeds(config, sim)
-    heads_root = Path(require(config, "value_predicted.output_root")) / run
+    heads_root = args.heads_root or Path(require(config, "value_predicted.output_root")) / run
     report = {}
     for cond in args.conditions.split(","):
         head = load_head(config, trained, heads_root / cond / "value.pt")
@@ -125,7 +127,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             episodes, steps = run_condition(config, trained, head, h, seeds, sim, args.agent)
             np.savez_compressed(out / cond / f"H{h}.npz", **steps)
             (out / cond / f"H{h}_episodes.json").write_text(json.dumps(episodes, indent=1))
-            entry = {"episodes": len(episodes), "success": float(np.mean([e["success"] for e in episodes]))}
+            entry = {"episodes": len(episodes), "success": float(np.mean([e["success"] for e in episodes])),
+                     "head": str(heads_root / cond / "value.pt")}
             if args.compare_to is not None:
                 entry["reproduction"] = compare_to_logged(episodes, steps, args.compare_to / cond, h)
             report[f"{cond}_H{h}"] = entry

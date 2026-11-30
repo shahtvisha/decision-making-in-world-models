@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Fixed-state first-action Q*-optimality, model rollouts (held-out)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Fixed-state first-action Q*-optimality, model rollouts (held-out)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">A</text>
+<line x1="94.2" y1="32" x2="112.2" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<circle cx="103.2" cy="32" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B</title></circle>
+<text x="116.2" y="36" font-size="11" fill="var(--text-secondary)">B</text>
+<line x1="130.4" y1="32" x2="148.4" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<circle cx="139.4" cy="32" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>D</title></circle>
+<text x="152.4" y="36" font-size="11" fill="var(--text-secondary)">D</text>
+<line x1="166.60000000000002" y1="32" x2="184.60000000000002" y2="32" stroke="var(--series-4)" stroke-width="2"/>
+<circle cx="175.60000000000002" cy="32" r="4.5" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>D-true</title></circle>
+<text x="188.60000000000002" y="36" font-size="11" fill="var(--text-secondary)">D-true</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="213.14285714285714" y2="213.14285714285714" stroke="var(--grid)"/>
+<text x="52" y="217.14285714285714" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="150.2857142857143" y2="150.2857142857143" stroke="var(--grid)"/>
+<text x="52" y="154.2857142857143" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="87.42857142857142" y2="87.42857142857142" stroke="var(--grid)"/>
+<text x="52" y="91.42857142857142" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="121.71428571428571" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="376.57142857142856" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">6</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">rollout depth H</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">share optimal</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="50.5,126.4 114.2,130.0 241.6,134.3 369.1,142.2 496.5,152.0"/>
+<line x1="50.5" x2="50.5" y1="150.39086487636723" y2="102.40913512363282" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="50.5" cy="126.40000000000003" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A, rollout depth H 1: 0.6760 [95% CI 0.5997, 0.7523], n=5 seeds</title></circle>
+<line x1="114.21428571428571" x2="114.21428571428571" y1="152.71409906147647" y2="107.37732950995212" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="114.21428571428571" cy="130.0457142857143" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A, rollout depth H 2: 0.6644 [95% CI 0.5923, 0.7365], n=5 seeds</title></circle>
+<line x1="241.64285714285714" x2="241.64285714285714" y1="160.0954588206164" y2="108.5445411793836" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="241.64285714285714" cy="134.32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A, rollout depth H 4: 0.6508 [95% CI 0.5688, 0.7328], n=5 seeds</title></circle>
+<line x1="369.07142857142856" x2="369.07142857142856" y1="159.63649901770827" y2="124.71778669657743" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="369.07142857142856" cy="142.17714285714288" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A, rollout depth H 6: 0.6258 [95% CI 0.5702, 0.6814], n=5 seeds</title></circle>
+<line x1="496.5" x2="496.5" y1="172.06720553779257" y2="132.02422303363602" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="496.5" cy="152.04571428571427" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A, rollout depth H 8: 0.5944 [95% CI 0.5307, 0.6581], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="55.5,91.9 119.2,106.9 246.6,119.5 374.1,126.8 501.5,130.7"/>
+<line x1="55.5" x2="55.5" y1="107.66203579309406" y2="76.12082134976306" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="55.5" cy="91.89142857142856" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B, rollout depth H 1: 0.7858 [95% CI 0.7356, 0.8360], n=5 seeds</title></circle>
+<line x1="119.21428571428571" x2="119.21428571428571" y1="119.07837826426939" y2="94.6244788785878" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="119.21428571428571" cy="106.85142857142858" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B, rollout depth H 2: 0.7382 [95% CI 0.6993, 0.7771], n=5 seeds</title></circle>
+<line x1="246.64285714285714" x2="246.64285714285714" y1="134.11050303681722" y2="104.86092553461134" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="246.64285714285714" cy="119.48571428571428" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B, rollout depth H 4: 0.6980 [95% CI 0.6515, 0.7445], n=5 seeds</title></circle>
+<line x1="374.07142857142856" x2="374.07142857142856" y1="146.68194323863523" y2="106.99805676136474" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="374.07142857142856" cy="126.83999999999999" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B, rollout depth H 6: 0.6746 [95% CI 0.6115, 0.7377], n=5 seeds</title></circle>
+<line x1="501.5" x2="501.5" y1="151.07895001238984" y2="110.3953357018959" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="501.5" cy="130.73714285714289" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B, rollout depth H 8: 0.6622 [95% CI 0.5975, 0.7269], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="60.5,139.9 124.2,128.0 251.6,124.6 379.1,128.2 506.5,132.7"/>
+<line x1="60.5" x2="60.5" y1="159.38513051701622" y2="120.44344091155523" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="60.5" cy="139.9142857142857" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>D, rollout depth H 1: 0.6330 [95% CI 0.5710, 0.6950], n=5 seeds</title></circle>
+<line x1="124.21428571428571" x2="124.21428571428571" y1="142.78195004710747" y2="113.28662138146393" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="124.21428571428571" cy="128.03428571428572" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>D, rollout depth H 2: 0.6708 [95% CI 0.6239, 0.7177], n=5 seeds</title></circle>
+<line x1="251.64285714285714" x2="251.64285714285714" y1="139.59835958781974" y2="109.68164041218023" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="251.64285714285714" cy="124.63999999999997" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>D, rollout depth H 4: 0.6816 [95% CI 0.6340, 0.7292], n=5 seeds</title></circle>
+<line x1="379.07142857142856" x2="379.07142857142856" y1="145.46648337988836" y2="110.8535166201116" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="379.07142857142856" cy="128.15999999999997" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>D, rollout depth H 6: 0.6704 [95% CI 0.6153, 0.7255], n=5 seeds</title></circle>
+<line x1="506.5" x2="506.5" y1="151.79118992560433" y2="113.7059529315386" stroke="var(--series-3)" stroke-width="1.5"/>
+<circle cx="506.5" cy="132.74857142857144" r="4.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>D, rollout depth H 8: 0.6558 [95% CI 0.5952, 0.7164], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-4)" stroke-width="2" points="65.5,130.4 129.2,131.3 256.6,137.4 384.1,141.3 511.5,148.0"/>
+<line x1="65.5" x2="65.5" y1="159.2666441347807" y2="101.5790701509336" stroke="var(--series-4)" stroke-width="1.5"/>
+<circle cx="65.5" cy="130.42285714285714" r="4.5" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>D-true, rollout depth H 1: 0.6632 [95% CI 0.5714, 0.7550], n=5 seeds</title></circle>
+<line x1="129.21428571428572" x2="129.21428571428572" y1="154.46960995384197" y2="108.13610433187236" stroke="var(--series-4)" stroke-width="1.5"/>
+<circle cx="129.21428571428572" cy="131.30285714285716" r="4.5" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>D-true, rollout depth H 2: 0.6604 [95% CI 0.5867, 0.7341], n=5 seeds</title></circle>
+<line x1="256.6428571428571" x2="256.6428571428571" y1="158.93742010131987" y2="115.86257989868014" stroke="var(--series-4)" stroke-width="1.5"/>
+<circle cx="256.6428571428571" cy="137.4" r="4.5" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>D-true, rollout depth H 4: 0.6410 [95% CI 0.5725, 0.7095], n=5 seeds</title></circle>
+<line x1="384.07142857142856" x2="384.07142857142856" y1="161.4399638036375" y2="121.15432191064825" stroke="var(--series-4)" stroke-width="1.5"/>
+<circle cx="384.07142857142856" cy="141.2971428571429" r="4.5" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>D-true, rollout depth H 6: 0.6286 [95% CI 0.5645, 0.6927], n=5 seeds</title></circle>
+<line x1="511.5" x2="511.5" y1="164.74609993164634" y2="131.1739000683537" stroke="var(--series-4)" stroke-width="1.5"/>
+<circle cx="511.5" cy="147.96000000000004" r="4.5" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>D-true, rollout depth H 8: 0.6074 [95% CI 0.5540, 0.6608], n=5 seeds</title></circle>
+</svg>

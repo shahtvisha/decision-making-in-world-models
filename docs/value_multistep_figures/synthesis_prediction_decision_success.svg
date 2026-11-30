@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="390" viewBox="0 0 940 390" role="img" aria-label="Prediction quality and decision quality versus closed-loop success at H = 8">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="940" height="390" fill="var(--surface-1)"/>
+<text x="52" y="16" fill="var(--text-primary)" font-weight="600">(a) Prediction quality vs success, H = 8</text>
+<line x1="52" x2="456" y1="318.0" y2="318.0" stroke="var(--grid)"/>
+<text x="46" y="322.0" text-anchor="end" fill="var(--text-secondary)">0.00</text>
+<text x="52.0" y="334" text-anchor="middle" fill="var(--text-secondary)">0.00</text>
+<line x1="52" x2="456" y1="247.0" y2="247.0" stroke="var(--grid)"/>
+<text x="46" y="251.0" text-anchor="end" fill="var(--text-secondary)">0.25</text>
+<text x="153.0" y="334" text-anchor="middle" fill="var(--text-secondary)">0.25</text>
+<line x1="52" x2="456" y1="176.0" y2="176.0" stroke="var(--grid)"/>
+<text x="46" y="180.0" text-anchor="end" fill="var(--text-secondary)">0.50</text>
+<text x="254.0" y="334" text-anchor="middle" fill="var(--text-secondary)">0.50</text>
+<line x1="52" x2="456" y1="105.0" y2="105.0" stroke="var(--grid)"/>
+<text x="46" y="109.0" text-anchor="end" fill="var(--text-secondary)">0.75</text>
+<text x="355.0" y="334" text-anchor="middle" fill="var(--text-secondary)">0.75</text>
+<line x1="52" x2="456" y1="34.0" y2="34.0" stroke="var(--grid)"/>
+<text x="46" y="38.0" text-anchor="end" fill="var(--text-secondary)">1.00</text>
+<text x="456.0" y="334" text-anchor="middle" fill="var(--text-secondary)">1.00</text>
+<text x="254.0" y="354" text-anchor="middle" fill="var(--text-secondary)">decoded pose accuracy at rollout step 8</text>
+<text transform="translate(14,176.0) rotate(-90)" text-anchor="middle" fill="var(--text-secondary)">closed-loop success, H = 8</text>
+<line x1="148.5" x2="148.5" y1="331.6" y2="231.1" stroke="var(--series-1)" stroke-width="2" opacity="0.5"/>
+<circle cx="148.5" cy="281.4" r="5" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"><title>A: x 0.239, y 0.129</title></circle>
+<line x1="148.5" x2="148.5" y1="255.5" y2="186.8" stroke="var(--series-1)" stroke-width="2" opacity="0.5"/>
+<circle cx="148.5" cy="221.2" r="5" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"><title>B: x 0.239, y 0.341</title></circle>
+<line x1="148.5" x2="148.5" y1="248.7" y2="189.1" stroke="var(--series-1)" stroke-width="2" opacity="0.5"/>
+<circle cx="148.5" cy="218.9" r="5" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"><title>C: x 0.239, y 0.349</title></circle>
+<line x1="148.5" x2="148.5" y1="245.9" y2="186.8" stroke="var(--series-1)" stroke-width="2" opacity="0.5"/>
+<circle cx="148.5" cy="216.3" r="5" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"><title>D: x 0.239, y 0.358</title></circle>
+<line x1="148.5" x2="148.5" y1="321.7" y2="230.8" stroke="var(--series-1)" stroke-width="2" opacity="0.5"/>
+<circle cx="148.5" cy="276.3" r="5" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"><title>D-true: x 0.239, y 0.147</title></circle>
+<line x1="77.2" x2="77.2" y1="337.6" y2="247.9" stroke="var(--series-2)" stroke-width="2" opacity="0.5"/>
+<circle cx="77.2" cy="292.7" r="5" fill="var(--series-2)" stroke="var(--series-2)" stroke-width="2"><title>K8: x 0.062, y 0.089</title></circle>
+<line x1="456.0" x2="456.0" y1="101.1" y2="48.7" stroke="var(--baseline)" stroke-width="2" opacity="0.5"/>
+<circle cx="456.0" cy="74.9" r="5" fill="var(--surface-1)" stroke="var(--baseline)" stroke-width="2"><title>R-all: x 1.000, y 0.856</title></circle>
+<text x="448.0" y="78.9" text-anchor="end" fill="var(--text-primary)">R-all</text>
+<text x="156.5" y="220.3" text-anchor="start" fill="var(--text-primary)">D</text>
+<text x="156.5" y="232.3" text-anchor="start" fill="var(--text-primary)">C</text>
+<text x="156.5" y="244.3" text-anchor="start" fill="var(--text-primary)">B</text>
+<text x="156.5" y="280.3" text-anchor="start" fill="var(--text-primary)">D-true</text>
+<text x="156.5" y="292.3" text-anchor="start" fill="var(--text-primary)">A</text>
+<text x="85.2" y="296.7" text-anchor="start" fill="var(--text-primary)">K8</text>
+<text x="522" y="16" fill="var(--text-primary)" font-weight="600">(b) Decision quality vs success, H = 8</text>
+<line x1="522" x2="926" y1="318.0" y2="318.0" stroke="var(--grid)"/>
+<text x="516" y="322.0" text-anchor="end" fill="var(--text-secondary)">0.00</text>
+<text x="522.0" y="334" text-anchor="middle" fill="var(--text-secondary)">0.20</text>
+<line x1="522" x2="926" y1="247.0" y2="247.0" stroke="var(--grid)"/>
+<text x="516" y="251.0" text-anchor="end" fill="var(--text-secondary)">0.25</text>
+<text x="623.0" y="334" text-anchor="middle" fill="var(--text-secondary)">0.40</text>
+<line x1="522" x2="926" y1="176.0" y2="176.0" stroke="var(--grid)"/>
+<text x="516" y="180.0" text-anchor="end" fill="var(--text-secondary)">0.50</text>
+<text x="724.0" y="334" text-anchor="middle" fill="var(--text-secondary)">0.60</text>
+<line x1="522" x2="926" y1="105.0" y2="105.0" stroke="var(--grid)"/>
+<text x="516" y="109.0" text-anchor="end" fill="var(--text-secondary)">0.75</text>
+<text x="825.0" y="334" text-anchor="middle" fill="var(--text-secondary)">0.80</text>
+<line x1="522" x2="926" y1="34.0" y2="34.0" stroke="var(--grid)"/>
+<text x="516" y="38.0" text-anchor="end" fill="var(--text-secondary)">1.00</text>
+<text x="926.0" y="334" text-anchor="middle" fill="var(--text-secondary)">1.00</text>
+<text x="724.0" y="354" text-anchor="middle" fill="var(--text-secondary)">fixed-state first-action optimality, H = 8</text>
+<text transform="translate(484,176.0) rotate(-90)" text-anchor="middle" fill="var(--text-secondary)">closed-loop success, H = 8</text>
+<line x1="721.2" x2="721.2" y1="331.6" y2="231.1" stroke="var(--series-1)" stroke-width="2" opacity="0.5"/>
+<circle cx="721.2" cy="281.4" r="5" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"><title>A: x 0.594, y 0.129</title></circle>
+<line x1="755.4" x2="755.4" y1="255.5" y2="186.8" stroke="var(--series-1)" stroke-width="2" opacity="0.5"/>
+<circle cx="755.4" cy="221.2" r="5" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"><title>B: x 0.662, y 0.341</title></circle>
+<line x1="750.5" x2="750.5" y1="248.7" y2="189.1" stroke="var(--series-1)" stroke-width="2" opacity="0.5"/>
+<circle cx="750.5" cy="218.9" r="5" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"><title>C: x 0.652, y 0.349</title></circle>
+<line x1="752.2" x2="752.2" y1="245.9" y2="186.8" stroke="var(--series-1)" stroke-width="2" opacity="0.5"/>
+<circle cx="752.2" cy="216.3" r="5" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"><title>D: x 0.656, y 0.358</title></circle>
+<line x1="727.7" x2="727.7" y1="321.7" y2="230.8" stroke="var(--series-1)" stroke-width="2" opacity="0.5"/>
+<circle cx="727.7" cy="276.3" r="5" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"><title>D-true: x 0.607, y 0.147</title></circle>
+<line x1="647.9" x2="647.9" y1="337.6" y2="247.9" stroke="var(--series-2)" stroke-width="2" opacity="0.5"/>
+<circle cx="647.9" cy="292.7" r="5" fill="var(--series-2)" stroke="var(--series-2)" stroke-width="2"><title>K8: x 0.449, y 0.089</title></circle>
+<line x1="771.7" x2="771.7" y1="325.9" y2="214.1" stroke="var(--baseline)" stroke-width="2" opacity="0.5"/>
+<circle cx="771.7" cy="270.0" r="5" fill="var(--surface-1)" stroke="var(--baseline)" stroke-width="2"><title>R-blocked: x 0.694, y 0.169</title></circle>
+<line x1="911.5" x2="911.5" y1="101.1" y2="48.7" stroke="var(--baseline)" stroke-width="2" opacity="0.5"/>
+<circle cx="911.5" cy="74.9" r="5" fill="var(--surface-1)" stroke="var(--baseline)" stroke-width="2"><title>R-all: x 0.971, y 0.856</title></circle>
+<text x="903.5" y="78.9" text-anchor="end" fill="var(--text-primary)">R-all</text>
+<text x="760.2" y="220.3" text-anchor="start" fill="var(--text-primary)">D</text>
+<text x="758.5" y="232.3" text-anchor="start" fill="var(--text-primary)">C</text>
+<text x="763.4" y="244.3" text-anchor="start" fill="var(--text-primary)">B</text>
+<text x="779.7" y="274.0" text-anchor="start" fill="var(--text-primary)">R-blocked</text>
+<text x="735.7" y="286.0" text-anchor="start" fill="var(--text-primary)">D-true</text>
+<text x="729.2" y="298.0" text-anchor="start" fill="var(--text-primary)">A</text>
+<text x="655.9" y="296.7" text-anchor="start" fill="var(--text-primary)">K8</text>
+<circle cx="52" cy="376" r="5" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"/>
+<text x="62" y="380" fill="var(--text-secondary)">value heads (K4 dynamics)</text>
+<circle cx="254.5" cy="376" r="5" fill="var(--series-2)" stroke="var(--series-2)" stroke-width="2"/>
+<text x="264.5" y="380" fill="var(--text-secondary)">dynamics changes (head A)</text>
+<circle cx="457.0" cy="376" r="5" fill="var(--surface-1)" stroke="var(--baseline)" stroke-width="2"/>
+<text x="467.0" y="380" fill="var(--text-secondary)">privileged references</text>
+</svg>
