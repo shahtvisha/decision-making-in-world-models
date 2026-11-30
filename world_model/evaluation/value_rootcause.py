@@ -3,6 +3,9 @@
 A value head with the deployed architecture is trained on one of three inputs, with one of three
 label sets, always with exact V* targets:
     inputs   AE    frozen conv-AE features of the rendered observation (what the agent uses)
+             AEGRID the same encoder's conv map before its linear bottleneck (C x 9 x 9 for 72-px
+                   top-down frames: one feature vector per grid cell), flattened and standardized
+                   on training layouts (docs/value_representation_spec.md)
              SYM   full symbolic state: wall map, goal map, agent-cell one-hot, direction one-hot
              D     steps-to-goal / d_scale (sanity: V* is a function of d)
     labels   EXP   the labelled expert states of the dataset (agent-visible labels: MC return = V*)
@@ -28,12 +31,13 @@ from world_model.data.trajectory import load_trajectories
 from world_model.envs.minigrid import MiniGridSim, PoseGraph, layout_key
 from world_model.evaluation.planning_experiment import LayoutCache
 from world_model.evaluation.value_ranking_eval import sibling_ranking, value_metrics
+from world_model.models.encoder import preprocess_images
 from world_model.models.heads import ValueHead
 from world_model.training.loop import fit, make_loader
 from world_model.training.run import dataset_dir
 from world_model.utils.logging import MetricsWriter
 
-INPUTS = ("AE", "SYM", "D")
+INPUTS = ("AE", "AEGRID", "SYM", "D")
 LABELS = ("EXP", "UNI", "DENSE")
 ATOL = 1e-9
 
@@ -67,8 +71,30 @@ def symbolic_state(sim: MiniGridSim, graph: PoseGraph) -> np.ndarray:
     return out
 
 
-def layout_tables(sim: MiniGridSim, cache: LayoutCache, env_seeds, d_scale: float) -> tuple[dict, dict]:
-    """Tables per distinct layout, and env_seed -> layout key. Each layout is built once."""
+def encoder_grid(encoder, frames: np.ndarray, batch_size: int = 512) -> torch.Tensor:
+    """(N, H, W, 3) uint8 -> (N, C*h*w) float32: the conv map that the encoder's linear layer reads."""
+    out = []
+    with torch.no_grad():
+        for i in range(0, len(frames), batch_size):
+            x = preprocess_images(torch.from_numpy(frames[i:i + batch_size]), [0.0] * 3, [1.0] * 3)
+            out.append(encoder.conv(x).flatten(start_dim=1))
+    return torch.cat(out)
+
+
+def standardize_input(tables: dict, name: str, keys, min_std: float = 1e-6) -> None:
+    """Standardize input `name` in place with mean/std over the eligible poses of layouts `keys` (train only)."""
+    x = torch.cat([tables[k].inputs[name][torch.as_tensor(np.flatnonzero(tables[k].eligible))] for k in sorted(keys)])
+    mean, std = x.mean(0), x.std(0).clamp_min(min_std)
+    for t in tables.values():
+        t.inputs[name] = (t.inputs[name] - mean) / std
+
+
+def layout_tables(sim: MiniGridSim, cache: LayoutCache, env_seeds, d_scale: float,
+                  grid_encoder=None) -> tuple[dict, dict]:
+    """Tables per distinct layout, and env_seed -> layout key. Each layout is built once.
+
+    With `grid_encoder`, also the unstandardized AEGRID input (call `standardize_input` afterwards).
+    """
     tables, key_of = {}, {}
     for seed in sorted(set(int(s) for s in env_seeds)):
         sim.reset(seed)
@@ -79,9 +105,11 @@ def layout_tables(sim: MiniGridSim, cache: LayoutCache, env_seeds, d_scale: floa
         graph, latents = cache.get(sim)
         steps = graph.steps_to_goal
         d = np.where(np.isfinite(steps), steps, 0.0) / d_scale
-        tables[key] = LayoutTable(graph, {"AE": latents.float(), "SYM": torch.from_numpy(symbolic_state(sim, graph)),
-                                          "D": torch.as_tensor(d, dtype=torch.float32).view(-1, 1)},
-                                  np.isfinite(steps) & ~graph.is_terminal_pose)
+        inputs = {"AE": latents.float(), "SYM": torch.from_numpy(symbolic_state(sim, graph)),
+                  "D": torch.as_tensor(d, dtype=torch.float32).view(-1, 1)}
+        if grid_encoder is not None:
+            inputs["AEGRID"] = encoder_grid(grid_encoder, graph.observation_table(sim))
+        tables[key] = LayoutTable(graph, inputs, np.isfinite(steps) & ~graph.is_terminal_pose)
     return tables, key_of
 
 

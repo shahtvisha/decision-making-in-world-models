@@ -33,6 +33,29 @@ from world_model.utils.checkpoint import load_checkpoint
 from world_model.utils.config import load_config, require
 
 
+def score_heads(config: dict, trained: dict, paths: dict[str, Path], tables: dict, sets: dict,
+                discount: float) -> tuple[dict, dict]:
+    """Fixed-state metrics of saved value heads (AE input) and the constant-value reference on every set.
+
+    Returns ({head: {set: metrics}}, {"<head>/test_all/v_hat": array}).
+    """
+    heads = {}
+    for name, path in paths.items():
+        head = ValueHead(trained["encoder"].feature_shape[0], require(config, "heads.hidden_dims"))
+        head.load_state_dict(load_checkpoint(path)["model"])
+        heads[name] = predict_layouts(head.eval(), tables, "AE")
+    heads["constant"] = {k: np.zeros(len(t.graph.poses)) for k, t in tables.items()}
+    results, arrays = {}, {}
+    for name, v_hat in heads.items():
+        results[name] = {}
+        for set_name, states in sets.items():
+            a = state_arrays(states, tables, v_hat, discount)
+            results[name][set_name] = metrics(a)
+            if set_name == "test_all":
+                arrays[f"{name}/test_all/v_hat"] = a["v_hat"]
+    return results, arrays
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--experiment", type=Path, default=None)
@@ -75,22 +98,10 @@ def main(argv: Sequence[str] | None = None) -> None:
         raise AssertionError(f"added-label data checks failed: {checks}")
 
     sets = evaluation_sets(expert, tables, key_of, visited_root, run)
-    heads = {}
-    for m in vl["multipliers"]:
-        head = ValueHead(trained["encoder"].feature_shape[0], require(config, "heads.hidden_dims"))
-        head.load_state_dict(load_checkpoint(root / f"m{m}" / "value.pt")["model"])
-        heads[f"m{m}"] = predict_layouts(head.eval(), tables, "AE")
-    heads["constant"] = {k: np.zeros(len(t.graph.poses)) for k, t in tables.items()}
+    paths = {f"m{m}": root / f"m{m}" / "value.pt" for m in vl["multipliers"]}
     results = {"seed": int(require(config, "reproducibility.seed")), "checks": checks,
-               "sets": {k: len(v) for k, v in sets.items()}, "heads": {}}
-    arrays = {}
-    for name, v_hat in heads.items():
-        results["heads"][name] = {}
-        for set_name, states in sets.items():
-            a = state_arrays(states, tables, v_hat, discount)
-            results["heads"][name][set_name] = metrics(a)
-            if set_name == "test_all":
-                arrays[f"{name}/test_all/v_hat"] = a["v_hat"]
+               "sets": {k: len(v) for k, v in sets.items()}}
+    results["heads"], arrays = score_heads(config, trained, paths, tables, sets, discount)
     (out / "results.json").write_text(json.dumps(results, indent=2))
     np.savez_compressed(out / "arrays.npz", **arrays)
     print(json.dumps({"checks": checks, **{n: round(r["test_all"]["greedy_optimal"], 4)

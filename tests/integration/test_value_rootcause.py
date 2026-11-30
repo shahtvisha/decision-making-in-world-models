@@ -103,3 +103,38 @@ def test_labelled_inputs_targets_are_v_star(setup):
     k = key_of[3]
     assert np.allclose(ds.g.numpy(), tables[k].graph.value[[p for _, p in items]], atol=1e-6)
     assert np.allclose(ds.z[:, 0].numpy() * 20.0, tables[k].graph.steps_to_goal[[p for _, p in items]])
+
+
+def test_place_agent_and_expert_return_equal_v_star(setup):
+    """Start-state labels (docs/value_startlabels_spec.md): placing the agent and following the expert gives V*."""
+    from scripts.collect_start_labels import expert_return
+    sim, _, _, (seed, _, _) = setup
+    sim.reset(seed)
+    graph = PoseGraph(sim, GAMMA)
+    eligible = np.flatnonzero(np.isfinite(graph.steps_to_goal) & ~graph.is_terminal_pose)
+    for p in eligible[:: max(1, len(eligible) // 15)]:
+        sim.reset(seed)
+        sim.place_agent(graph.poses[p])
+        assert sim.pose() == graph.poses[p]
+        g, steps = expert_return(sim, graph, GAMMA, 64)
+        assert abs(g - graph.value[p]) <= 1e-9 and steps == graph.steps_to_goal[p]
+    walls = [(x, y) for (x, y), kind in sim.layout_cells().items() if kind in ("wall", "goal")]
+    with pytest.raises(ValueError):
+        sim.place_agent((*walls[0], 0))
+
+
+def test_encoder_grid_is_the_input_of_the_bottleneck():
+    """AEGRID (docs/value_representation_spec.md) must be exactly what the encoder's linear layer reads."""
+    from world_model.evaluation.value_rootcause import encoder_grid, standardize_input, LayoutTable
+    from world_model.models.encoder import ConvEncoder
+    torch.manual_seed(0)
+    enc = ConvEncoder((72, 72), [32, 64, 64], 64).eval()
+    frames = torch.randint(0, 256, (5, 72, 72, 3), dtype=torch.uint8).numpy()
+    grid = encoder_grid(enc, frames, batch_size=2)
+    assert grid.shape == (5, 64 * 9 * 9)
+    with torch.no_grad():
+        assert torch.allclose(enc.fc(grid), enc.raw_features(torch.from_numpy(frames)), atol=1e-5)
+    tables = {"a": LayoutTable(None, {"G": grid.clone()}, np.ones(5, bool))}
+    standardize_input(tables, "G", {"a"})
+    x = tables["a"].inputs["G"]
+    assert torch.allclose(x.mean(0), torch.zeros(x.shape[1]), atol=1e-5)

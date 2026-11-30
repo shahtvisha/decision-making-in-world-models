@@ -81,6 +81,20 @@ value_labels:            # deployable dense value labels: more expert episodes o
   closed_loop_multiplier: 4
   output_root: outputs/value_labels
 
+value_startlabels:       # one label per distinct start state (docs/value_startlabels_spec.md)
+  dataset_id: core_s9n2_topdown_start_labels_v1
+  sample_seed: 0         # the permutation of eligible poses; budgets are its prefixes
+  max_multiplier: 4      # added start states = max_multiplier x the base label count, per split
+  multipliers: [0, 1, 2, 4]   # nested; matched to value_labels.multipliers (equal added counts)
+  closed_loop_multiplier: 4
+  output_root: outputs/value_startlabels
+
+value_representation:    # which representation lets the value head transfer across layouts (docs/value_representation_spec.md)
+  cells: [[AEGRID, EXP], [AEGRID, DENSE], [AE, EXP, [792, 792]], [AE, DENSE, [792, 792]]]
+  # stage 1: the encoder's pre-bottleneck conv map (primary), and the capacity control: the 64-d input with
+  # hidden [792, 792] = 680,329 parameters vs 680,321 for AEGRID [128, 128]; [input, labels(, hidden_dims)]
+  output_root: outputs/value_representation
+
 planning:
   method: exhaustive
   horizon: 4

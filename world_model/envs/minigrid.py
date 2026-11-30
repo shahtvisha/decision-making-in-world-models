@@ -117,6 +117,20 @@ class MiniGridSim:
             self._env.agent_dir = int(rng.integers(4))
         self._done = False
 
+    def place_agent(self, pose: Pose) -> None:
+        """Move the agent to `pose` in the current layout (after `reset`). Privileged: data collection only.
+
+        Raises if the cell is not empty floor, so the agent can never be placed in a wall or on the goal.
+        """
+        x, y, direction = pose
+        if not 0 <= direction < 4:
+            raise ValueError(f"direction must be in 0..3, got {direction}")
+        if self._env.grid.get(x, y) is not None:
+            raise ValueError(f"cell {(x, y)} is not empty floor: {self._env.grid.get(x, y).type}")
+        self._env.agent_pos = (x, y)
+        self._env.agent_dir = direction
+        self._done = False
+
     def observe(self) -> np.ndarray:
         if self.observation_mode == "topdown":
             return self._env.get_full_render(highlight=False, tile_size=self.tile_size)

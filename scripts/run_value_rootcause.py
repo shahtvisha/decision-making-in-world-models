@@ -24,7 +24,7 @@ from world_model.envs.minigrid import make_minigrid_sim
 from world_model.evaluation.planning_experiment import LayoutCache, _check_matches
 from world_model.evaluation.value_rootcause import (
     LabelledInputs, all_eligible, expert_label_states, label_set, layout_tables, metrics, predict_layouts,
-    state_arrays, train_head)
+    standardize_input, state_arrays, train_head)
 from world_model.models.heads import ValueHead
 from world_model.training.run import BASE_SECTIONS, load_features, load_trained
 from world_model.training.value_ranking import StateValuePairs
@@ -52,6 +52,8 @@ def evaluation_sets(expert: dict, tables: dict, key_of: dict, visited_root: Path
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--experiment", type=Path, default=None)
+    parser.add_argument("--section", default="value_rootcause",
+                        help="config section with `cells` and `output_root` (value_rootcause | value_representation)")
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
@@ -59,9 +61,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     trained = load_trained(config)
     _check_matches(config, trained["config"], BASE_SECTIONS)
     rc, settings = require(config, "value_rootcause"), require(config, "training.heads")
+    section = require(config, args.section)  # cells and output root; shared settings stay in value_rootcause
     seed, run = int(require(config, "reproducibility.seed")), require(config, "logging.run_name")
     discount = float(require(config, "task.discount"))
-    out = Path(rc["output_root"]) / run
+    out = Path(section["output_root"]) / run
     out.mkdir(parents=True, exist_ok=True)
     save_config(config, out / "config.yaml")
 
@@ -71,7 +74,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     visited_seeds = [int(s) for h in (1, 4, 8)
                      for s in np.load(Path(rc["visited_root"]) / run / f"H{h}.npz")["env_seed"]]
     all_seeds = [s for states in expert.values() for s, _ in states] + visited_seeds
-    tables, key_of = layout_tables(sim, cache, all_seeds, float(rc["d_scale"]))
+    use_grid = any(input_name == "AEGRID" for input_name, _ in section["cells"])
+    tables, key_of = layout_tables(sim, cache, all_seeds, float(rc["d_scale"]),
+                                   grid_encoder=trained["encoder"] if use_grid else None)
+    if use_grid:  # statistics over the eligible poses of the labelled training layouts only
+        standardize_input(tables, "AEGRID", {key_of[s] for s, _ in expert["train"]})
     for split in ("train", "val", "test"):
         # EXP targets are V* of the replayed states; they must equal the dataset's own MC-return labels
         mc = StateValuePairs(load_features(config, split), discount).g.double().numpy()
@@ -98,8 +105,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     if results["references"]["exact_V*"]["test_all"]["greedy_optimal"] != 1.0:
         raise AssertionError("greedy one-step backup with exact V* is not always optimal: metric is broken")
 
-    for input_name, scheme in rc["cells"]:
-        name = f"{input_name}_{scheme}"
+    for cell in section["cells"]:
+        input_name, scheme = cell[0], cell[1]
+        hidden = list(cell[2]) if len(cell) > 2 else list(require(config, "heads.hidden_dims"))
+        name = f"{input_name}_{scheme}" + (f"_h{'x'.join(map(str, hidden))}" if len(cell) > 2 else "")
         cell_dir = out / name
         cell_dir.mkdir(exist_ok=True)
         train_items = label_set(scheme, expert["train"], tables, key_of,
@@ -109,9 +118,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         train_set = LabelledInputs(train_items, tables, input_name)
         val_set = LabelledInputs(val_items, tables, input_name)
         seed_everything(seed)  # identical initialization within an input type, and the same batch order
-        head = ValueHead(train_set.z.shape[1], require(config, "heads.hidden_dims"))
+        head = ValueHead(train_set.z.shape[1], hidden)
         summary = train_head(head, train_set, val_set, settings, seed, MetricsWriter(cell_dir / "train_metrics.jsonl"),
                              tag=name)
+        summary["trainable_parameters"] = sum(p.numel() for p in head.parameters() if p.requires_grad)
+        summary["hidden_dims"] = hidden
         save_checkpoint(cell_dir / "value.pt", head, step=summary["epochs_run"], config=config,
                         metadata=collect_run_metadata())
         (cell_dir / "summary.json").write_text(json.dumps(summary, indent=2))
