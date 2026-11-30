@@ -103,6 +103,14 @@ value_predicted:         # value head on dynamics-predicted successor latents (d
   closed_loop_horizons: [1, 4, 8]
   output_root: outputs/value_predicted
 
+closed_loop_eval:        # larger paired closed-loop evaluation of the A / B / C heads (docs/closed_loop_eval_spec.md)
+  num_episodes: 200      # the first 200 of the fixed held-out permutation; episodes 1-30 are the earlier ones
+  confirmation_start: 30 # episodes with index >= this were never analysed before (confirmation set)
+  min_cycle_tail: 4      # a persistent cycle needs >= 2 full periods and >= this many steps
+  bootstrap_resamples: 2000
+  bootstrap_seed: 0
+  output_root: outputs/closed_loop_eval
+
 planning:
   method: exhaustive
   horizon: 4
