@@ -95,6 +95,14 @@ value_representation:    # which representation lets the value head transfer acr
   # hidden [792, 792] = 680,329 parameters vs 680,321 for AEGRID [128, 128]; [input, labels(, hidden_dims)]
   output_root: outputs/value_representation
 
+value_predicted:         # value head on dynamics-predicted successor latents (docs/value_predicted_spec.md)
+  mixed_seed: 0          # condition C: fixed coin per example (val uses mixed_seed + 1)
+  verify_seed: 0         # sample of targets re-checked against an expert Monte Carlo rollout
+  verify_samples: 500
+  non_inferiority_margin: 0.03   # preservation on true latents: CI lower bound of B - A > -margin
+  closed_loop_horizons: [1, 4, 8]
+  output_root: outputs/value_predicted
+
 planning:
   method: exhaustive
   horizon: 4
