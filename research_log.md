@@ -5,23 +5,23 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: deployable dense value labels (step 1) complete, criterion not met. Awaiting approval for the next experiment.
+- Phase: start-state labels (a) and value representation stage 1 (c) complete. Awaiting review before stage 2 (DINOv2 is authorized to install, not to launch).
 - Completed:
   - core suite;
   - inspection system;
-  - value-target audit (labels are exact V\*);
-  - value diagnostics (`docs/value_diagnostics_results.md`);
-  - local value ranking, negative for planning (`docs/value_ranking_experiment_results.md`);
-  - value root cause (`docs/value_rootcause_results.md`);
-  - added expert labels, step 1 (`docs/value_labels_results.md`).
+  - value-target audit;
+  - value diagnostics;
+  - local value ranking (negative);
+  - value root cause;
+  - added expert labels (step 1, criterion not met);
+  - start-state labels (`docs/value_startlabels_results.md`, criterion met on fixed states);
+  - representation stage 1 (`docs/value_representation_results.md`).
 - Main results:
-  - local ranking by the value head is the strongest decision bottleneck (dominant at H = 1; comparable to input shift at H ≥ 4);
-  - a RankNet term on consecutive expert pairs does not fix it;
-  - root cause: **too few labelled states per layout** (largest lever) **and** conv-AE features that do not carry value across layouts. Each alone is insufficient; together (symbolic input, dense labels) one-step greedy optimality is 0.94;
-  - a constant value already scores 0.48 one-step optimality on test poses (tie-breaking); the deployed head scores 0.57;
-  - 4x more expert-episode labels: +0.058 on test poses (24% of the dense-label gain), nothing on visited states or in closed loop; they cover only 30% of poses (expert paths overlap).
-- Proposed next (needs approval): start-state-only MC labels from many short episodes (linear pose coverage), together with step 2, a representation that transfers across layouts (DINOv2 or an auxiliary value/reward loss).
-- Deferred by agreement: data scaling, the dynamics × value ablation, the iso-error experiment, the predicted-latent training arm, branching data collection.
+  - **value on real states:** label *coverage* (distinct states) is what helps. 4x start-state labels: 0.76 held-out greedy optimality (A' 0.57); at equal count +0.135 over expert-episode labels;
+  - **representation:** the 64-d bottleneck discards value-relevant information (pre-bottleneck grid + dense labels: 0.97 held-out; capacity-matched 64-d head: 0.90, small head 0.80);
+  - **closed loop does not improve:** the planner applies V_hat to *predicted* latents, and one step of dynamics error shifts V_hat by about one action gap (0.02). The sibling-ranking gain (0.75 on true latents) is gone on predicted latents (0.63). Input shift is now the binding constraint at H = 1.
+- Proposed next (needs approval): see the 2026-11-29 entry "Start-state labels and representation stage 1".
+- Not authorized: auxiliary-value-loss encoder retraining. Deferred: data scaling, the dynamics x value ablation, the iso-error experiment.
 
 ## Research Timeline
 
@@ -858,3 +858,36 @@ data `data/core_s9n2_topdown_value_labels_v1/`, outputs `outputs/value_labels/`.
 - **Next (needs approval):** start-state-only MC labels (linear coverage) plus a representation
   that transfers across layouts. Bellman backups through the learned dynamics are not recommended:
   they would mix dynamics error into the value.
+
+### 2026-11-29: Start-state labels and representation stage 1
+
+Specs `docs/value_startlabels_spec.md`, `docs/value_representation_spec.md` (capacity-control addendum
+added before the run, at the user's request). Results `docs/value_startlabels_results.md`,
+`docs/value_representation_results.md`.
+
+- **(a) Start-state labels:** one MC label per distinct (layout, position, orientation) of the
+  training layouts; observation stored as the agent's input; audit file kept separate.
+  - Every label = V*; every stored frame re-renders identically; s0 = A' bit for bit.
+  - Results: 4x labels give 76.8% pose coverage (expert episodes: 29.6%); held-out greedy
+    optimality 0.571 -> 0.763 (+0.193, 5/5); visited H = 1 +0.139 (5/5). At equal count,
+    start states beat expert episodes by +0.135 [+0.094, +0.176].
+  - **Closed loop unchanged.** Diagnostic (evaluation only): sibling ranking on true successor
+    latents 0.754, on predicted latents 0.626 (A' 0.604); |V_hat(pred) - V_hat(true)| about 0.020.
+- **(c) Stage 1:** value head on the encoder's pre-bottleneck conv grid (5,184-d), plus a
+  capacity-matched 64-d control ([792, 792], 680,329 vs 680,321 parameters).
+  - Grid x DENSE 0.972 held-out (SYM 0.943); wide 64-d 0.901; core-suite head size 0.801.
+  - Spatial information at equal capacity: +0.071 [+0.042, +0.099].
+  - Grid x EXP only 0.650.
+  - Warnings: 1-2 grid runs hit the epoch cap; the grid head gives impossible values (|V_hat| up to 29) on a small share of poses.
+- **Correction:** the root-cause interpretation "conv-AE features do not transfer across layouts"
+  was largely head capacity. The root-cause document is left unchanged (results preserved); this
+  entry and the representation results record the correction.
+- **Implementation:**
+  - `MiniGridSim.place_agent` (privileged, collection only);
+  - shared scoring in `scripts/eval_value_labels.score_heads`; the refactor reproduces the saved step-1 results exactly;
+  - `run_value_rootcause --section` with per-cell hidden sizes;
+  - the input-shift diagnostic `scripts/diagnose_value_input_shift.py`.
+- **Recommendation (needs approval):** DINOv2 is not the best next experiment. The value on real
+  states is no longer what limits decisions; the input shift is. The next experiment should make
+  the value robust to predicted latents (train it on dynamics-predicted latents with labels of the
+  true successor), or reduce one-step dynamics error relative to the value's sensitivity.

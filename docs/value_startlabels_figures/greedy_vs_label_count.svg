@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Greedy optimality vs. number of labelled states (TestAll)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Greedy optimality vs. number of labelled states (TestAll)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>expert episodes (step 1)</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">expert episodes (step 1)</text>
+<line x1="236.8" y1="32" x2="254.8" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="241.3" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>distinct start states</title></rect>
+<text x="258.8" y="36" font-size="11" fill="var(--text-secondary)">distinct start states</text>
+<line x1="58" y1="48" x2="76" y2="48" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="67,42.5 72.5,48 67,53.5 61.5,48" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>AE × DENSE (29,992 states)</title></polygon>
+<text x="80" y="52" font-size="11" fill="var(--text-secondary)">AE × DENSE (29,992 states)</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="208.00000000000003" y2="208.00000000000003" stroke="var(--grid)"/>
+<text x="52" y="212.00000000000003" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="140.0" y2="140.0" stroke="var(--grid)"/>
+<text x="52" y="144.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="72.0" y2="72.0" stroke="var(--grid)"/>
+<text x="52" y="76.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">5525</text>
+<text x="158.71320554215885" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">11050</text>
+<text x="259.4264110843177" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">16575</text>
+<text x="460.8528221686353" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">27625</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">29992</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">labelled training states</text>
+<text x="14" y="174.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 174.0)">one-step greedy optimality</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="53.0,217.9 153.7,212.4 254.4,209.5 455.9,198.4"/>
+<line x1="53.0" x2="53.0" y1="247.1556968152984" y2="188.70061836430767" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="53.0" cy="217.92815758980302" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>expert episodes (step 1), labelled training states 5525: 0.5708 [95% CI 0.4848, 0.6568], n=5 seeds</title></circle>
+<line x1="153.71320554215885" x2="153.71320554215885" y1="237.88119048772995" y2="186.983235931737" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="153.71320554215885" cy="212.4322132097335" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>expert episodes (step 1), labelled training states 11050: 0.5870 [95% CI 0.5121, 0.6618], n=5 seeds</title></circle>
+<line x1="254.4264110843177" x2="254.4264110843177" y1="234.5524361636064" y2="184.5205649951422" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="254.4264110843177" cy="209.5365005793743" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>expert episodes (step 1), labelled training states 16575: 0.5955 [95% CI 0.5219, 0.6691], n=5 seeds</title></circle>
+<line x1="455.8528221686353" x2="455.8528221686353" y1="219.60430971430574" y2="177.15003559276266" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="455.8528221686353" cy="198.37717265353422" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>expert episodes (step 1), labelled training states 27625: 0.6283 [95% CI 0.5659, 0.6907], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="58.0,217.9 158.7,203.3 259.4,192.0 460.9,152.4"/>
+<line x1="58.0" x2="58.0" y1="247.1556968152984" y2="188.70061836430767" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="53.5" y="213.42815758980302" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>distinct start states, labelled training states 5525: 0.5708 [95% CI 0.4848, 0.6568], n=5 seeds</title></rect>
+<line x1="158.71320554215885" x2="158.71320554215885" y1="223.0435069565702" y2="183.48140613728847" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="154.21320554215885" y="198.76245654692934" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>distinct start states, labelled training states 11050: 0.6139 [95% CI 0.5558, 0.6721], n=5 seeds</title></rect>
+<line x1="259.4264110843177" x2="259.4264110843177" y1="209.4659246687706" y2="174.5236465942653" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="254.9264110843177" y="187.49478563151797" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>distinct start states, labelled training states 16575: 0.6471 [95% CI 0.5957, 0.6985], n=5 seeds</title></rect>
+<line x1="460.8528221686353" x2="460.8528221686353" y1="165.88856890558077" y2="139.01061997043314" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="456.3528221686353" y="147.94959443800695" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>distinct start states, labelled training states 27625: 0.7634 [95% CI 0.7239, 0.8029], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="509.0,139.7"/>
+<line x1="509.0" x2="509.0" y1="154.0438001444282" y2="125.30614191814419" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="509.0,134.1749710312862 514.5,139.6749710312862 509.0,145.1749710312862 503.5,139.6749710312862" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>AE × DENSE (29,992 states), labelled training states 29992: 0.8010 [95% CI 0.7587, 0.8432], n=5 seeds</title></polygon>
+</svg>

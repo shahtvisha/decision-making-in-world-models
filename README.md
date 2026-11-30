@@ -214,6 +214,22 @@ python -m scripts.run_value_diagnostics --experiment configs/experiments/value_l
 python -m scripts.report_value_labels               # -> outputs/value_labels/{summary.json,tables.md,figures/}
 ```
 
+**Start-state labels and value representation** (`docs/value_startlabels_spec.md`, `docs/value_representation_spec.md`):
+
+```bash
+python -m scripts.collect_start_labels --experiment configs/experiments/value_labels_topdown.yaml
+python -m scripts.train_start_labels --experiment configs/experiments/value_labels_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0      # repeat for seeds 0-4
+python -m scripts.eval_start_labels --experiment configs/experiments/value_labels_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0
+python -m scripts.diagnose_value_input_shift --experiment configs/experiments/value_labels_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0
+python -m scripts.report_start_labels
+python -m scripts.run_value_rootcause --experiment configs/experiments/value_rootcause_topdown.yaml \
+    --section value_representation reproducibility.seed=0 logging.run_name=topdown_seed0
+python -m scripts.report_value_representation
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.
