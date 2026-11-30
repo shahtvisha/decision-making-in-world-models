@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="one-step greedy optimality: predicted (solid) vs true (dashed) successor latents">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">one-step greedy optimality: predicted (solid) vs true (dashed) successor latents</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A on pred</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">A on pred</text>
+<line x1="143.8" y1="32" x2="161.8" y2="32" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="165.8" y="36" font-size="11" fill="var(--text-secondary)">A on true</text>
+<line x1="229.60000000000002" y1="32" x2="247.60000000000002" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="234.10000000000002" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B on pred</title></rect>
+<text x="251.60000000000002" y="36" font-size="11" fill="var(--text-secondary)">B on pred</text>
+<line x1="315.40000000000003" y1="32" x2="333.40000000000003" y2="32" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="337.40000000000003" y="36" font-size="11" fill="var(--text-secondary)">B on true</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="202.66666666666669" y2="202.66666666666669" stroke="var(--grid)"/>
+<text x="52" y="206.66666666666669" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="129.33333333333331" y2="129.33333333333331" stroke="var(--grid)"/>
+<text x="52" y="133.33333333333331" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="56.0" y2="56.0" stroke="var(--grid)"/>
+<text x="52" y="60.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="281.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">set (1 held-out, 2 visited H=1, 3 train parents)</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">one-step greedy optimality</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="50.5,177.8 273.5,158.6 496.5,152.1"/>
+<line x1="50.5" x2="50.5" y1="207.5880648019264" y2="148.0561993927434" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="50.5" cy="177.8221320973349" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A on pred, set (1 held-out, 2 visited H=1, 3 train parents) 1: 0.6678 [95% CI 0.5866, 0.7489], n=5 seeds</title></circle>
+<line x1="273.5" x2="273.5" y1="196.3759276960034" y2="120.75848104695034" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="273.5" cy="158.56720437147686" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A on pred, set (1 held-out, 2 visited H=1, 3 train parents) 2: 0.7203 [95% CI 0.6172, 0.8234], n=5 seeds</title></circle>
+<line x1="496.5" x2="496.5" y1="186.17327832311267" y2="118.08614852454943" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="496.5" cy="152.12971342383105" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A on pred, set (1 held-out, 2 visited H=1, 3 train parents) 3: 0.7378 [95% CI 0.6450, 0.8307], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="5 4" points="55.5,124.3 278.5,127.0 501.5,69.7"/>
+<line x1="55.5" x2="55.5" y1="146.86704394136945" y2="101.70885408875807" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="55.5" cy="124.28794901506376" r="8" fill="transparent"><title>A on true, set (1 held-out, 2 visited H=1, 3 train parents) 1: 0.8138 [95% CI 0.7522, 0.8753], n=5 seeds</title></circle>
+<line x1="278.5" x2="278.5" y1="160.7902282357017" y2="93.19659771823673" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="278.5" cy="126.99341297696922" r="8" fill="transparent"><title>A on true, set (1 held-out, 2 visited H=1, 3 train parents) 2: 0.8064 [95% CI 0.7142, 0.8986], n=5 seeds</title></circle>
+<line x1="501.5" x2="501.5" y1="86.4125100219414" y2="52.98960159193486" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="501.5" cy="69.70105580693811" r="8" fill="transparent"><title>A on true, set (1 held-out, 2 visited H=1, 3 train parents) 3: 0.9626 [95% CI 0.9171, 1.0082], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="60.5,137.4 283.5,136.2 506.5,87.8"/>
+<line x1="60.5" x2="60.5" y1="157.2850726519228" y2="117.46309266287057" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="56.0" y="132.87408265739668" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B on pred, set (1 held-out, 2 visited H=1, 3 train parents) 1: 0.7781 [95% CI 0.7238, 0.8324], n=5 seeds</title></rect>
+<line x1="283.5" x2="283.5" y1="153.41721015416348" y2="118.8990348491943" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="279.0" y="131.6581225016789" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B on pred, set (1 held-out, 2 visited H=1, 3 train parents) 2: 0.7814 [95% CI 0.7343, 0.8285], n=5 seeds</title></rect>
+<line x1="506.5" x2="506.5" y1="100.92074135364743" y2="74.73657388013835" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="502.0" y="83.32865761689288" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B on pred, set (1 held-out, 2 visited H=1, 3 train parents) 3: 0.9132 [95% CI 0.8775, 0.9489], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="5 4" points="65.5,132.1 288.5,121.5 511.5,97.6"/>
+<line x1="65.5" x2="65.5" y1="145.2804535976942" y2="118.90958116476236" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="65.5" cy="132.09501738122827" r="8" fill="transparent"><title>B on true, set (1 held-out, 2 visited H=1, 3 train parents) 1: 0.7925 [95% CI 0.7565, 0.8284], n=5 seeds</title></circle>
+<line x1="288.5" x2="288.5" y1="147.69079390000448" y2="95.23717716291446" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="288.5" cy="121.46398553145947" r="8" fill="transparent"><title>B on true, set (1 held-out, 2 visited H=1, 3 train parents) 2: 0.8215 [95% CI 0.7499, 0.8930], n=5 seeds</title></circle>
+<line x1="511.5" x2="511.5" y1="111.04636773283083" y2="84.20853422795349" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="511.5" cy="97.62745098039215" r="8" fill="transparent"><title>B on true, set (1 held-out, 2 visited H=1, 3 train parents) 3: 0.8865 [95% CI 0.8499, 0.9231], n=5 seeds</title></circle>
+</svg>

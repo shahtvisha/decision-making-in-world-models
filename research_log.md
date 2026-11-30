@@ -5,7 +5,7 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: start-state labels (a) and value representation stage 1 (c) complete. Awaiting review before stage 2 (DINOv2 is authorized to install, not to launch).
+- Phase: predicted-latent value training complete (top-down, 5 seeds). Awaiting review.
 - Completed:
   - core suite;
   - inspection system;
@@ -15,12 +15,14 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - value root cause;
   - added expert labels (step 1, criterion not met);
   - start-state labels (`docs/value_startlabels_results.md`, criterion met on fixed states);
-  - representation stage 1 (`docs/value_representation_results.md`).
+  - representation stage 1 (`docs/value_representation_results.md`);
+  - predicted-latent value training (`docs/value_predicted_results.md`).
 - Main results:
   - **value on real states:** label *coverage* (distinct states) is what helps. 4x start-state labels: 0.76 held-out greedy optimality (A' 0.57); at equal count +0.135 over expert-episode labels;
   - **representation:** the 64-d bottleneck discards value-relevant information (pre-bottleneck grid + dense labels: 0.97 held-out; capacity-matched 64-d head: 0.90, small head 0.80);
   - **closed loop does not improve:** the planner applies V_hat to *predicted* latents, and one step of dynamics error shifts V_hat by about one action gap (0.02). The sibling-ranking gain (0.75 on true latents) is gone on predicted latents (0.63). Input shift is now the binding constraint at H = 1.
-- Proposed next (needs approval): see the 2026-11-29 entry "Start-state labels and representation stage 1".
+  - **predicted-latent value training:** the head trained on dynamics-predicted successor latents beats the true-latent head on held-out predicted latents (+0.110 greedy, 5/5) and raises closed-loop success at H = 1 (0.187 -> 0.313, +0.127 [+0.020, +0.234]; suggestive). It loses some true-latent accuracy; a 50/50 mix keeps it.
+- Proposed next: to be discussed (see the 2026-11-29 predicted-latent entry).
 - Not authorized: auxiliary-value-loss encoder retraining. Deferred: data scaling, the dynamics x value ablation, the iso-error experiment.
 
 ## Research Timeline
@@ -891,3 +893,36 @@ added before the run, at the user's request). Results `docs/value_startlabels_re
   states is no longer what limits decisions; the input shift is. The next experiment should make
   the value robust to predicted latents (train it on dynamics-predicted latents with labels of the
   true successor), or reduce one-step dynamics error relative to the value's sensitivity.
+
+### 2026-11-29: Value head trained on dynamics-predicted successor latents
+
+Spec `docs/value_predicted_spec.md` (before any result), results `docs/value_predicted_results.md`,
+code `world_model/evaluation/value_predicted.py`, `scripts/run_value_predicted.py`, outputs `outputs/value_predicted/`.
+
+- **Design:**
+  - frozen encoder, dynamics, termination and planner;
+  - (parent, action) examples from the 22,100 distinct start states x 3 actions (terminal
+    transitions excluded, blocked forward kept), target V*(s');
+  - A: true successor latent; B: one-step predicted latent; C: fixed 50/50 mix;
+  - identical examples, order, initialization and settings; 24,961-parameter head.
+- **Validation:**
+  - targets re-checked against executed expert returns (|d| <= 3e-16);
+  - the predicted latent equals the planner's first rollout step;
+  - bit-identical retraining;
+  - all closed-loop checks passed;
+  - 147 tests.
+- **Compute:** profiled. Apple MPS was 11x slower for the head and no faster for planning; no
+  CUDA. CPU single-threaded was kept for determinism and comparability.
+- **Results (5 seeds):**
+  - held-out predicted latents: B - A greedy +0.110 [+0.060, +0.160], sibling +0.089 (both 5/5); input sensitivity 0.020 -> 0.013;
+  - visited states: positive in 4/5 seeds, CIs include 0;
+  - true latents: B - A -0.021 held-out (non-inferiority not established), -0.076 in-sample; C - A +0.013;
+  - closed loop H = 1: success 0.187 -> 0.313 (+0.127 [+0.020, +0.234]), return +0.194; H = 4 / 8 the same direction, CIs include 0;
+  - per-visit executed-action optimality unchanged;
+  - all failures are oscillating timeouts (0.81 -> 0.69 of episodes at H = 1).
+- **Reading:**
+  - the pre-registered primary criterion is met;
+  - the closed-loop gain is suggestive, not conclusive (30 episodes per seed, many outcomes);
+  - the gain transfers to held-out layouts, with some fitting to the training distribution;
+  - B trades true-latent accuracy for predicted-latent accuracy, and C avoids the trade.
+- **Not done (out of scope by agreement):** DINOv2, encoder retraining, dynamics changes, new losses.

@@ -230,6 +230,17 @@ python -m scripts.run_value_rootcause --experiment configs/experiments/value_roo
 python -m scripts.report_value_representation
 ```
 
+**Predicted-latent value training** (`docs/value_predicted_spec.md`; needs the start-state labels):
+
+```bash
+python -m scripts.run_value_predicted --experiment configs/experiments/value_labels_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0      # repeat for seeds 0-4
+python -m scripts.run_value_diagnostics --experiment configs/experiments/value_labels_topdown.yaml --horizons 1,4,8 \
+    --value-checkpoint outputs/value_predicted/topdown_seed0/B/value.pt \
+    --out outputs/value_predicted/topdown_seed0/closed_loop/B reproducibility.seed=0 logging.run_name=topdown_seed0   # A, B, C
+python -m scripts.report_value_predicted
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.
