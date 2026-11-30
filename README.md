@@ -276,6 +276,14 @@ python -m scripts.report_dynamics_blocked
 python -m scripts.analyze_v1_failure               # V1 failure analysis (reads completed outputs)
 ```
 
+**Rollout error attribution** (`docs/rollout_attribution_spec.md`; diagnostic, uses the existing closed-loop runs):
+
+```bash
+python -m scripts.run_rollout_attribution --experiment configs/experiments/value_labels_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0      # repeat for seeds 0-4
+python -m scripts.report_rollout_attribution       # -> outputs/rollout_attribution/{summary.json,tables.md,figures/}
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.

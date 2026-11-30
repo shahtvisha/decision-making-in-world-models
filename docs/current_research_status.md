@@ -59,6 +59,7 @@ decisions at each horizon?
   0.82 for valid moves), and the error is concentrated at the planner's bump decisions.
 
 **Counterfactual diagnostics (privileged; no intervention):**
+- **Rollout attribution:** with the frozen dynamics, autoregressive pose accuracy falls 0.83 -> 0.24 over 8 steps (teacher-forced: flat 0.84). Removing accumulation restores most perfect-dynamics decisions at H = 4 / 8.
 - **Fixing the value vs the input at H = 1:** fixing the value at the believed state recovers
   0.96 optimal first actions; fixing the input recovers 0.38.
 - **True successor latents at bump states:** with them, forward stops being chosen at 82–96% of
@@ -98,7 +99,7 @@ decisions at each horizon?
 
 ## 6. Unresolved scientific questions
 
-- **The R-all gap:** which non-blocked dynamics errors (valid forward moves, turns, or accumulated rollout drift) carry it? Prepared: `docs/rollout_attribution_spec.md` (not launched).
+- **The R-all gap: answered (diagnostic).** Accumulated autoregressive drift dominates at H >= 4 (`docs/rollout_attribution_results.md`): teacher forcing recovers 61% / 76% of the decision gap, no single transition class more than 45%. Open: can a *learned* model reduce the drift?
 - **Remaining H = 1 failures:** what fixes the value-ranking failures of about half the wall bumps
   and all turning loops, which occur with correct predictions?
 - **H ≥ 4:** can value robustness to *multi-step* predicted latents be learned? Heads B and C are
@@ -111,8 +112,8 @@ decisions at each horizon?
 ## 7. Next recommended experiment
 
 See `docs/next_experiment_plan.md`, selected branch. Branch rules were fixed before the V2 and reference results.
-1. Multi-step rollout error attribution (diagnostic, no training; `docs/rollout_attribution_spec.md`), to decide the next dynamics intervention.
-2. For H = 1, a QRL-style quasimetric value head on the frozen latents, trained from transitions only.
+Done: the multi-step rollout error attribution (accumulation dominates at H >= 4; turn errors matter most at H = 1).
+Recommended next (needs approval): dynamics trained with an 8-step rollout loss (K = 8 vs K = 4), everything else frozen. For H = 1, a QRL-style quasimetric value head remains the candidate.
 
 ## 8. Papers informing the direction
 

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Share of the decision gap (model ≠ perfect dynamics) recovered by each correction">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Share of the decision gap (model ≠ perfect dynamics) recovered by each correction</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_blocked</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">fix_blocked</text>
+<line x1="156.2" y1="32" x2="174.2" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="160.7" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_valid_forward</title></rect>
+<text x="178.2" y="36" font-size="11" fill="var(--text-secondary)">fix_valid_forward</text>
+<line x1="291.6" y1="32" x2="309.6" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="300.6,26.5 295.1,36.5 306.1,36.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_turn</title></polygon>
+<text x="313.6" y="36" font-size="11" fill="var(--text-secondary)">fix_turn</text>
+<line x1="371.20000000000005" y1="32" x2="389.20000000000005" y2="32" stroke="var(--series-4)" stroke-width="2"/>
+<polygon points="380.20000000000005,26.5 385.70000000000005,32 380.20000000000005,37.5 374.70000000000005,32" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher_forced</title></polygon>
+<text x="393.20000000000005" y="36" font-size="11" fill="var(--text-secondary)">teacher_forced</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="232.0" y2="232.0" stroke="var(--grid)"/>
+<text x="52" y="236.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="188.0" y2="188.0" stroke="var(--grid)"/>
+<text x="52" y="192.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="144.0" y2="144.0" stroke="var(--grid)"/>
+<text x="52" y="148.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="100.0" y2="100.0" stroke="var(--grid)"/>
+<text x="52" y="104.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="56.0" y2="56.0" stroke="var(--grid)"/>
+<text x="52" y="60.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="121.71428571428571" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">planning horizon H</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">share recovered</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="50.5,251.7 114.2,236.7 241.6,221.5 496.5,210.2"/>
+<line x1="50.5" x2="50.5" y1="261.009422721933" y2="242.33786089776822" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="50.5" cy="251.6736418098506" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_blocked, planning horizon H 1: 0.1106 [95% CI 0.0681, 0.1530], n=5 seeds</title></circle>
+<line x1="114.21428571428571" x2="114.21428571428571" y1="250.0875639166004" y2="223.30418548855621" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="114.21428571428571" cy="236.6958747025783" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_blocked, planning horizon H 2: 0.1787 [95% CI 0.1178, 0.2395], n=5 seeds</title></circle>
+<line x1="241.64285714285714" x2="241.64285714285714" y1="232.7209814650046" y2="210.21970154379426" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="241.64285714285714" cy="221.4703415043994" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_blocked, planning horizon H 4: 0.2479 [95% CI 0.1967, 0.2990], n=5 seeds</title></circle>
+<line x1="496.5" x2="496.5" y1="222.2445521414479" y2="198.07610517817014" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="496.5" cy="210.160328659809" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_blocked, planning horizon H 8: 0.2993 [95% CI 0.2443, 0.3542], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="55.5,219.6 119.2,207.5 246.6,194.2 501.5,190.8"/>
+<line x1="55.5" x2="55.5" y1="236.84875726461772" y2="202.35160421360837" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="51.0" y="215.10018073911303" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_valid_forward, planning horizon H 1: 0.2564 [95% CI 0.1780, 0.3348], n=5 seeds</title></rect>
+<line x1="119.21428571428571" x2="119.21428571428571" y1="216.8061067116163" y2="198.1623890661567" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="114.71428571428571" y="202.9842478888865" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_valid_forward, planning horizon H 2: 0.3114 [95% CI 0.2691, 0.3538], n=5 seeds</title></rect>
+<line x1="246.64285714285714" x2="246.64285714285714" y1="206.9998563266945" y2="181.41778217900622" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="242.14285714285714" y="189.70881925285036" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_valid_forward, planning horizon H 4: 0.3718 [95% CI 0.3136, 0.4299], n=5 seeds</title></rect>
+<line x1="501.5" x2="501.5" y1="201.22096095704524" y2="180.30453252188858" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="497.0" y="186.2627467394669" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_valid_forward, planning horizon H 8: 0.3874 [95% CI 0.3399, 0.4350], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="60.5,153.9 124.2,168.9 251.6,176.4 506.5,176.5"/>
+<line x1="60.5" x2="60.5" y1="173.51556738275679" y2="134.30825777598417" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="60.5,148.4119125793705 55.0,158.4119125793705 66.0,158.4119125793705" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_turn, planning horizon H 1: 0.5549 [95% CI 0.4658, 0.6441], n=5 seeds</title></polygon>
+<line x1="124.21428571428571" x2="124.21428571428571" y1="183.77219857049977" y2="154.03735035249053" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="124.21428571428571,163.40477446149515 118.71428571428571,173.40477446149515 129.71428571428572,173.40477446149515" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_turn, planning horizon H 2: 0.4868 [95% CI 0.4192, 0.5544], n=5 seeds</title></polygon>
+<line x1="251.64285714285714" x2="251.64285714285714" y1="182.59952989306782" y2="170.2720017377281" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="251.64285714285714,170.93576581539799 246.14285714285714,180.93576581539799 257.1428571428571,180.93576581539799" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_turn, planning horizon H 4: 0.4526 [95% CI 0.4245, 0.4806], n=5 seeds</title></polygon>
+<line x1="506.5" x2="506.5" y1="188.62748526089212" y2="164.32934221757014" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="506.5,170.97841373923114 501.0,180.97841373923114 512.0,180.97841373923114" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>fix_turn, planning horizon H 8: 0.4524 [95% CI 0.3971, 0.5076], n=5 seeds</title></polygon>
+<polyline fill="none" stroke="var(--series-4)" stroke-width="2" points="65.5,276.0 129.2,189.5 256.6,142.8 511.5,107.7"/>
+<line x1="65.5" x2="65.5" y1="276.0" y2="276.0" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="65.5,270.5 71.0,276.0 65.5,281.5 60.0,276.0" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher_forced, planning horizon H 1: 0.0000 [95% CI 0.0000, 0.0000], n=5 seeds</title></polygon>
+<line x1="129.21428571428572" x2="129.21428571428572" y1="200.66078588854992" y2="178.31291415284412" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="129.21428571428572,183.98685002069703 134.71428571428572,189.48685002069703 129.21428571428572,194.98685002069703 123.71428571428572,189.48685002069703" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher_forced, planning horizon H 2: 0.3932 [95% CI 0.3425, 0.4440], n=5 seeds</title></polygon>
+<line x1="256.6428571428571" x2="256.6428571428571" y1="155.3086036525787" y2="130.27059645834066" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="256.6428571428571,137.2896000554597 262.1428571428571,142.7896000554597 256.6428571428571,148.2896000554597 251.1428571428571,142.7896000554597" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher_forced, planning horizon H 4: 0.6055 [95% CI 0.5486, 0.6624], n=5 seeds</title></polygon>
+<line x1="511.5" x2="511.5" y1="126.06533594171127" y2="89.37529715749142" stroke="var(--series-4)" stroke-width="1.5"/>
+<polygon points="511.5,102.22031654960134 517.0,107.72031654960134 511.5,113.22031654960134 506.0,107.72031654960134" fill="var(--series-4)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher_forced, planning horizon H 8: 0.7649 [95% CI 0.6815, 0.8483], n=5 seeds</title></polygon>
+</svg>

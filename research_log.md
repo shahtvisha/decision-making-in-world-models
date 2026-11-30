@@ -5,7 +5,7 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: targeted blocked-transition dynamics intervention complete (negative). Rollout-error attribution prepared, not launched.
+- Phase: rollout-error attribution complete. Accumulated autoregressive drift dominates the dynamics-related gap at H >= 4. Awaiting review.
 - Completed:
   - core suite;
   - inspection system;
@@ -19,7 +19,8 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - predicted-latent value training (`docs/value_predicted_results.md`);
   - larger closed-loop evaluation (`docs/closed_loop_eval_results.md`);
   - blocked-transition diagnostic (`docs/blocked_transition_diagnostic.md`);
-  - blocked-transition dynamics intervention (`docs/dynamics_blocked_results.md`; V1 failure analysis and audit in `docs/v1_failure_analysis.md`).
+  - blocked-transition dynamics intervention (`docs/dynamics_blocked_results.md`; V1 failure analysis and audit in `docs/v1_failure_analysis.md`);
+  - rollout-error attribution (`docs/rollout_attribution_results.md`).
 - Main results:
   - **value on real states:** label *coverage* (distinct states) is what helps. 4x start-state labels: 0.76 held-out greedy optimality (A' 0.57); at equal count +0.135 over expert-episode labels;
   - **representation:** the 64-d bottleneck discards value-relevant information (pre-bottleneck grid + dense labels: 0.97 held-out; capacity-matched 64-d head: 0.90, small head 0.80);
@@ -28,7 +29,8 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - **closed loop, 200 episodes x 5 seeds:** C - A success at H = 1 +0.133 [+0.064, +0.202] (5/5), confirmed on 170 unseen episodes (+0.127); B - A +0.121; C - B +0.012 (no difference). Failures are permanent cycles that start by step 1-2: forward into a wall, or left/right turning in place.
   - **blocked transitions:** the dynamics model mispredicts blocked forward moves (decoded correctly 0.66 vs 0.82 for valid moves), concentrated at the planner's bump decisions. Correct dynamics would remove 82-96% of first bumps at H >= 4, but only about half at H = 1, where the rest are value-ranking errors.
   - **blocked-move intervention:** V1 / V2 improve blocked decoding but not success; a perfect blocked-only correction gives +0.04 (6-10% of the perfect-dynamics gain); non-blocked dynamics errors dominate.
-- Proposed next (needs review): rollout-error attribution (`docs/rollout_attribution_spec.md`), then a QRL-style value head for H = 1 (`docs/next_experiment_plan.md`). Status overview: `docs/current_research_status.md`; literature: `docs/literature_integration_memo.md`.
+  - **rollout attribution:** teacher forcing (no accumulation) recovers 61% / 76% of the model-vs-perfect-dynamics decision gap at H = 4 / 8; no single transition class reaches 50%. Pose accuracy falls 0.83 -> 0.24 over 8 steps, against a flat 0.84 without accumulation. At H = 1, turn errors matter most (55% of the gap).
+- Proposed next (needs approval): dynamics trained with an 8-step rollout loss (K = 8 vs K = 4), everything else frozen (`docs/rollout_attribution_results.md`). Status overview: `docs/current_research_status.md`; literature: `docs/literature_integration_memo.md`.
 - Not authorized: auxiliary-value-loss encoder retraining. Deferred: data scaling, the dynamics x value ablation, the iso-error experiment.
 
 ## Research Timeline
@@ -1032,3 +1034,37 @@ Outputs `outputs/dynamics_blocked/`.
   - rollout-error attribution, prepared in `docs/rollout_attribution_spec.md` (not launched);
   - for H = 1, a QRL-style quasimetric value head (`docs/next_experiment_plan.md`);
   - literature context in `docs/literature_integration_memo.md`.
+
+### 2026-11-30: Multi-step rollout error attribution (diagnostic)
+
+Spec `docs/rollout_attribution_spec.md` (prepared and reviewed before launch), results
+`docs/rollout_attribution_results.md`, code `world_model/evaluation/rollout_attribution.py`,
+`scripts/{run,report}_rollout_attribution.py`, outputs `outputs/rollout_attribution/`.
+
+- **Housekeeping:** pushed dd70d71 and a9706a4 (with e5edd57 and e4f2013); remote a9706a4b853da854b3b50591619f238a02960a33.
+- **Pre-launch checks:**
+  - the implementation matches the spec; the "consecutive transitions" analysis was missing and was added before the launch;
+  - 5 seeds, the existing frozen checkpoints, and the 50 held-out layouts (the same 1,000 start states per seed);
+  - privileged state is used only in the evaluator (true transition classes and ground truth);
+  - nothing was retrained.
+- **Semantics:**
+  - a corrected step uses the true latent displacement and continues from the corrected latent;
+  - fix_blocked equals the earlier R-blocked reference and fix_all the true latents (tests);
+  - teacher forcing predicts each step from the true latent.
+- **Deviation:** no closed-loop runs exist at H = 2, so H = 2 is analysed on held-out states only.
+- **Validation:**
+  - the model variant reproduces every logged baseline decision (0 mismatches over about 10.4k decision states);
+  - fix_all reproduces the perfect-dynamics agent's action at 98-100% of Part C decisions (float rounding at near-ties).
+- **Results (5 seeds):**
+  - autoregressive pose accuracy 0.83 -> 0.24 over 8 steps; teacher-forced flat at about 0.84; accumulation -0.60 at step 8;
+  - P(wrong | previous wrong) 0.87 vs 0.30; first-error class turn 0.52, valid forward 0.26, blocked 0.22.
+  - Decision gap recovered at decision states: teacher forcing 0.61 / 0.76 (0.606 / 0.765) at H = 4 / 8; single classes 0.25-0.45.
+  - First-action optimality: +0.12 / +0.25 with teacher forcing.
+  - At H = 1, fix_turn recovers 0.55 (+0.048 optimality).
+  - Single-class corrections can lower net optimality at H >= 4 (valid forward -0.03 / -0.05).
+  - In matched failure episodes, teacher forcing reproduces the perfect-dynamics choice in 68% / 80% (H = 4 / 8).
+- **Reading (pre-registered):** accumulation dominates at H = 4 and 8; mixed with turns at H = 1.
+  All variants are diagnostic counterfactuals, not achievable performance.
+- **Next (needs approval; not implemented):** dynamics trained with K = 8 vs K = 4 rollout loss,
+  with encoder, termination, value head A, planner and starts fixed. Primary outcome: closed-loop
+  success at H = 8 / 4 with head A.

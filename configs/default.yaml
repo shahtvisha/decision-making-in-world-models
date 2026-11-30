@@ -125,6 +125,12 @@ dynamics_blocked:        # dynamics trained with extra pressure on blocked-forwa
   secondary_head: C
   output_root: outputs/dynamics_blocked
 
+rollout_attribution:     # multi-step rollout error attribution, diagnostic only (docs/rollout_attribution_spec.md)
+  num_states: 1000       # Part A/B held-out start states per seed
+  sample_seed: 0         # fixed: the same states for every training seed (paired)
+  horizons: [1, 2, 4, 8]
+  output_root: outputs/rollout_attribution
+
 planning:
   method: exhaustive
   horizon: 4

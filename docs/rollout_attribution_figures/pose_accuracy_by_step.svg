@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Decoded pose accuracy along the rollout (held-out layouts)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Decoded pose accuracy along the rollout (held-out layouts)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>autoregressive (model)</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">autoregressive (model)</text>
+<line x1="224.4" y1="32" x2="242.4" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="228.9" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher-forced (no accumulation)</title></rect>
+<text x="246.4" y="36" font-size="11" fill="var(--text-secondary)">teacher-forced (no accumulation)</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="232.0" y2="232.0" stroke="var(--grid)"/>
+<text x="52" y="236.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="188.0" y2="188.0" stroke="var(--grid)"/>
+<text x="52" y="192.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="144.0" y2="144.0" stroke="var(--grid)"/>
+<text x="52" y="148.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="100.0" y2="100.0" stroke="var(--grid)"/>
+<text x="52" y="104.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="56.0" y2="56.0" stroke="var(--grid)"/>
+<text x="52" y="60.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="121.71428571428571" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="185.42857142857142" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="312.85714285714283" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">5</text>
+<text x="376.57142857142856" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">6</text>
+<text x="440.2857142857143" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">7</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">rollout step k</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">share of steps decoded correctly</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="55.5,93.5 119.2,111.4 182.9,136.9 246.6,157.7 310.4,178.4 374.1,195.5 437.8,210.9 501.5,223.5"/>
+<line x1="55.5" x2="55.5" y1="129.7019810128813" y2="57.36201898711868" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="55.5" cy="93.532" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>autoregressive (model), rollout step k 1: 0.8294 [95% CI 0.6650, 0.9938], n=5 seeds</title></circle>
+<line x1="119.21428571428571" x2="119.21428571428571" y1="155.18297679581173" y2="67.67760494942397" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="119.21428571428571" cy="111.43029087261786" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>autoregressive (model), rollout step k 2: 0.7480 [95% CI 0.5492, 0.9469], n=5 seeds</title></circle>
+<line x1="182.92857142857142" x2="182.92857142857142" y1="190.4393625761191" y2="83.26987077586749" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="182.92857142857142" cy="136.85461667599327" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>autoregressive (model), rollout step k 3: 0.6325 [95% CI 0.3889, 0.8760], n=5 seeds</title></circle>
+<line x1="246.64285714285714" x2="246.64285714285714" y1="212.4691196069708" y2="102.85273496207648" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="246.64285714285714" cy="157.66092728452364" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>autoregressive (model), rollout step k 4: 0.5379 [95% CI 0.2888, 0.7870], n=5 seeds</title></circle>
+<line x1="310.35714285714283" x2="310.35714285714283" y1="232.60148142752888" y2="124.11135051583727" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="310.35714285714283" cy="178.35641597168308" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>autoregressive (model), rollout step k 5: 0.4438 [95% CI 0.1973, 0.6904], n=5 seeds</title></circle>
+<line x1="374.07142857142856" x2="374.07142857142856" y1="245.33762987455538" y2="145.66122259681924" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="374.07142857142856" cy="195.49942623568728" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>autoregressive (model), rollout step k 6: 0.3659 [95% CI 0.1394, 0.5924], n=5 seeds</title></circle>
+<line x1="437.7857142857143" x2="437.7857142857143" y1="255.04139958130207" y2="166.7045871616422" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="437.7857142857143" cy="210.87299337147212" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>autoregressive (model), rollout step k 7: 0.2960 [95% CI 0.0953, 0.4968], n=5 seeds</title></circle>
+<line x1="501.5" x2="501.5" y1="260.7803437351572" y2="186.13760182858732" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="501.5" cy="223.45897278187226" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>autoregressive (model), rollout step k 8: 0.2388 [95% CI 0.0692, 0.4085], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="60.5,93.5 124.2,93.2 187.9,92.8 251.6,92.2 315.4,91.9 379.1,91.5 442.8,91.3 506.5,91.1"/>
+<line x1="60.5" x2="60.5" y1="129.7019810128813" y2="57.36201898711868" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="56.0" y="89.032" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher-forced (no accumulation), rollout step k 1: 0.8294 [95% CI 0.6650, 0.9938], n=5 seeds</title></rect>
+<line x1="124.21428571428571" x2="124.21428571428571" y1="128.95365292717182" y2="57.45356873782313" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="119.71428571428571" y="88.70361083249747" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher-forced (no accumulation), rollout step k 2: 0.8309 [95% CI 0.6684, 0.9934], n=5 seeds</title></rect>
+<line x1="187.92857142857142" x2="187.92857142857142" y1="128.02177704617336" y2="57.50689297807587" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="183.42857142857142" y="88.2643350121246" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher-forced (no accumulation), rollout step k 3: 0.8329 [95% CI 0.6726, 0.9932], n=5 seeds</title></rect>
+<line x1="251.64285714285714" x2="251.64285714285714" y1="126.85511860763009" y2="57.528471750207885" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="247.14285714285714" y="87.691795178919" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher-forced (no accumulation), rollout step k 4: 0.8355 [95% CI 0.6779, 0.9931], n=5 seeds</title></rect>
+<line x1="315.35714285714283" x2="315.35714285714283" y1="126.1151105435473" y2="57.639119882124945" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="310.85714285714283" y="87.37711521283612" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher-forced (no accumulation), rollout step k 5: 0.8369 [95% CI 0.6813, 0.9925], n=5 seeds</title></rect>
+<line x1="379.07142857142856" x2="379.07142857142856" y1="125.31859387160583" y2="57.69091302613014" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="374.57142857142856" y="87.00475344886799" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher-forced (no accumulation), rollout step k 6: 0.8386 [95% CI 0.6849, 0.9923], n=5 seeds</title></rect>
+<line x1="442.7857142857143" x2="442.7857142857143" y1="124.85142357075836" y2="57.77425791250784" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="438.2857142857143" y="86.8128407416331" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher-forced (no accumulation), rollout step k 7: 0.8395 [95% CI 0.6870, 0.9919], n=5 seeds</title></rect>
+<line x1="506.5" x2="506.5" y1="124.34082490723827" y2="57.81499871403484" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="502.0" y="86.57791181063655" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>teacher-forced (no accumulation), rollout step k 8: 0.8406 [95% CI 0.6894, 0.9918], n=5 seeds</title></rect>
+</svg>
