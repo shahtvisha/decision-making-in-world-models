@@ -22,7 +22,7 @@ from torch import nn
 from world_model.data.dataset import ContextWindowDataset
 from world_model.data.trajectory import Trajectory
 from world_model.models.dynamics import rollout_with_context
-from world_model.training.loop import fit, make_loader
+from world_model.training.loop import FixedLengthLoader, fit, make_loader
 from world_model.utils.logging import MetricsWriter
 
 
@@ -87,22 +87,29 @@ def train_dynamics(
     blocked_window_weight: float = 1.0,
     blocked_step_weight: float = 1.0,
     forward_action: int | None = None,
+    batches_per_epoch: int | None = None,
 ) -> dict[str, float]:
     """Train on K-step rollouts. With both blocked weights 1 this is exactly the core-suite training.
 
     blocked_window_weight: sampling weight of windows that contain a blocked-forward step (with replacement,
         epoch size unchanged). blocked_step_weight: loss weight of blocked-forward steps. Validation and early
         stopping always use the unweighted `rollout_loss` on uniformly ordered validation windows.
+    batches_per_epoch: if set, every epoch is exactly this many optimizer updates (cycling through reshuffled
+        passes), so the update budget, validation schedule and patience can be matched across rollout horizons
+        whose window counts differ (docs/dynamics_k8_spec.md). None keeps one pass per epoch.
     """
     k = getattr(dynamics, "history_length", 1)
     if blocked_window_weight == 1.0 and blocked_step_weight == 1.0:
+        train_loader = make_loader(ContextWindowDataset(train, k, rollout_steps), batch_size, shuffle=True, seed=seed)
         return fit(
             dynamics,
             lambda batch: rollout_loss(dynamics, batch),
-            make_loader(ContextWindowDataset(train, k, rollout_steps), batch_size, shuffle=True, seed=seed),
+            train_loader if batches_per_epoch is None else FixedLengthLoader(train_loader, batches_per_epoch),
             make_loader(ContextWindowDataset(val, k, rollout_steps), batch_size, shuffle=False, seed=seed),
             epochs, learning_rate, writer, tag="dynamics", weight_decay=weight_decay, patience=patience,
         )
+    if batches_per_epoch is not None:
+        raise NotImplementedError("batches_per_epoch is only supported for unweighted training")
     if forward_action is None:
         raise ValueError("forward_action is required for blocked-transition weighting")
     if blocked_window_weight <= 0 or blocked_step_weight <= 0:

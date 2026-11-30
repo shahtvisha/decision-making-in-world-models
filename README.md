@@ -284,6 +284,18 @@ python -m scripts.run_rollout_attribution --experiment configs/experiments/value
 python -m scripts.report_rollout_attribution       # -> outputs/rollout_attribution/{summary.json,tables.md,figures/}
 ```
 
+**K = 8 vs K = 4 rollout-loss dynamics** (`docs/dynamics_k8_spec.md`):
+
+```bash
+ARGS="reproducibility.seed=0 logging.run_name=topdown_seed0"; R=outputs/dynamics_k8/topdown_seed0   # repeat for seeds 0-4
+python -m scripts.train_dynamics_k8 --experiment configs/experiments/value_labels_topdown.yaml $ARGS   # k4_check + k8
+python -m scripts.run_closed_loop_eval --experiment configs/experiments/value_labels_topdown.yaml --conditions A --horizons 1,4,8 \
+    --dynamics-checkpoint $R/k8/dynamics.pt --out $R/closed_loop $ARGS
+python -m scripts.run_rollout_attribution --experiment configs/experiments/value_labels_topdown.yaml --heldout-only \
+    --dynamics-checkpoint $R/k8/dynamics.pt --out $R/rollout_attribution $ARGS
+python -m scripts.report_dynamics_k8               # -> outputs/dynamics_k8/{summary.json,tables.md,figures/}
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.

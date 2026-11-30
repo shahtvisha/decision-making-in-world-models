@@ -131,6 +131,11 @@ rollout_attribution:     # multi-step rollout error attribution, diagnostic only
   horizons: [1, 2, 4, 8]
   output_root: outputs/rollout_attribution
 
+dynamics_k8:             # rollout-loss horizon K = 8 vs the K = 4 baseline, everything else fixed (docs/dynamics_k8_spec.md)
+  conditions: {k4_check: 4, k8: 8}   # name: rollout_steps; k4_check must reproduce current_K4 bit for bit
+  budget_rollout_steps: 4  # updates per epoch = the batches per pass of this K (matched optimizer updates)
+  output_root: outputs/dynamics_k8
+
 planning:
   method: exhaustive
   horizon: 4

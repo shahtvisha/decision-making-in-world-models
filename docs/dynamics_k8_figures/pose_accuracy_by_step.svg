@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Decoded pose accuracy along the rollout (held-out layouts)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Decoded pose accuracy along the rollout (held-out layouts)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 4, autoregressive</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">K = 4, autoregressive</text>
+<line x1="218.20000000000002" y1="32" x2="236.20000000000002" y2="32" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="240.20000000000002" y="36" font-size="11" fill="var(--text-secondary)">K = 4, teacher-forced (privileged)</text>
+<line x1="58" y1="48" x2="76" y2="48" stroke="var(--series-2)" stroke-width="2"/>
+<circle cx="67" cy="48" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 8, autoregressive</title></circle>
+<text x="80" y="52" font-size="11" fill="var(--text-secondary)">K = 8, autoregressive</text>
+<line x1="218.20000000000002" y1="48" x2="236.20000000000002" y2="48" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="240.20000000000002" y="52" font-size="11" fill="var(--text-secondary)">K = 8, teacher-forced (privileged)</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="235.20000000000002" y2="235.20000000000002" stroke="var(--grid)"/>
+<text x="52" y="239.20000000000002" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="194.39999999999998" y2="194.39999999999998" stroke="var(--grid)"/>
+<text x="52" y="198.39999999999998" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="153.60000000000002" y2="153.60000000000002" stroke="var(--grid)"/>
+<text x="52" y="157.60000000000002" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="112.79999999999998" y2="112.79999999999998" stroke="var(--grid)"/>
+<text x="52" y="116.79999999999998" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="72.0" y2="72.0" stroke="var(--grid)"/>
+<text x="52" y="76.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="121.71428571428571" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="185.42857142857142" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="312.85714285714283" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">5</text>
+<text x="376.57142857142856" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">6</text>
+<text x="440.2857142857143" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">7</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">rollout step k</text>
+<text x="14" y="174.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 174.0)">share decoded correctly</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="50.5,106.8 114.2,123.4 177.9,147.0 241.6,166.3 305.4,185.5 369.1,201.4 432.8,215.6 496.5,227.3"/>
+<line x1="50.5" x2="50.5" y1="140.34183693921722" y2="73.26296306078278" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="50.5" cy="106.80239999999999" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 4, autoregressive, rollout step k 1: 0.8294 [95% CI 0.6650, 0.9938], n=5 seeds</title></circle>
+<line x1="114.21428571428571" x2="114.21428571428571" y1="163.96966939247997" y2="82.82832458946585" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="114.21428571428571" cy="123.39899699097292" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 4, autoregressive, rollout step k 2: 0.7480 [95% CI 0.5492, 0.9469], n=5 seeds</title></circle>
+<line x1="177.92857142857142" x2="177.92857142857142" y1="196.66195438876497" y2="97.28660744671349" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="177.92857142857142" cy="146.97428091773924" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 4, autoregressive, rollout step k 3: 0.6325 [95% CI 0.3889, 0.8760], n=5 seeds</title></circle>
+<line x1="241.64285714285714" x2="241.64285714285714" y1="217.08954727191838" y2="115.44526332847092" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="241.64285714285714" cy="166.26740530019464" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 4, autoregressive, rollout step k 4: 0.5379 [95% CI 0.2888, 0.7870], n=5 seeds</title></circle>
+<line x1="305.35714285714283" x2="305.35714285714283" y1="235.7577373237086" y2="135.15779775104912" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="305.35714285714283" cy="185.45776753737886" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 4, autoregressive, rollout step k 5: 0.4438 [95% CI 0.1973, 0.6904], n=5 seeds</title></circle>
+<line x1="369.07142857142856" x2="369.07142857142856" y1="247.56762042913317" y2="155.14040640795963" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="369.07142857142856" cy="201.3540134185464" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 4, autoregressive, rollout step k 6: 0.3659 [95% CI 0.1394, 0.5924], n=5 seeds</title></circle>
+<line x1="432.7857142857143" x2="432.7857142857143" y1="256.5656614299346" y2="174.6533444589773" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="432.7857142857143" cy="215.60950294445598" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 4, autoregressive, rollout step k 7: 0.2960 [95% CI 0.0953, 0.4968], n=5 seeds</title></circle>
+<line x1="496.5" x2="496.5" y1="261.8872278271458" y2="192.67304896832644" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="496.5" cy="227.2801383977361" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 4, autoregressive, rollout step k 8: 0.2388 [95% CI 0.0692, 0.4085], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="5 4" points="55.5,106.8 119.2,106.5 182.9,106.1 246.6,105.6 310.4,105.3 374.1,104.9 437.8,104.7 501.5,104.5"/>
+<line x1="55.5" x2="55.5" y1="140.34183693921722" y2="73.26296306078278" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="55.5" cy="106.80239999999999" r="8" fill="transparent"><title>K = 4, teacher-forced (privileged), rollout step k 1: 0.8294 [95% CI 0.6650, 0.9938], n=5 seeds</title></circle>
+<line x1="119.21428571428571" x2="119.21428571428571" y1="139.64793271428658" y2="73.34785464779964" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="119.21428571428571" cy="106.49789368104311" r="8" fill="transparent"><title>K = 4, teacher-forced (privileged), rollout step k 2: 0.8309 [95% CI 0.6684, 0.9934], n=5 seeds</title></circle>
+<line x1="182.92857142857142" x2="182.92857142857142" y1="138.78382962463348" y2="73.39730076148854" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="182.92857142857142" cy="106.090565193061" r="8" fill="transparent"><title>K = 4, teacher-forced (privileged), rollout step k 3: 0.8329 [95% CI 0.6726, 0.9932], n=5 seeds</title></circle>
+<line x1="246.64285714285714" x2="246.64285714285714" y1="137.7020190725297" y2="73.41731016837458" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="246.64285714285714" cy="105.55966462045215" r="8" fill="transparent"><title>K = 4, teacher-forced (privileged), rollout step k 4: 0.8355 [95% CI 0.6779, 0.9931], n=5 seeds</title></circle>
+<line x1="310.35714285714283" x2="310.35714285714283" y1="137.01582977674389" y2="73.51991116342495" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="310.35714285714283" cy="105.2678704700844" r="8" fill="transparent"><title>K = 4, teacher-forced (privileged), rollout step k 5: 0.8369 [95% CI 0.6813, 0.9925], n=5 seeds</title></circle>
+<line x1="374.07142857142856" x2="374.07142857142856" y1="136.2772415900345" y2="73.56793753332067" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="374.07142857142856" cy="104.92258956167758" r="8" fill="transparent"><title>K = 4, teacher-forced (privileged), rollout step k 6: 0.8386 [95% CI 0.6849, 0.9923], n=5 seeds</title></circle>
+<line x1="437.7857142857143" x2="437.7857142857143" y1="135.84404731106684" y2="73.64522097341636" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="437.7857142857143" cy="104.74463414224161" r="8" fill="transparent"><title>K = 4, teacher-forced (privileged), rollout step k 7: 0.8395 [95% CI 0.6870, 0.9919], n=5 seeds</title></circle>
+<line x1="501.5" x2="501.5" y1="135.37058309580277" y2="73.68299880755958" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="501.5" cy="104.52679095168116" r="8" fill="transparent"><title>K = 4, teacher-forced (privileged), rollout step k 8: 0.8406 [95% CI 0.6894, 0.9918], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="60.5,232.0 124.2,218.7 187.9,241.4 251.6,245.1 315.4,253.3 379.1,256.9 442.8,260.9 506.5,263.3"/>
+<line x1="60.5" x2="60.5" y1="309.3535139051295" y2="154.6816860948705" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="60.5" cy="232.0176" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 8, autoregressive, rollout step k 1: 0.2156 [95% CI -0.1635, 0.5947], n=5 seeds</title></circle>
+<line x1="124.21428571428571" x2="124.21428571428571" y1="264.6493679810808" y2="172.78506866218237" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="124.21428571428571" cy="218.71721832163155" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 8, autoregressive, rollout step k 2: 0.2808 [95% CI 0.0556, 0.5060], n=5 seeds</title></circle>
+<line x1="187.92857142857142" x2="187.92857142857142" y1="287.7878799824055" y2="194.99291464546243" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="187.92857142857142" cy="241.39039731393396" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 8, autoregressive, rollout step k 3: 0.1697 [95% CI -0.0578, 0.3971], n=5 seeds</title></circle>
+<line x1="251.64285714285714" x2="251.64285714285714" y1="282.0282492122299" y2="208.1537540816763" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="251.64285714285714" cy="245.09100164695315" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 8, autoregressive, rollout step k 4: 0.1515 [95% CI -0.0296, 0.3326], n=5 seeds</title></circle>
+<line x1="315.35714285714283" x2="315.35714285714283" y1="286.5272654900632" y2="219.9836313518311" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="315.35714285714283" cy="253.25544842094718" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 8, autoregressive, rollout step k 5: 0.1115 [95% CI -0.0516, 0.2746], n=5 seeds</title></circle>
+<line x1="379.07142857142856" x2="379.07142857142856" y1="284.70258324109057" y2="229.05025752046637" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="379.07142857142856" cy="256.8764203807785" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 8, autoregressive, rollout step k 6: 0.0937 [95% CI -0.0427, 0.2301], n=5 seeds</title></circle>
+<line x1="442.7857142857143" x2="442.7857142857143" y1="285.06850096243556" y2="236.780352912984" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="442.7857142857143" cy="260.92442693770977" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 8, autoregressive, rollout step k 7: 0.0739 [95% CI -0.0445, 0.1923], n=5 seeds</title></circle>
+<line x1="506.5" x2="506.5" y1="283.7192369251952" y2="242.8574834550706" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="506.5" cy="263.28836019013295" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>K = 8, autoregressive, rollout step k 8: 0.0623 [95% CI -0.0378, 0.1625], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="5 4" points="65.5,232.0 129.2,231.2 192.9,230.8 256.6,230.7 320.4,230.4 384.1,230.4 447.8,230.3 511.5,230.2"/>
+<line x1="65.5" x2="65.5" y1="309.3535139051295" y2="154.6816860948705" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="65.5" cy="232.0176" r="8" fill="transparent"><title>K = 8, teacher-forced (privileged), rollout step k 1: 0.2156 [95% CI -0.1635, 0.5947], n=5 seeds</title></circle>
+<line x1="129.21428571428572" x2="129.21428571428572" y1="309.00974597518405" y2="153.40576723110155" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="129.21428571428572" cy="231.20775660314277" r="8" fill="transparent"><title>K = 8, teacher-forced (privileged), rollout step k 2: 0.2196 [95% CI -0.1618, 0.6010], n=5 seeds</title></circle>
+<line x1="192.92857142857142" x2="192.92857142857142" y1="308.8022748454272" y2="152.79083091842284" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="192.92857142857142" cy="230.796552881925" r="8" fill="transparent"><title>K = 8, teacher-forced (privileged), rollout step k 3: 0.2216 [95% CI -0.1608, 0.6040], n=5 seeds</title></circle>
+<line x1="256.6428571428571" x2="256.6428571428571" y1="308.96955844075364" y2="152.3641142647412" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="256.6428571428571" cy="230.66683635274742" r="8" fill="transparent"><title>K = 8, teacher-forced (privileged), rollout step k 4: 0.2222 [95% CI -0.1616, 0.6061], n=5 seeds</title></circle>
+<line x1="320.35714285714283" x2="320.35714285714283" y1="308.8572174447967" y2="152.0256095731602" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="320.35714285714283" cy="230.44141350897843" r="8" fill="transparent"><title>K = 8, teacher-forced (privileged), rollout step k 5: 0.2233 [95% CI -0.1611, 0.6077], n=5 seeds</title></circle>
+<line x1="384.07142857142856" x2="384.07142857142856" y1="309.01168228880323" y2="151.79733711866993" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="384.07142857142856" cy="230.4045097037366" r="8" fill="transparent"><title>K = 8, teacher-forced (privileged), rollout step k 6: 0.2235 [95% CI -0.1618, 0.6088], n=5 seeds</title></circle>
+<line x1="447.7857142857143" x2="447.7857142857143" y1="308.92667511854745" y2="151.5832609494973" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="447.7857142857143" cy="230.25496803402234" r="8" fill="transparent"><title>K = 8, teacher-forced (privileged), rollout step k 7: 0.2242 [95% CI -0.1614, 0.6099], n=5 seeds</title></circle>
+<line x1="511.5" x2="511.5" y1="309.05004316672034" y2="151.43296193418996" stroke="var(--series-2)" stroke-width="1.5"/>
+<circle cx="511.5" cy="230.24150255045518" r="8" fill="transparent"><title>K = 8, teacher-forced (privileged), rollout step k 8: 0.2243 [95% CI -0.1620, 0.6106], n=5 seeds</title></circle>
+</svg>

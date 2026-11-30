@@ -33,6 +33,7 @@ from world_model.evaluation.rollout_attribution import (
 from world_model.evaluation.value_rootcause import all_eligible, expert_label_states, layout_tables
 from world_model.planning.mpc import enumerate_action_sequences
 from world_model.training.run import BASE_SECTIONS, load_trained
+from world_model.utils.checkpoint import load_checkpoint
 from world_model.utils.config import load_config, require, save_config
 
 H_MAX = 8
@@ -136,6 +137,12 @@ def summarize_b(rows: dict) -> dict:
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--experiment", type=Path, default=None)
+    parser.add_argument("--dynamics-checkpoint", type=Path, default=None,
+                        help="swap in a retrained dynamics model (same architecture), e.g. docs/dynamics_k8_spec.md")
+    parser.add_argument("--out", type=Path, default=None, help="output directory (default <output_root>/<run_name>)")
+    parser.add_argument("--heldout-only", action="store_true",
+                        help="Parts A and B on held-out states only; skip the closed-loop decision states and Part C, "
+                             "which are defined by the baseline agent's runs")
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
@@ -145,9 +152,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     ra, run = require(config, "rollout_attribution"), require(config, "logging.run_name")
     discount = float(require(config, "task.discount"))
     action_ids, forward = require(config, "environment.action_ids"), int(require(config, "dynamics_blocked.forward_action"))
-    out = Path(ra["output_root"]) / run
+    out = args.out or Path(ra["output_root"]) / run
     out.mkdir(parents=True, exist_ok=True)
     save_config(config, out / "config.yaml")
+    if args.dynamics_checkpoint is not None:  # same architecture; only the weights differ
+        trained["world_model"].dynamics.load_state_dict(load_checkpoint(args.dynamics_checkpoint)["model"])
     dynamics = trained["world_model"].dynamics.eval()
     head = load_head(config, trained, Path(require(config, "value_predicted.output_root")) / run / "A" / "value.pt")
     objective = task_objective(config, trained["termination"], head)
@@ -158,8 +167,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     base_root = Path(require(config, "closed_loop_eval.output_root")) / run / "A"
     ref_root = Path(require(config, "dynamics_blocked.output_root")) / run / "closed_loop" / "ref_all" / "A"
     # closed-loop runs exist for H = 1 / 4 / 8 only; at other horizons only the held-out states are analysed
-    closed_h = [h for h in ra["horizons"] if (base_root / f"H{h}.npz").exists() and (ref_root / f"H{h}.npz").exists()]
-    ep_seeds = [int(x) for h in closed_h for x in np.load(base_root / f"H{h}.npz")["env_seed"]]
+    available_h = [h for h in ra["horizons"] if (base_root / f"H{h}.npz").exists() and (ref_root / f"H{h}.npz").exists()]
+    # the layout tables (and layout indices) are built the same way with --heldout-only, so Part A is identical
+    ep_seeds = [int(x) for h in available_h for x in np.load(base_root / f"H{h}.npz")["env_seed"]]
+    closed_h = [] if args.heldout_only else available_h
     tables, key_of = layout_tables(sim, cache, [s for st in expert.values() for s, _ in st] + ep_seeds,
                                    float(require(config, "value_rootcause.d_scale")))
     test_keys = sorted({key_of[e] for e, _ in expert["test"]})
@@ -170,7 +181,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     rng = np.random.default_rng(int(ra["sample_seed"]))
     states_a = [pool[i] for i in sorted(rng.choice(len(pool), size=min(int(ra["num_states"]), len(pool)), replace=False))]
     cand8 = enumerate_action_sequences(action_ids, H_MAX, 100_000)
-    results = {"seed": int(require(config, "reproducibility.seed")), "partA_states": len(states_a),
+    results = {"seed": int(require(config, "reproducibility.seed")),
+               "dynamics_checkpoint": str(args.dynamics_checkpoint) if args.dynamics_checkpoint else None, "partA_states": len(states_a),
                "partA_layouts": len({k for k, _ in states_a}), "partA": part_a(states_a, tables, dynamics, cand8, forward, layout_index),
                "partB": {}, "partC": {}}
     arrays = {}
@@ -179,7 +191,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         rows_a, _ = part_b(states_a, tables, dynamics, objective, head, h, action_ids, forward)
         results["partB"][str(h)] = {"heldout_states": summarize_b(rows_a)}
         if h not in closed_h:
-            print(f"H={h}: held-out states only (no closed-loop runs at this horizon)", flush=True)
+            reason = "--heldout-only" if args.heldout_only else "no closed-loop runs at this horizon"
+            print(f"H={h}: held-out states only ({reason})", flush=True)
             continue
         st = np.load(base_root / f"H{h}.npz")
         first = {}

@@ -99,7 +99,7 @@ decisions at each horizon?
 
 ## 6. Unresolved scientific questions
 
-- **The R-all gap: answered (diagnostic).** Accumulated autoregressive drift dominates at H >= 4 (`docs/rollout_attribution_results.md`): teacher forcing recovers 61% / 76% of the decision gap, no single transition class more than 45%. Open: can a *learned* model reduce the drift?
+- **The R-all gap: answered (diagnostic).** Accumulated autoregressive drift dominates at H >= 4 (`docs/rollout_attribution_results.md`): teacher forcing recovers 61% / 76% of the decision gap, no single transition class more than 45%. Open: can a *learned* model reduce the drift? A K = 8 rollout loss under the K = 4 protocol did not (`docs/dynamics_k8_results.md`: lower mean success at every H, significantly at H = 1 and 4 (H = 8: −0.040 [−0.101, +0.021]); one-step accuracy collapsed; 4/5 runs early-stopped at about 10% of the budget). Not established: whether a well-optimized or warm-started K = 8 model can reduce drift.
 - **Remaining H = 1 failures:** what fixes the value-ranking failures of about half the wall bumps
   and all turning loops, which occur with correct predictions?
 - **H ≥ 4:** can value robustness to *multi-step* predicted latents be learned? Heads B and C are
@@ -113,7 +113,8 @@ decisions at each horizon?
 
 See `docs/next_experiment_plan.md`, selected branch. Branch rules were fixed before the V2 and reference results.
 Done: the multi-step rollout error attribution (accumulation dominates at H >= 4; turn errors matter most at H = 1).
-Recommended next (needs approval): dynamics trained with an 8-step rollout loss (K = 8 vs K = 4), everything else frozen. For H = 1, a QRL-style quasimetric value head remains the candidate.
+Done: K = 8 vs K = 4 rollout-loss dynamics (negative, reading C; `docs/dynamics_k8_results.md`).
+Next: not yet chosen (needs approval). For H = 1, a QRL-style quasimetric value head remains the candidate.
 
 ## 8. Papers informing the direction
 

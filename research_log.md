@@ -5,7 +5,7 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: rollout-error attribution complete. Accumulated autoregressive drift dominates the dynamics-related gap at H >= 4. Awaiting review.
+- Phase: K = 8 vs K = 4 rollout-loss dynamics complete (negative, reading C). Awaiting review.
 - Completed:
   - core suite;
   - inspection system;
@@ -20,7 +20,8 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - larger closed-loop evaluation (`docs/closed_loop_eval_results.md`);
   - blocked-transition diagnostic (`docs/blocked_transition_diagnostic.md`);
   - blocked-transition dynamics intervention (`docs/dynamics_blocked_results.md`; V1 failure analysis and audit in `docs/v1_failure_analysis.md`);
-  - rollout-error attribution (`docs/rollout_attribution_results.md`).
+  - rollout-error attribution (`docs/rollout_attribution_results.md`);
+  - K = 8 vs K = 4 rollout-loss dynamics (`docs/dynamics_k8_results.md`; negative).
 - Main results:
   - **value on real states:** label *coverage* (distinct states) is what helps. 4x start-state labels: 0.76 held-out greedy optimality (A' 0.57); at equal count +0.135 over expert-episode labels;
   - **representation:** the 64-d bottleneck discards value-relevant information (pre-bottleneck grid + dense labels: 0.97 held-out; capacity-matched 64-d head: 0.90, small head 0.80);
@@ -30,7 +31,8 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - **blocked transitions:** the dynamics model mispredicts blocked forward moves (decoded correctly 0.66 vs 0.82 for valid moves), concentrated at the planner's bump decisions. Correct dynamics would remove 82-96% of first bumps at H >= 4, but only about half at H = 1, where the rest are value-ranking errors.
   - **blocked-move intervention:** V1 / V2 improve blocked decoding but not success; a perfect blocked-only correction gives +0.04 (6-10% of the perfect-dynamics gain); non-blocked dynamics errors dominate.
   - **rollout attribution:** teacher forcing (no accumulation) recovers 61% / 76% of the model-vs-perfect-dynamics decision gap at H = 4 / 8; no single transition class reaches 50%. Pose accuracy falls 0.83 -> 0.24 over 8 steps, against a flat 0.84 without accumulation. At H = 1, turn errors matter most (55% of the gap).
-- Proposed next (needs approval): dynamics trained with an 8-step rollout loss (K = 8 vs K = 4), everything else frozen (`docs/rollout_attribution_results.md`). Status overview: `docs/current_research_status.md`; literature: `docs/literature_integration_memo.md`.
+  - **K = 8 rollout loss (matched updates):** worse, not better. H = 8 success −0.040 [−0.101, +0.021], H = 4 −0.124, H = 1 −0.093; step-1 pose accuracy 0.83 -> 0.22. 4/5 K = 8 runs early-stopped at about 10% of the update budget on a validation plateau (hypothesis: optimization difficulty).
+- Next: not yet chosen; to be designed and specified separately (needs approval). Status overview: `docs/current_research_status.md`; literature: `docs/literature_integration_memo.md`.
 - Not authorized: auxiliary-value-loss encoder retraining. Deferred: data scaling, the dynamics x value ablation, the iso-error experiment.
 
 ## Research Timeline
@@ -1068,3 +1070,40 @@ Spec `docs/rollout_attribution_spec.md` (prepared and reviewed before launch), r
 - **Next (needs approval; not implemented):** dynamics trained with K = 8 vs K = 4 rollout loss,
   with encoder, termination, value head A, planner and starts fixed. Primary outcome: closed-loop
   success at H = 8 / 4 with head A.
+
+### 2026-11-30: K = 8 vs K = 4 rollout-loss dynamics (negative; reading C)
+
+Spec `docs/dynamics_k8_spec.md` (fixed before training), results `docs/dynamics_k8_results.md`, code
+`scripts/{train,report}_dynamics_k8.py`, `FixedLengthLoader` (`world_model/training/loop.py`),
+`train_dynamics(..., batches_per_epoch)`, `run_rollout_attribution --dynamics-checkpoint --out --heldout-only`;
+outputs `outputs/dynamics_k8/`.
+
+- **Housekeeping:** committed and pushed the attribution milestone as b246d95 after a pre-push audit.
+- **Design:** only the rollout-loss horizon changes (4 -> 8). Encoder, termination, value head A, planner, data,
+  initialization, optimizer and episodes are fixed. The budget is matched in optimizer updates: an epoch is 70
+  updates (one K = 4 pass), patience 15, cap 21,000 updates, selection on the K = 8 validation loss.
+- **Validation:** the new loop with K = 4 reproduces current_K4 bit for bit in 5/5 seeds; identical initial
+  weights (hash) in 5/5; the mechanism runs use the same 1,000 held-out states and layouts as the K = 4 runs.
+- **Training:** 4/5 K = 8 runs early-stopped after 25-36 epochs (1,750-2,520 updates): training loss kept falling,
+  validation loss plateaued from about epoch 14. Seed 3 ran the full 21,000 updates. K = 4 has the lower K = 8
+  validation loss in every seed. Not changed after seeing this (spec).
+- **Results (head A, 5 seeds, mean [95% t-CI]):**
+  - H = 8 success −0.040 [−0.101, +0.021] (primary not met); H = 4 −0.124 [−0.242, −0.006]; H = 1 −0.093
+    [−0.179, −0.007] (guardrail violated);
+  - step-1 pose accuracy 0.83 -> 0.22 (guardrail violated); step-8 0.24 -> 0.06 (mechanism not improved);
+  - failures shift toward wall-bump loops at every H.
+  - The smaller accumulation gap (0.60 -> 0.16) is an artifact: the early-stopped models are wrong from step 1.
+  - Seed 3 (full budget) is also worse than K = 4 at every rollout step and at every H (n = 1, anecdotal).
+- **Reading (pre-registered): C.**
+  - **Established:** K = 8 training under the K = 4 training protocol degraded model accuracy and planning
+    performance.
+  - **Supported explanation (post hoc, not pre-registered):** early stopping and optimization difficulty appear to
+    be major contributors (4/5 runs stopped at about 10% of the budget; K = 4 has the lower K = 8 validation loss).
+  - **Not established:** whether a well-optimized K = 8 model, or a K = 8 refinement initialized from a trained
+    K = 4 model, can reduce accumulated drift. No general claim about multi-step objectives follows from this.
+- **Reproduction audit:** k4_check equals current_K4 in weights (keys, order, dtypes) and in every per-epoch train
+  and validation loss, 5/5 seeds. Optimizer state is saved by neither pipeline; the checkpoint `step` field differs
+  by convention (core 0, new epochs run).
+- **Next:** not chosen. The warm-start variant changes budget and initialization and needs its own rationale and
+  spec. Open problem: improve long-horizon consistency without sacrificing one-step model competence.
+

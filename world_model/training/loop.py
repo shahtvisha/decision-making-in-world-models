@@ -20,6 +20,36 @@ def make_loader(dataset: Dataset, batch_size: int, shuffle: bool, seed: int) -> 
     return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, generator=generator, num_workers=0)
 
 
+class FixedLengthLoader:
+    """Yields exactly `batches` batches per iteration, cycling through successive passes of `loader`.
+
+    Used to match the number of optimizer updates per epoch across datasets of different sizes (e.g.
+    K = 8 vs K = 4 rollout windows). Each restart of the wrapped loader draws the next permutation of
+    its seeded generator, exactly as successive epochs over the plain loader do; with
+    `batches == len(loader)` iteration is identical to the plain loader.
+    """
+
+    def __init__(self, loader: DataLoader, batches: int) -> None:
+        if batches <= 0:
+            raise ValueError(f"batches must be positive, got {batches}")
+        self.loader, self.batches = loader, batches
+        self._it = None
+
+    def __len__(self) -> int:
+        return self.batches
+
+    def __iter__(self):
+        for _ in range(self.batches):
+            if self._it is None:
+                self._it = iter(self.loader)
+            try:
+                batch = next(self._it)
+            except StopIteration:  # pass exhausted: start the next reshuffled pass
+                self._it = iter(self.loader)
+                batch = next(self._it)
+            yield batch
+
+
 def evaluate_loss(model: nn.Module, loader: DataLoader, loss_fn: LossFn) -> float:
     """Mean loss over a loader, weighted by batch size, in eval mode without gradients."""
     model.eval()
