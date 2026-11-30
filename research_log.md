@@ -5,7 +5,7 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: predicted-latent value training complete (top-down, 5 seeds). Awaiting review.
+- Phase: larger closed-loop evaluation complete; the H = 1 gain of predicted-latent value training is confirmed. Awaiting review.
 - Completed:
   - core suite;
   - inspection system;
@@ -16,13 +16,15 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - added expert labels (step 1, criterion not met);
   - start-state labels (`docs/value_startlabels_results.md`, criterion met on fixed states);
   - representation stage 1 (`docs/value_representation_results.md`);
-  - predicted-latent value training (`docs/value_predicted_results.md`).
+  - predicted-latent value training (`docs/value_predicted_results.md`);
+  - larger closed-loop evaluation (`docs/closed_loop_eval_results.md`).
 - Main results:
   - **value on real states:** label *coverage* (distinct states) is what helps. 4x start-state labels: 0.76 held-out greedy optimality (A' 0.57); at equal count +0.135 over expert-episode labels;
   - **representation:** the 64-d bottleneck discards value-relevant information (pre-bottleneck grid + dense labels: 0.97 held-out; capacity-matched 64-d head: 0.90, small head 0.80);
   - **closed loop does not improve:** the planner applies V_hat to *predicted* latents, and one step of dynamics error shifts V_hat by about one action gap (0.02). The sibling-ranking gain (0.75 on true latents) is gone on predicted latents (0.63). Input shift is now the binding constraint at H = 1.
   - **predicted-latent value training:** the head trained on dynamics-predicted successor latents beats the true-latent head on held-out predicted latents (+0.110 greedy, 5/5) and raises closed-loop success at H = 1 (0.187 -> 0.313, +0.127 [+0.020, +0.234]; suggestive). It loses some true-latent accuracy; a 50/50 mix keeps it.
-- Proposed next: to be discussed (see the 2026-11-29 predicted-latent entry).
+  - **closed loop, 200 episodes x 5 seeds:** C - A success at H = 1 +0.133 [+0.064, +0.202] (5/5), confirmed on 170 unseen episodes (+0.127); B - A +0.121; C - B +0.012 (no difference). Failures are permanent cycles that start by step 1-2: forward into a wall, or left/right turning in place.
+- Proposed next: to be discussed (see the 2026-11-29 closed-loop entry).
 - Not authorized: auxiliary-value-loss encoder retraining. Deferred: data scaling, the dynamics x value ablation, the iso-error experiment.
 
 ## Research Timeline
@@ -926,3 +928,35 @@ code `world_model/evaluation/value_predicted.py`, `scripts/run_value_predicted.p
   - the gain transfers to held-out layouts, with some fitting to the training distribution;
   - B trades true-latent accuracy for predicted-latent accuracy, and C avoids the trade.
 - **Not done (out of scope by agreement):** DINOv2, encoder retraining, dynamics changes, new losses.
+
+### 2026-11-29: Larger closed-loop evaluation (200 episodes per seed); oscillation analysis
+
+Spec `docs/closed_loop_eval_spec.md` (before any new episode), results `docs/closed_loop_eval_results.md`,
+code `world_model/evaluation/closed_loop_eval.py`, `scripts/run_closed_loop_eval.py`,
+`scripts/report_closed_loop_eval.py`, outputs `outputs/closed_loop_eval/`.
+
+- **Housekeeping:** pushed 5144b39 and 535439d after the audit (147 tests; no artifacts; core-suite outputs unchanged). Remote: 535439de8c199673c32f8e4bfa9a261b6b35f85a.
+- **Design:**
+  - existing A / B / C heads, nothing retrained;
+  - 200 held-out episodes per seed (identical starts across heads), H = 1 / 4 / 8; 63 layouts;
+  - episodes 31-200 form the confirmation set;
+  - seed-level t-intervals, plus layout-cluster and hierarchical bootstraps;
+  - oscillation defined operationally before analysis (persistent periodic tail with at least two periods).
+- **Validation:**
+  - the lean evaluator reproduces the earlier closed-loop runs exactly (11,025 steps);
+  - reruns are bit-identical; reward, termination and timeout checks pass for every episode.
+- **Results:**
+  - **confirmed:** C - A success at H = 1 +0.133 [+0.064, +0.202] (5/5); confirmation set +0.127 [+0.069, +0.185];
+  - B - A +0.121 (5/5); C - B +0.012 [-0.093, +0.117];
+  - H = 4 / 8 the same direction (C - A +0.126 / +0.220, 4/5 seeds each).
+- **Oscillation:**
+  - every revisit starts a permanent cycle (verified), so failure = cycle;
+  - cycles start at the median step 1-2; they are forward-into-a-wall (period 1) or left/right turning (period 2), more than 95% of cycles;
+  - the heads mainly reduce the turning cycles.
+  - Matched episodes: at the first divergence, the winning head's action is Q*-optimal in about 91-95% of cases and the losing head's in 10-14%.
+- **Reading:**
+  - predicted-latent value training gives a reproducible closed-loop benefit at H = 1;
+  - mixing true latents (C) adds nothing in closed loop;
+  - the gain acts at early turning decisions; about two thirds of episodes still fail.
+  - Wall-bumping traps are barely reduced. *Hypothesis:* the dynamics fail to predict blocked
+    moves. Not tested.

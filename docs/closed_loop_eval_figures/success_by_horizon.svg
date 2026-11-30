@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="success rate by horizon (mean, 95% CI over 5 seeds)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">success rate by horizon (mean, 95% CI over 5 seeds)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">A</text>
+<line x1="94.2" y1="32" x2="112.2" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="98.7" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B</title></rect>
+<text x="116.2" y="36" font-size="11" fill="var(--text-secondary)">B</text>
+<line x1="130.4" y1="32" x2="148.4" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="139.4,26.5 133.9,36.5 144.9,36.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>C</title></polygon>
+<text x="152.4" y="36" font-size="11" fill="var(--text-secondary)">C</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">-0.2</text>
+<line x1="58" x2="504" y1="209.53219844063406" y2="209.53219844063406" stroke="var(--grid)"/>
+<text x="52" y="213.53219844063406" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="143.06439688126812" y2="143.06439688126812" stroke="var(--grid)"/>
+<text x="52" y="147.06439688126812" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="76.59659532190216" y2="76.59659532190216" stroke="var(--grid)"/>
+<text x="52" y="80.59659532190216" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">planning horizon H</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">success rate</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="53.0,161.3 244.1,143.7 499.0,166.7"/>
+<line x1="53.0" x2="53.0" y1="183.70832261653317" y2="138.97776200365433" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="53.0" cy="161.34304231009375" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A, planning horizon H 1: 0.1450 [95% CI 0.0777, 0.2123], n=5 seeds</title></circle>
+<line x1="244.14285714285714" x2="244.14285714285714" y1="177.6508394270737" y2="109.80731036664983" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="244.14285714285714" cy="143.7290748968618" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A, planning horizon H 4: 0.1980 [95% CI 0.0959, 0.3001], n=5 seeds</title></circle>
+<line x1="499.0" x2="499.0" y1="225.49795098573873" y2="107.8229818839473" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="499.0" cy="166.66046643484304" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A, planning horizon H 8: 0.1290 [95% CI -0.0480, 0.3060], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="58.0,121.1 249.1,107.5 504.0,96.2"/>
+<line x1="58.0" x2="58.0" y1="144.35438048860308" y2="97.90566424475159" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="53.5" y="116.63002236667734" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B, planning horizon H 1: 0.2660 [95% CI 0.1961, 0.3359], n=5 seeds</title></rect>
+<line x1="249.14285714285714" x2="249.14285714285714" y1="140.98376785647707" y2="74.02447823753752" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="244.64285714285714" y="103.00412304700731" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B, planning horizon H 4: 0.3070 [95% CI 0.2063, 0.4077], n=5 seeds</title></rect>
+<line x1="504.0" x2="504.0" y1="136.40919356383026" y2="56.0" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="499.5" y="91.70459678191511" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B, planning horizon H 8: 0.3410 [95% CI 0.2200, 0.4620], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="63.0,117.1 254.1,101.9 509.0,93.5"/>
+<line x1="63.0" x2="63.0" y1="153.28153334793384" y2="81.00237519829695" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="63.0,111.6419542731154 57.5,121.6419542731154 68.5,121.6419542731154" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>C, planning horizon H 1: 0.2780 [95% CI 0.1693, 0.3867], n=5 seeds</title></polygon>
+<line x1="254.14285714285714" x2="254.14285714285714" y1="141.68663464390008" y2="62.022085185022355" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="254.14285714285714,96.35435991446121 248.64285714285714,106.35435991446121 259.6428571428571,106.35435991446121" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>C, planning horizon H 4: 0.3240 [95% CI 0.2041, 0.4439], n=5 seeds</title></polygon>
+<line x1="509.0" x2="509.0" y1="128.4205889024851" y2="58.671180536595834" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="509.0,88.04588471954047 503.5,98.04588471954047 514.5,98.04588471954047" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>C, planning horizon H 8: 0.3490 [95% CI 0.2441, 0.4539], n=5 seeds</title></polygon>
+</svg>

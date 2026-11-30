@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Per-seed paired success difference, C − A and B − A (H = 1)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Per-seed paired success difference, C − A and B − A (H = 1)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>C-A</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">C-A</text>
+<line x1="106.6" y1="32" x2="124.6" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="111.1" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B-A</title></rect>
+<text x="128.6" y="36" font-size="11" fill="var(--text-secondary)">B-A</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="216.54054054054058" y2="216.54054054054058" stroke="var(--grid)"/>
+<text x="52" y="220.54054054054058" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.05</text>
+<line x1="58" x2="504" y1="157.0810810810811" y2="157.0810810810811" stroke="var(--grid)"/>
+<text x="52" y="161.0810810810811" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.1</text>
+<line x1="58" x2="504" y1="97.62162162162161" y2="97.62162162162161" stroke="var(--grid)"/>
+<text x="52" y="101.62162162162161" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.15</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--text-secondary)"/>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">0</text>
+<text x="169.5" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="281.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="392.5" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">training seed</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">success difference</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="55.5,103.6 167.0,192.8 278.5,56.0 390.0,56.0 501.5,180.9"/>
+<circle cx="55.5" cy="103.56756756756758" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>C-A, training seed 0: 0.1450</title></circle>
+<circle cx="167.0" cy="192.75675675675674" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>C-A, training seed 1: 0.0700</title></circle>
+<circle cx="278.5" cy="56.0" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>C-A, training seed 2: 0.1850</title></circle>
+<circle cx="390.0" cy="56.0" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>C-A, training seed 3: 0.1850</title></circle>
+<circle cx="501.5" cy="180.86486486486484" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>C-A, training seed 4: 0.0800</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="60.5,174.9 172.0,91.7 283.5,198.7 395.0,85.7 506.5,109.5"/>
+<rect x="56.0" y="170.4189189189189" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B-A, training seed 0: 0.0850</title></rect>
+<rect x="167.5" y="87.17567567567568" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B-A, training seed 1: 0.1550</title></rect>
+<rect x="279.0" y="194.2027027027027" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B-A, training seed 2: 0.0650</title></rect>
+<rect x="390.5" y="81.22972972972973" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B-A, training seed 3: 0.1600</title></rect>
+<rect x="502.0" y="105.0135135135135" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B-A, training seed 4: 0.1400</title></rect>
+</svg>

@@ -241,6 +241,14 @@ python -m scripts.run_value_diagnostics --experiment configs/experiments/value_l
 python -m scripts.report_value_predicted
 ```
 
+**Larger closed-loop evaluation** (`docs/closed_loop_eval_spec.md`; uses the predicted-latent heads):
+
+```bash
+python -m scripts.run_closed_loop_eval --experiment configs/experiments/value_labels_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0      # repeat for seeds 0-4
+python -m scripts.report_closed_loop_eval          # -> outputs/closed_loop_eval/{summary.json,tables.md,figures/}
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.
