@@ -111,6 +111,10 @@ closed_loop_eval:        # larger paired closed-loop evaluation of the A / B / C
   bootstrap_seed: 0
   output_root: outputs/closed_loop_eval
 
+blocked_transition:      # does the dynamics model predict blocked forward moves? (docs/blocked_transition_spec.md)
+  horizons: [1, 4, 8]    # closed-loop episodes of closed_loop_eval analysed in stage 2
+  output_root: outputs/blocked_transition_diagnostic
+
 planning:
   method: exhaustive
   horizon: 4
