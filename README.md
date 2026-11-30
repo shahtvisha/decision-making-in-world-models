@@ -249,6 +249,14 @@ python -m scripts.run_closed_loop_eval --experiment configs/experiments/value_la
 python -m scripts.report_closed_loop_eval          # -> outputs/closed_loop_eval/{summary.json,tables.md,figures/}
 ```
 
+**Blocked-transition diagnostic** (`docs/blocked_transition_spec.md`; needs the closed-loop evaluation):
+
+```bash
+python -m scripts.run_blocked_transition --experiment configs/experiments/value_labels_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0      # repeat for seeds 0-4
+python -m scripts.report_blocked_transition        # -> outputs/blocked_transition_diagnostic/{summary.json,tables.md,figures/}
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.

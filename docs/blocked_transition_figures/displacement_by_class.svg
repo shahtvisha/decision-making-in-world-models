@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Latent displacement by transition class (held-out layouts)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Latent displacement by transition class (held-out layouts)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>true ‖z′ − z‖</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">true ‖z′ − z‖</text>
+<line x1="168.60000000000002" y1="32" x2="186.60000000000002" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="173.10000000000002" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>predicted ‖ẑ′ − z‖</title></rect>
+<text x="190.60000000000002" y="36" font-size="11" fill="var(--text-secondary)">predicted ‖ẑ′ − z‖</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="198.48119741500494" y2="198.48119741500494" stroke="var(--grid)"/>
+<text x="52" y="202.48119741500494" text-anchor="end" font-size="11" fill="var(--text-secondary)">2</text>
+<line x1="58" x2="504" y1="120.96239483000988" y2="120.96239483000988" stroke="var(--grid)"/>
+<text x="52" y="124.96239483000988" text-anchor="end" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="281.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">class (1 blocked fwd, 2 clear fwd, 3 turn)</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">median latent displacement</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="55.5,276.0 278.5,75.4 501.5,170.0"/>
+<line x1="55.5" x2="55.5" y1="276.0" y2="276.0" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="55.5" cy="276.0" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>true ‖z′ − z‖, class (1 blocked fwd, 2 clear fwd, 3 turn) 1: 0.0000 [95% CI 0.0000, 0.0000], n=5 seeds</title></circle>
+<line x1="278.5" x2="278.5" y1="94.70552994060861" y2="56.0" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="278.5" cy="75.3527649703043" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>true ‖z′ − z‖, class (1 blocked fwd, 2 clear fwd, 3 turn) 2: 5.1767 [95% CI 4.6774, 5.6760], n=5 seeds</title></circle>
+<line x1="501.5" x2="501.5" y1="188.18784813121107" y2="151.757097867181" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="501.5" cy="169.97247299919604" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>true ‖z′ − z‖, class (1 blocked fwd, 2 clear fwd, 3 turn) 3: 2.7355 [95% CI 2.2656, 3.2055], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="60.5,233.5 283.5,96.4 506.5,180.5"/>
+<line x1="60.5" x2="60.5" y1="241.71670212559812" y2="225.37556025789704" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="56.0" y="229.04613119174755" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>predicted ‖ẑ′ − z‖, class (1 blocked fwd, 2 clear fwd, 3 turn) 1: 1.0953 [95% CI 0.8845, 1.3061], n=5 seeds</title></rect>
+<line x1="283.5" x2="283.5" y1="122.63261552570225" y2="70.08079825513359" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="279.0" y="91.85670689041791" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>predicted ‖ẑ′ − z‖, class (1 blocked fwd, 2 clear fwd, 3 turn) 2: 4.6348 [95% CI 3.9569, 5.3128], n=5 seeds</title></rect>
+<line x1="506.5" x2="506.5" y1="206.92748638933733" y2="154.09150438631573" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="502.0" y="176.00949538782655" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>predicted ‖ẑ′ − z‖, class (1 blocked fwd, 2 clear fwd, 3 turn) 3: 2.4637 [95% CI 1.7821, 3.1453], n=5 seeds</title></rect>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Semantic accuracy of the predicted successor (nearest-pose decoding)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Semantic accuracy of the predicted successor (nearest-pose decoding)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>decoded pose = true successor</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">decoded pose = true successor</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="232.0" y2="232.0" stroke="var(--grid)"/>
+<text x="52" y="236.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="188.0" y2="188.0" stroke="var(--grid)"/>
+<text x="52" y="192.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="144.0" y2="144.0" stroke="var(--grid)"/>
+<text x="52" y="148.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="100.0" y2="100.0" stroke="var(--grid)"/>
+<text x="52" y="104.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="56.0" y2="56.0" stroke="var(--grid)"/>
+<text x="52" y="60.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="281.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">class (1 blocked fwd, 2 clear fwd, 3 turn)</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">share decoded correctly</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="58.0,131.6 281.0,94.9 504.0,87.6"/>
+<line x1="58.0" x2="58.0" y1="151.38268169824175" y2="111.76055792692561" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="58.0" cy="131.57161981258366" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>decoded pose = true successor, class (1 blocked fwd, 2 clear fwd, 3 turn) 1: 0.6565 [95% CI 0.5664, 0.7465], n=5 seeds</title></circle>
+<line x1="281.0" x2="281.0" y1="126.59278222207563" y2="63.27551258821656" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="281.0" cy="94.93414740514609" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>decoded pose = true successor, class (1 blocked fwd, 2 clear fwd, 3 turn) 2: 0.8230 [95% CI 0.6791, 0.9669], n=5 seeds</title></circle>
+<line x1="504.0" x2="504.0" y1="130.32062021102263" y2="44.836969591990155" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="504.0" cy="87.5787949015064" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>decoded pose = true successor, class (1 blocked fwd, 2 clear fwd, 3 turn) 3: 0.8565 [95% CI 0.6622, 1.0507], n=5 seeds</title></circle>
+</svg>

@@ -5,7 +5,7 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: larger closed-loop evaluation complete; the H = 1 gain of predicted-latent value training is confirmed. Awaiting review.
+- Phase: blocked-transition diagnostic complete. Awaiting approval for a targeted dynamics intervention.
 - Completed:
   - core suite;
   - inspection system;
@@ -17,14 +17,16 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - start-state labels (`docs/value_startlabels_results.md`, criterion met on fixed states);
   - representation stage 1 (`docs/value_representation_results.md`);
   - predicted-latent value training (`docs/value_predicted_results.md`);
-  - larger closed-loop evaluation (`docs/closed_loop_eval_results.md`).
+  - larger closed-loop evaluation (`docs/closed_loop_eval_results.md`);
+  - blocked-transition diagnostic (`docs/blocked_transition_diagnostic.md`).
 - Main results:
   - **value on real states:** label *coverage* (distinct states) is what helps. 4x start-state labels: 0.76 held-out greedy optimality (A' 0.57); at equal count +0.135 over expert-episode labels;
   - **representation:** the 64-d bottleneck discards value-relevant information (pre-bottleneck grid + dense labels: 0.97 held-out; capacity-matched 64-d head: 0.90, small head 0.80);
   - **closed loop does not improve:** the planner applies V_hat to *predicted* latents, and one step of dynamics error shifts V_hat by about one action gap (0.02). The sibling-ranking gain (0.75 on true latents) is gone on predicted latents (0.63). Input shift is now the binding constraint at H = 1.
   - **predicted-latent value training:** the head trained on dynamics-predicted successor latents beats the true-latent head on held-out predicted latents (+0.110 greedy, 5/5) and raises closed-loop success at H = 1 (0.187 -> 0.313, +0.127 [+0.020, +0.234]; suggestive). It loses some true-latent accuracy; a 50/50 mix keeps it.
   - **closed loop, 200 episodes x 5 seeds:** C - A success at H = 1 +0.133 [+0.064, +0.202] (5/5), confirmed on 170 unseen episodes (+0.127); B - A +0.121; C - B +0.012 (no difference). Failures are permanent cycles that start by step 1-2: forward into a wall, or left/right turning in place.
-- Proposed next: to be discussed (see the 2026-11-29 closed-loop entry).
+  - **blocked transitions:** the dynamics model mispredicts blocked forward moves (decoded correctly 0.66 vs 0.82 for valid moves), concentrated at the planner's bump decisions. Correct dynamics would remove 82-96% of first bumps at H >= 4, but only about half at H = 1, where the rest are value-ranking errors.
+- Proposed next (needs approval): a targeted dynamics intervention for blocked moves (blocked-transition data or a self-transition objective), primary at H = 4 / 8.
 - Not authorized: auxiliary-value-loss encoder retraining. Deferred: data scaling, the dynamics x value ablation, the iso-error experiment.
 
 ## Research Timeline
@@ -960,3 +962,28 @@ code `world_model/evaluation/closed_loop_eval.py`, `scripts/run_closed_loop_eval
   - the gain acts at early turning decisions; about two thirds of episodes still fail.
   - Wall-bumping traps are barely reduced. *Hypothesis:* the dynamics fail to predict blocked
     moves. Not tested.
+
+### 2026-11-29: Blocked-transition diagnostic (no fix)
+
+Spec `docs/blocked_transition_spec.md` (before any result), results `docs/blocked_transition_diagnostic.md`,
+code `world_model/evaluation/blocked_transition.py`, `scripts/run_blocked_transition.py`,
+`scripts/report_blocked_transition.py`, outputs `outputs/blocked_transition_diagnostic/`.
+
+- **Housekeeping:** pushed 1a59ad5 and 6ff9228 (remote 6ff9228ce4f40666bf9a47d29f6515518d864925).
+- **Stage 1 (held-out layouts, 5 seeds):**
+  - blocked forward leaves the frame unchanged (simulator-verified, 2,241 moves per seed);
+  - the model predicts a displacement of 1.10 (21% of a real step), decoded correct 0.656 vs 0.823 clear forward and 0.856 turns;
+  - spurious position change 19%, orientation change 29%;
+  - termination is correct; no average value inflation;
+  - raw latent error does not separate blocked from clear moves; the semantic readout does.
+- **Stage 2 (closed-loop bump decisions):**
+  - bump states have a larger spurious displacement (2.1-2.7 vs 1.3-1.4 at blocked states where the planner turned), decode as stationary less often (0.40-0.55 vs 0.72), and forward's value rises (+0.018 to +0.035);
+  - with true successor latents, forward would still be chosen at the first bump in 36-51% of episodes at H = 1, 14-18% at H = 4 and 4-9% at H = 8.
+  - Reading: mixed at H = 1 (about half value ranking); dynamics at H >= 4.
+- **Validation:**
+  - every logged planner decision is reproduced (20,953 / 20,953);
+  - the score tolerance was raised from 1e-4 to 1e-3 after H = 8 seeds 2 and 4 showed 1.2e-4 / 3.6e-4 float32 differences; the decision check is exact; all seeds were rerun.
+- **Probes:** the linear probes are unreliable (the wall-ahead probe is at 0.21 on true blocked successors) and are not used for conclusions.
+- **Next (needs approval):** a targeted blocked-transition dynamics intervention against the
+  existing model (encoder, value heads, planner and starts fixed); primary closed-loop outcomes at
+  H = 4 / 8; Stage 1/2 metrics as mechanism checks.
