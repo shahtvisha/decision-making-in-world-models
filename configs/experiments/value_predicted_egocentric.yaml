@@ -1,0 +1,16 @@
+# Egocentric replication of predicted-latent value training (docs/value_predicted_ego_spec.md): the core-suite
+# egocentric current_K4 world model. Identical to value_labels_topdown.yaml except the observation mode and dataset.
+# The seed and run name are set per run: reproducibility.seed=<s> logging.run_name=egocentric_seed<s>.
+environment:
+  name: MiniGrid-SimpleCrossingS9N2-v0
+  observation_mode: egocentric
+data:
+  dataset_id: core_s9n2_egocentric_mixed_v2
+  condition: mixed
+dynamics:
+  history_length: 1
+training:
+  dynamics: {rollout_steps: 4}
+logging:
+  output_root: outputs/core
+  model_name: current_K4

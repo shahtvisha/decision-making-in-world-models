@@ -311,6 +311,22 @@ python -m scripts.report_value_multistep           # -> outputs/value_multistep/
 python -m scripts.report_synthesis                 # -> outputs/synthesis/{summary.json,table.md,figure.svg}
 ```
 
+**Egocentric replication of predicted-latent value training** (`docs/value_predicted_ego_spec.md`):
+
+```bash
+EXP=configs/experiments/value_predicted_egocentric.yaml; ARGS="reproducibility.seed=0 logging.run_name=egocentric_seed0"
+R=outputs/value_predicted/egocentric_seed0                                       # repeat for seeds 0-4
+python -m scripts.audit_egocentric_frames --out outputs/value_predicted/ego_gates/frame_audit.json   # frame gate
+python -m scripts.run_closed_loop_eval --experiment $EXP --core-value-head --horizons 1 --num-episodes 30 \
+    --compare-to-core outputs/core/egocentric_seed0/models/current_K4/planning/learned_dynamics_learned_value \
+    --out outputs/value_predicted/ego_gates/core_seed0 $ARGS                     # evaluator gate
+python -m scripts.run_value_predicted --experiment $EXP --conditions A,B $ARGS   # A-ego, B-ego (gates inside)
+for c in A B; do python -m scripts.run_closed_loop_eval --experiment $EXP --conditions $c --horizons 1,4,8 \
+    --out $R/closed_loop_$c $ARGS; done
+python -m scripts.eval_value_multistep --experiment $EXP --heads A,B --no-attribution-check --out $R/fixed_states $ARGS
+python -m scripts.report_value_predicted_ego       # -> outputs/value_predicted/egocentric_report/
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.

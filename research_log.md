@@ -5,7 +5,7 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: multi-step predicted-latent value experiment complete (primary not met; D ≈ B, guardrail violated) and cross-experiment synthesis done. Awaiting review; final write-up phase.
+- Phase: egocentric A vs B replication complete (primary replicated). Multi-step value experiment and synthesis done. Awaiting review; final write-up phase.
 - Completed:
   - core suite;
   - inspection system;
@@ -23,6 +23,7 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - rollout-error attribution (`docs/rollout_attribution_results.md`);
   - K = 8 vs K = 4 rollout-loss dynamics (`docs/dynamics_k8_results.md`; negative);
   - multi-step predicted-latent value heads D / D-true (`docs/value_multistep_results.md`; primary not met) and the cross-experiment synthesis (`docs/synthesis_table.md`).
+  - egocentric replication of predicted-latent value training (`docs/value_predicted_ego_results.md`; primary replicated).
 - Main results:
   - **value on real states:** label *coverage* (distinct states) is what helps. 4x start-state labels: 0.76 held-out greedy optimality (A' 0.57); at equal count +0.135 over expert-episode labels;
   - **representation:** the 64-d bottleneck discards value-relevant information (pre-bottleneck grid + dense labels: 0.97 held-out; capacity-matched 64-d head: 0.90, small head 0.80);
@@ -34,7 +35,8 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - **rollout attribution:** teacher forcing (no accumulation) recovers 61% / 76% of the model-vs-perfect-dynamics decision gap at H = 4 / 8; no single transition class reaches 50%. Pose accuracy falls 0.83 -> 0.24 over 8 steps, against a flat 0.84 without accumulation. At H = 1, turn errors matter most (55% of the gap).
   - **K = 8 rollout loss (matched updates):** worse, not better. H = 8 success −0.040 [−0.101, +0.021], H = 4 −0.124, H = 1 −0.093; step-1 pose accuracy 0.83 -> 0.22. 4/5 K = 8 runs early-stopped at about 10% of the update budget on a validation plateau (hypothesis: optimization difficulty).
   - **multi-step predicted-latent value head D (frozen dynamics):** no gain over one-step B at H = 8 (+0.017 [−0.067, +0.101]) or H = 4; H = 1 much worse (−0.148). D beats the coverage control D-true at H = 8 (+0.211, 5/5); D-true is similar to A (descriptive). At identical prediction accuracy the value layer moves H = 8 success from 0.13 to 0.36 (top-down only); sibling ranking at depth 8 is near chance for every head (post hoc).
-- Next: none started; to be decided together after review. Status overview: `docs/current_research_status.md`; literature: `docs/literature_integration_memo.md`.
+  - **egocentric replication (A-ego vs B-ego, same environment, frozen world models):** H = 1 success B − A +0.116 [+0.043, +0.189] (5/5), replicated (top-down: +0.121). H = 8 +0.105 (secondary). 36% of poses alias; no POMDP or memory claim.
+- Next: none started; to be decided together after review (Hydra deployment plan prepared, nothing set up). Status overview: `docs/current_research_status.md`; literature: `docs/literature_integration_memo.md`.
 - Not authorized: auxiliary-value-loss encoder retraining. Deferred: data scaling, the dynamics x value ablation, the iso-error experiment.
 
 ## Research Timeline
@@ -1144,4 +1146,32 @@ states), results `docs/value_multistep_results.md`, code `world_model/evaluation
 - **Exploratory:** ranking errors concentrate on blocked sibling pairs; distant starts (>= 10 steps) give poor
   decisions for every head (H = 8 optimality 0.52-0.54).
 - **Synthesis:** `docs/synthesis_table.md`, `docs/value_multistep_figures/synthesis_prediction_decision_success.svg`.
+
+### 2026-11-30: Egocentric replication of predicted-latent value training (A-ego vs B-ego)
+
+Spec `docs/value_predicted_ego_spec.md` (approved; written before training), results
+`docs/value_predicted_ego_results.md`. Code changes (compatibility only): `run_value_predicted` (`--conditions`;
+unavailable visited sets and reference heads recorded instead of required; frozen-model hashes),
+`run_closed_loop_eval` (`--core-value-head`, `--compare-to-core`: reproduction gate against core-suite logs),
+`eval_value_multistep` (`--heads`, `--out`, `--no-attribution-check`; per-state aliasing flags),
+`scripts/report_value_predicted_ego.py`, config `configs/experiments/value_predicted_egocentric.yaml`.
+Outputs `outputs/value_predicted/egocentric_seed{0-4}/`, `outputs/value_predicted/ego_gates/`.
+
+- **Design:** egocentric core-suite encoder, current_K4 dynamics, termination and planner frozen. A-ego (true
+  successor latents) vs B-ego (one-step predicted), identical examples (66,053 / 13,403), targets and protocol;
+  C not trained. Same layouts, splits and 200 evaluation episodes as top-down (verified).
+- **Gates (all passed before training):** frame audit 3,086/3,086 (`scripts/audit_egocentric_frames.py`); A/B identity; targets exact (Monte Carlo within
+  3.3e-16); frozen-model hashes unchanged; core egocentric H = 1 logs reproduced in 5/5 seeds on every logged
+  quantity. The core log has no actions, so the gate compares per-step regret and steps-to-goal; this correction
+  to the Phase 1 wording was stated in the spec before running.
+- **Primary (confirmatory):** H = 1 success B − A +0.116 [+0.043, +0.189], 5/5 seeds -> replicated
+  (top-down +0.121 [+0.067, +0.175]).
+- **Secondary:** H = 4 +0.063 [−0.019, +0.145]; H = 8 +0.105 [+0.025, +0.185]. Fixed states: one-step greedy
+  optimality on predicted successors +0.349 (A 0.361, below-chance ranking 0.48); on true successors −0.034.
+  Deployed-objective optimality B − A +0.356 (H = 1), ≈ 0 at H = 4 / 8. B-ego replaces wall-bump loops with
+  turning loops at H = 1.
+- **Exploratory:** 36% of poses (24.7% of held-out start states) alias; V* spans 0.52 among poses sharing a frame.
+  At H = 1 the B − A gain is largest at aliased start states (+0.743 vs +0.229). Hypothesis: aliased frames are
+  mostly wall views, where blocked-move prediction errors push A off-distribution.
+- **Not established:** POMDP or memory competence; other environments; the aliasing mechanism.
 

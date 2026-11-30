@@ -15,6 +15,7 @@ Writes <value_predicted.output_root>/<run_name>/{results.json, arrays.npz, examp
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from collections.abc import Sequence
 from pathlib import Path
@@ -38,6 +39,15 @@ from world_model.utils.checkpoint import save_checkpoint
 from world_model.utils.config import load_config, require, save_config
 from world_model.utils.logging import MetricsWriter
 from world_model.utils.reproducibility import collect_run_metadata, seed_everything
+
+
+def state_sha256(module: torch.nn.Module) -> str:
+    """SHA-256 of a module's parameters and buffers in state-dict order."""
+    h = hashlib.sha256()
+    for name, value in module.state_dict().items():
+        h.update(name.encode())
+        h.update(value.detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()
 
 CONDITIONS = ("A", "B", "C")
 
@@ -64,6 +74,8 @@ def verify_targets_by_rollout(sim, tables, key_seed: dict, examples, discount: f
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--experiment", type=Path, default=None)
+    parser.add_argument("--conditions", default=",".join(CONDITIONS),
+                        help="heads to train, a subset of A,B,C (docs/value_predicted_ego_spec.md trains A,B)")
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
@@ -77,6 +89,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     save_config(config, out / "config.yaml")
     dynamics = trained["world_model"].dynamics.eval()
+    conditions = args.conditions.split(",")
+    if not conditions or not set(conditions) <= set(CONDITIONS):
+        raise ValueError(f"--conditions must be a subset of {CONDITIONS}, got {conditions}")
+    frozen = {"encoder": trained["encoder"], "dynamics": dynamics, "termination": trained["termination"],
+              "core_value": trained["value"]}
+    hashes_before = {k: state_sha256(m) for k, m in frozen.items()}
 
     sim = make_minigrid_sim(config)
     cache = LayoutCache(trained["encoder"], discount)
@@ -84,7 +102,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     data_dir = Path(require(config, "data.root")) / require(config, "value_startlabels.dataset_id")
     raw_parents = {s: audit_parents(data_dir / f"{s}_audit.npz") for s in ("train", "val")}
     visited_root = Path(require(config, "value_rootcause.visited_root"))
-    visited = {h: np.load(visited_root / run / f"H{h}.npz") for h in (1, 4, 8)}
+    # visited-state sets exist only where the value diagnostics were run (top-down); otherwise recorded as unavailable
+    visited = {h: np.load(visited_root / run / f"H{h}.npz") for h in (1, 4, 8) if (visited_root / run / f"H{h}.npz").exists()}
+    unavailable = [] if visited else [f"visited-state sets ({visited_root / run})"]
     seeds = ([s for st in expert.values() for s, _ in st] + [s for ps in raw_parents.values() for s, _ in ps]
              + [int(x) for v in visited.values() for x in v["env_seed"]])
     tables, key_of = layout_tables(sim, cache, seeds, float(require(config, "value_rootcause.d_scale")))
@@ -108,11 +128,16 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     inputs = {}
     for s, ex in examples.items():
-        mixed, use_pred = mixed_inputs(ex, int(vp["mixed_seed"]) + (s == "val"))
-        inputs[s] = {"A": ex.z_true, "B": ex.z_pred, "C": mixed}
-        checks[f"{s}_mixed_share_predicted"] = float(use_pred.mean())
+        inputs[s] = {"A": ex.z_true, "B": ex.z_pred}  # one example list: identical parents, actions, targets, order
+        if "C" in conditions:
+            mixed, use_pred = mixed_inputs(ex, int(vp["mixed_seed"]) + (s == "val"))
+            inputs[s]["C"] = mixed
+            checks[f"{s}_mixed_share_predicted"] = float(use_pred.mean())
+        if ex.z_true.shape != ex.z_pred.shape or len(ex.z_true) != len(ex.target):
+            raise AssertionError(f"{s}: A and B inputs or targets differ in shape")
+    checks["examples_identical_between_conditions"] = True  # by construction: one SuccessorExamples per split
     heads, training = {}, {}
-    for cond in CONDITIONS:
+    for cond in conditions:
         cell = out / cond
         cell.mkdir(exist_ok=True)
         train_set = ValueExamples(inputs["train"][cond], torch.as_tensor(examples["train"].target, dtype=torch.float32))
@@ -128,8 +153,13 @@ def main(argv: Sequence[str] | None = None) -> None:
         heads[cond], training[cond] = head.eval(), summary
         print(f"{cond}: epochs {summary['epochs_run']} converged={summary['converged']} val MSE {summary['val_mse']:.5f}",
               flush=True)
-    heads["A_prime"] = load_head(config, trained, Path(require(config, "value_ranking.output_root")) / run / "w0" / "value.pt")
-    heads["s4"] = load_head(config, trained, Path(require(config, "value_startlabels.output_root")) / run / "s4" / "value.pt")
+    for name, ref in (("A_prime", Path(require(config, "value_ranking.output_root")) / run / "w0" / "value.pt"),
+                      ("s4", Path(require(config, "value_startlabels.output_root")) / run / "s4" / "value.pt")):
+        if ref.exists():
+            heads[name] = load_head(config, trained, ref)
+        else:
+            unavailable.append(f"reference head {name} ({ref})")
+            print(f"unavailable: reference head {name} ({ref})", flush=True)
 
     train_parent_set = set(parents["train"])
     train_all = all_eligible(tables, layout_keys["train"])
@@ -138,7 +168,11 @@ def main(argv: Sequence[str] | None = None) -> None:
             "train_unseen_poses": [s for s in train_all if s not in train_parent_set]}
     for h, v in visited.items():
         sets[f"visited_H{h}"] = sorted({(key_of[int(e)], int(p)) for e, p in zip(v["env_seed"], v["pose_index"])})
-    results = {"seed": seed, "checks": checks, "training": training,
+    hashes_after = {k: state_sha256(m) for k, m in frozen.items()}
+    if hashes_after != hashes_before:
+        raise AssertionError("a frozen model changed during the run")
+    checks["frozen_model_sha256"] = hashes_before
+    results = {"seed": seed, "checks": checks, "training": training, "conditions": conditions, "unavailable": unavailable,
                "examples": {s: ex.counts for s, ex in examples.items()}, "sets": {}, "heads": {h: {} for h in heads}}
     arrays = {}
     for name, states in sets.items():
@@ -157,7 +191,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     # the deployed planner's first action at fixed visited states (learned reward, termination, dynamics)
     objective = task_objective(config, trained["termination"], trained["value"])  # parts only; heads swapped in
     results["planner_first_action_optimal"], results["planner_first_action_regret"] = {}, {}
-    for h in (1, 4, 8):
+    for h in sorted(visited):
         states = sorted(set(zip(visited[h]["env_seed"].tolist(), visited[h]["pose_index"].tolist())))
         candidates = enumerate_action_sequences(require(config, "environment.action_ids"), h,
                                                 int(require(config, "planning.max_candidates")))

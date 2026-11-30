@@ -50,6 +50,10 @@ def distance_bin(steps: float, edges) -> str:
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--experiment", type=Path, default=None)
+    parser.add_argument("--heads", default=None, help="comma-separated heads (default value_multistep.heads)")
+    parser.add_argument("--out", type=Path, default=None, help="output dir (default <value_multistep.output_root>/<run>)")
+    parser.add_argument("--no-attribution-check", action="store_true",
+                        help="skip the cross-check of head A against the rollout attribution (none exists for egocentric)")
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
@@ -61,14 +65,18 @@ def main(argv: Sequence[str] | None = None) -> None:
     discount = float(require(config, "task.discount"))
     action_ids = require(config, "environment.action_ids")
     forward = int(require(config, "dynamics_blocked.forward_action"))
-    out = Path(vm["output_root"]) / run
+    head_names = args.heads.split(",") if args.heads else list(vm["heads"])
+    multistep_root = Path(vm["output_root"]) / run
+    out = args.out or multistep_root
+    out.mkdir(parents=True, exist_ok=True)
     dynamics = trained["world_model"].dynamics.eval()
-    train_checks = json.loads((out / "results.json").read_text())["checks"]
-    if state_sha256(dynamics) != train_checks["dynamics_state_sha256"]:
-        raise AssertionError("dynamics differ from those the D / D-true examples were built with")
+    if {"D", "D_true"} & set(head_names):  # D / D-true examples were built with these exact dynamics
+        train_checks = json.loads((multistep_root / "results.json").read_text())["checks"]
+        if state_sha256(dynamics) != train_checks["dynamics_state_sha256"]:
+            raise AssertionError("dynamics differ from those the D / D-true examples were built with")
     roots = {h: Path(require(config, "value_predicted.output_root")) / run for h in ("A", "B", "C")}
-    roots.update({h: out for h in ("D", "D_true")})
-    heads = {h: load_head(config, trained, roots[h] / h / "value.pt") for h in vm["heads"]}
+    roots.update({h: multistep_root for h in ("D", "D_true")})
+    heads = {h: load_head(config, trained, roots[h] / h / "value.pt") for h in head_names}
     objective = task_objective(config, trained["termination"], heads["A"])  # reward / termination parts only
 
     sim = make_minigrid_sim(config)
@@ -86,12 +94,27 @@ def main(argv: Sequence[str] | None = None) -> None:
     dec = {f"H{h}/{n}/{k}/{m}": np.zeros(len(states)) for h in vm["depths"] for n in heads for k in KINDS
            for m in ("optimal", "regret")}
     start_steps = np.zeros(len(states))
+    # exploratory (docs/value_predicted_ego_spec.md): is the start state's observation shared with another pose of its
+    # layout (aliasing), and the spread of V* among the poses that share it
+    aliased, alias_vstar_range = np.zeros(len(states), dtype=bool), np.zeros(len(states))
+    alias_layout = {}
+    seed_of_key = {}
+    for seed, k in key_of.items():
+        seed_of_key.setdefault(k, seed)
     for s_i, (key, p) in enumerate(states):
         t = tables[key]
         g, lat = t.graph, t.inputs["AE"]
         poses_xy = np.asarray(g.poses)
         z0 = lat[p]
         start_steps[s_i] = g.steps_to_goal[p]
+        if key not in alias_layout:
+            sim.reset(seed_of_key[key])  # render this layout's frames (agent-visible observations; privileged grouping)
+            flat = g.observation_table(sim).reshape(len(g.poses), -1)
+            _, inverse = np.unique(flat, axis=0, return_inverse=True)
+            alias_layout[key] = inverse.ravel()
+        group = np.flatnonzero(alias_layout[key] == alias_layout[key][p])
+        aliased[s_i] = len(group) > 1
+        alias_vstar_range[s_i] = float(np.ptp(g.value[group]))
         sbin = distance_bin(g.steps_to_goal[p], edges)
         for h in vm["depths"]:
             cand = enumerate_action_sequences(action_ids, h, 100_000)
@@ -144,10 +167,20 @@ def main(argv: Sequence[str] | None = None) -> None:
             "optimal_by_bin": {b: float(dec[f"H{h}/{name}/{kind}/optimal"][[distance_bin(x, edges) == b for x in start_steps]].mean())
                                for b in bins}}
             for kind in KINDS} for name in heads}
+    for h in vm["depths"]:  # exploratory: aliased vs non-aliased start states
+        for name in heads:
+            for kind in KINDS:
+                opt = dec[f"H{h}/{name}/{kind}/optimal"]
+                results["depths"][str(h)][name][kind]["optimal_aliased"] = float(opt[aliased].mean()) if aliased.any() else None
+                results["depths"][str(h)][name][kind]["optimal_not_aliased"] = float(opt[~aliased].mean()) if (~aliased).any() else None
+    results["aliasing"] = {"aliased_start_states": int(aliased.sum()),
+                           "vstar_range_among_aliased_mean": float(alias_vstar_range[aliased].mean()) if aliased.any() else None}
     # validation against the rollout attribution (same states, head A, model rollouts, the same objective)
-    attr = json.loads((Path(ra["output_root"]) / run / "results.json").read_text())
     validation = {}
-    for h in vm["depths"]:
+    if args.no_attribution_check:
+        validation = "skipped (--no-attribution-check)"
+    attr = None if args.no_attribution_check else json.loads((Path(ra["output_root"]) / run / "results.json").read_text())
+    for h in ([] if attr is None else vm["depths"]):
         if str(h) in attr["partB"]:
             ref = attr["partB"][str(h)]["heldout_states"]["model"]
             mine = results["depths"][str(h)]["A"]["model"]
@@ -156,7 +189,8 @@ def main(argv: Sequence[str] | None = None) -> None:
                 raise AssertionError(f"head A at H={h} does not reproduce the rollout attribution: {validation[str(h)]}")
     results["validation_vs_rollout_attribution"] = validation
     (out / "fixed_states.json").write_text(json.dumps(results, indent=2))
-    np.savez_compressed(out / "fixed_states.npz", start_steps=start_steps, **dec)
+    np.savez_compressed(out / "fixed_states.npz", start_steps=start_steps, aliased=aliased,
+                        alias_vstar_range=alias_vstar_range, **dec)
     print(json.dumps({h: {n: round(results["depths"][str(h)][n]["model"]["optimal"], 3) for n in heads} for h in vm["depths"]}))
 
 

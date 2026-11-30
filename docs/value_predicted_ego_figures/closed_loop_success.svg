@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Egocentric closed-loop success, A vs B (200 paired episodes per seed)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Egocentric closed-loop success, A vs B (200 paired episodes per seed)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A-ego</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">A-ego</text>
+<line x1="119.0" y1="32" x2="137.0" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="123.5" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B-ego</title></rect>
+<text x="141.0" y="36" font-size="11" fill="var(--text-secondary)">B-ego</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="232.0" y2="232.0" stroke="var(--grid)"/>
+<text x="52" y="236.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.1</text>
+<line x1="58" x2="504" y1="188.0" y2="188.0" stroke="var(--grid)"/>
+<text x="52" y="192.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="144.0" y2="144.0" stroke="var(--grid)"/>
+<text x="52" y="148.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.3</text>
+<line x1="58" x2="504" y1="100.0" y2="100.0" stroke="var(--grid)"/>
+<text x="52" y="104.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="56.0" y2="56.0" stroke="var(--grid)"/>
+<text x="52" y="60.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.5</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">planning horizon H</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">success rate</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="55.5,208.7 246.6,148.0 501.5,133.9"/>
+<line x1="55.5" x2="55.5" y1="219.36494977907742" y2="197.99505022092254" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="55.5" cy="208.67999999999998" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A-ego, planning horizon H 1: 0.1530 [95% CI 0.1287, 0.1773], n=5 seeds</title></circle>
+<line x1="246.64285714285714" x2="246.64285714285714" y1="170.01720947772623" y2="125.90279052227372" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="246.64285714285714" cy="147.95999999999998" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A-ego, planning horizon H 4: 0.2910 [95% CI 0.2409, 0.3411], n=5 seeds</title></circle>
+<line x1="501.5" x2="501.5" y1="166.97708898747948" y2="100.78291101252053" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="501.5" cy="133.88" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>A-ego, planning horizon H 8: 0.3230 [95% CI 0.2478, 0.3982], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="60.5,157.6 251.6,120.2 506.5,87.7"/>
+<line x1="60.5" x2="60.5" y1="180.68977904823169" y2="134.59022095176832" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="56.0" y="153.14" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B-ego, planning horizon H 1: 0.2690 [95% CI 0.2166, 0.3214], n=5 seeds</title></rect>
+<line x1="251.64285714285714" x2="251.64285714285714" y1="142.96374028990311" y2="97.5162597100969" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="247.14285714285714" y="115.74000000000001" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B-ego, planning horizon H 4: 0.3540 [95% CI 0.3024, 0.4056], n=5 seeds</title></rect>
+<line x1="506.5" x2="506.5" y1="98.0098683959061" y2="77.35013160409386" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="502.0" y="83.17999999999998" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>B-ego, planning horizon H 8: 0.4280 [95% CI 0.4045, 0.4515], n=5 seeds</title></rect>
+</svg>

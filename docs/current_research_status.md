@@ -115,6 +115,7 @@ See `docs/next_experiment_plan.md`, selected branch. Branch rules were fixed bef
 Done: the multi-step rollout error attribution (accumulation dominates at H >= 4; turn errors matter most at H = 1).
 Done: K = 8 vs K = 4 rollout-loss dynamics (negative, reading C; `docs/dynamics_k8_results.md`).
 Done: multi-step predicted-latent value heads (`docs/value_multistep_results.md`): D ≈ B at H = 4 / 8 (primary not met), H = 1 worse (guardrail violated); D > D-true (exposure to predicted inputs matters, coverage alone does not). Cross-experiment synthesis: `docs/synthesis_table.md`.
+Done: egocentric replication of predicted-latent value training (`docs/value_predicted_ego_results.md`): H = 1 success B − A +0.116 [+0.043, +0.189], 5/5, replicated (top-down +0.121); same environment, memoryless agent, no POMDP or memory claim.
 Next: none started; to be decided after review.
 
 ## 8. Papers informing the direction
