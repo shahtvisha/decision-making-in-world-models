@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Blocked-move semantic accuracy on held-out layouts">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Blocked-move semantic accuracy on held-out layouts</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>blocked_forward</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">blocked_forward</text>
+<line x1="181.0" y1="32" x2="199.0" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="185.5" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>clear_forward</title></rect>
+<text x="203.0" y="36" font-size="11" fill="var(--text-secondary)">clear_forward</text>
+<line x1="291.6" y1="32" x2="309.6" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="300.6,26.5 295.1,36.5 306.1,36.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>turn</title></polygon>
+<text x="313.6" y="36" font-size="11" fill="var(--text-secondary)">turn</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="232.0" y2="232.0" stroke="var(--grid)"/>
+<text x="52" y="236.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="188.0" y2="188.0" stroke="var(--grid)"/>
+<text x="52" y="192.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<line x1="58" x2="504" y1="144.0" y2="144.0" stroke="var(--grid)"/>
+<text x="52" y="148.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.6</text>
+<line x1="58" x2="504" y1="100.0" y2="100.0" stroke="var(--grid)"/>
+<text x="52" y="104.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.8</text>
+<line x1="58" x2="504" y1="56.0" y2="56.0" stroke="var(--grid)"/>
+<text x="52" y="60.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="281.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">3</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">condition (1 baseline, 2 V1 oversample, 3 V2 step weight)</text>
+<text x="14" y="166.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 166.0)">decoded pose correct</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="53.0,131.6 276.0,117.3 499.0,115.8"/>
+<line x1="53.0" x2="53.0" y1="151.38268169824175" y2="111.76055792692561" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="53.0" cy="131.57161981258366" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>blocked_forward, condition (1 baseline, 2 V1 oversample, 3 V2 step weight) 1: 0.6565 [95% CI 0.5664, 0.7465], n=5 seeds</title></circle>
+<line x1="276.0" x2="276.0" y1="142.82039114994598" y2="91.69634245112499" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="276.0" cy="117.25836680053547" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>blocked_forward, condition (1 baseline, 2 V1 oversample, 3 V2 step weight) 2: 0.7216 [95% CI 0.6054, 0.8377], n=5 seeds</title></circle>
+<line x1="499.0" x2="499.0" y1="138.38099985301108" y2="93.30842451111208" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="499.0" cy="115.84471218206158" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>blocked_forward, condition (1 baseline, 2 V1 oversample, 3 V2 step weight) 3: 0.7280 [95% CI 0.6255, 0.8304], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="58.0,94.9 281.0,107.9 504.0,104.8"/>
+<line x1="58.0" x2="58.0" y1="126.59278222207563" y2="63.27551258821656" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="53.5" y="90.43414740514609" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>clear_forward, condition (1 baseline, 2 V1 oversample, 3 V2 step weight) 1: 0.8230 [95% CI 0.6791, 0.9669], n=5 seeds</title></rect>
+<line x1="281.0" x2="281.0" y1="151.16666208044032" y2="64.72169378523783" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="276.5" y="103.44417793283907" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>clear_forward, condition (1 baseline, 2 V1 oversample, 3 V2 step weight) 2: 0.7639 [95% CI 0.5674, 0.9604], n=5 seeds</title></rect>
+<line x1="504.0" x2="504.0" y1="143.02878590186958" y2="66.60400956258745" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="499.5" y="100.31639773222851" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>clear_forward, condition (1 baseline, 2 V1 oversample, 3 V2 step weight) 3: 0.7781 [95% CI 0.6044, 0.9518], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="63.0,87.6 286.0,95.4 509.0,98.3"/>
+<line x1="63.0" x2="63.0" y1="130.32062021102263" y2="44.836969591990155" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="63.0,82.0787949015064 57.5,92.0787949015064 68.5,92.0787949015064" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>turn, condition (1 baseline, 2 V1 oversample, 3 V2 step weight) 1: 0.8565 [95% CI 0.6622, 1.0507], n=5 seeds</title></polygon>
+<line x1="286.0" x2="286.0" y1="150.93459133981554" y2="39.86262766366066" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="286.0,89.89860950173811 280.5,99.89860950173811 291.5,99.89860950173811" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>turn, condition (1 baseline, 2 V1 oversample, 3 V2 step weight) 2: 0.8209 [95% CI 0.5685, 1.0734], n=5 seeds</title></polygon>
+<line x1="509.0" x2="509.0" y1="150.28633398069462" y2="46.30404840632742" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="509.0,92.79519119351102 503.5,102.79519119351102 514.5,102.79519119351102" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>turn, condition (1 baseline, 2 V1 oversample, 3 V2 step weight) 3: 0.8077 [95% CI 0.5714, 1.0441], n=5 seeds</title></polygon>
+</svg>

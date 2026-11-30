@@ -5,7 +5,7 @@ experiments (including failed ones), and changes in direction. This is not a
 daily activity diary. Add new entries at the bottom of the timeline.
 
 ## Current Status
-- Phase: blocked-transition diagnostic complete. Awaiting approval for a targeted dynamics intervention.
+- Phase: targeted blocked-transition dynamics intervention complete (negative). Rollout-error attribution prepared, not launched.
 - Completed:
   - core suite;
   - inspection system;
@@ -18,7 +18,8 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - representation stage 1 (`docs/value_representation_results.md`);
   - predicted-latent value training (`docs/value_predicted_results.md`);
   - larger closed-loop evaluation (`docs/closed_loop_eval_results.md`);
-  - blocked-transition diagnostic (`docs/blocked_transition_diagnostic.md`).
+  - blocked-transition diagnostic (`docs/blocked_transition_diagnostic.md`);
+  - blocked-transition dynamics intervention (`docs/dynamics_blocked_results.md`; V1 failure analysis and audit in `docs/v1_failure_analysis.md`).
 - Main results:
   - **value on real states:** label *coverage* (distinct states) is what helps. 4x start-state labels: 0.76 held-out greedy optimality (A' 0.57); at equal count +0.135 over expert-episode labels;
   - **representation:** the 64-d bottleneck discards value-relevant information (pre-bottleneck grid + dense labels: 0.97 held-out; capacity-matched 64-d head: 0.90, small head 0.80);
@@ -26,7 +27,8 @@ daily activity diary. Add new entries at the bottom of the timeline.
   - **predicted-latent value training:** the head trained on dynamics-predicted successor latents beats the true-latent head on held-out predicted latents (+0.110 greedy, 5/5) and raises closed-loop success at H = 1 (0.187 -> 0.313, +0.127 [+0.020, +0.234]; suggestive). It loses some true-latent accuracy; a 50/50 mix keeps it.
   - **closed loop, 200 episodes x 5 seeds:** C - A success at H = 1 +0.133 [+0.064, +0.202] (5/5), confirmed on 170 unseen episodes (+0.127); B - A +0.121; C - B +0.012 (no difference). Failures are permanent cycles that start by step 1-2: forward into a wall, or left/right turning in place.
   - **blocked transitions:** the dynamics model mispredicts blocked forward moves (decoded correctly 0.66 vs 0.82 for valid moves), concentrated at the planner's bump decisions. Correct dynamics would remove 82-96% of first bumps at H >= 4, but only about half at H = 1, where the rest are value-ranking errors.
-- Proposed next (needs approval): a targeted dynamics intervention for blocked moves (blocked-transition data or a self-transition objective), primary at H = 4 / 8.
+  - **blocked-move intervention:** V1 / V2 improve blocked decoding but not success; a perfect blocked-only correction gives +0.04 (6-10% of the perfect-dynamics gain); non-blocked dynamics errors dominate.
+- Proposed next (needs review): rollout-error attribution (`docs/rollout_attribution_spec.md`), then a QRL-style value head for H = 1 (`docs/next_experiment_plan.md`). Status overview: `docs/current_research_status.md`; literature: `docs/literature_integration_memo.md`.
 - Not authorized: auxiliary-value-loss encoder retraining. Deferred: data scaling, the dynamics x value ablation, the iso-error experiment.
 
 ## Research Timeline
@@ -987,3 +989,46 @@ code `world_model/evaluation/blocked_transition.py`, `scripts/run_blocked_transi
 - **Next (needs approval):** a targeted blocked-transition dynamics intervention against the
   existing model (encoder, value heads, planner and starts fixed); primary closed-loop outcomes at
   H = 4 / 8; Stage 1/2 metrics as mechanism checks.
+
+### 2026-11-30: Targeted dynamics intervention for blocked forward moves (negative)
+
+Spec `docs/dynamics_blocked_spec.md` (before any result), results `docs/dynamics_blocked_results.md`,
+V1 failure analysis and audit `docs/v1_failure_analysis.md`. Code: `world_model/training/train_dynamics.py`
+(blocked weighting options, default unchanged), `world_model/training/loop.py` (optional `val_loss_fn`),
+`scripts/{train,eval,report}_dynamics_blocked.py`, `BlockedOracleMPCAgent` in `closed_loop_eval.py`,
+`scripts/run_closed_loop_eval.py --dynamics-checkpoint/--agent`, `scripts/analyze_v1_failure.py`.
+Outputs `outputs/dynamics_blocked/`.
+
+- **Facts before design:**
+  - blocked forwards are already 10% of training transitions (29% of K = 4 windows);
+  - for a blocked step, the target z_{t+1} = z_t is exact, so a "self-transition objective" is a reweighting of an existing target;
+  - blocked steps are detectable from agent-visible data (identical next frame).
+- **Conditions:**
+  - V1: oversample blocked windows ×4;
+  - V2: weight blocked steps ×4 in the loss;
+  - same data, architecture, budget and seed; selected on the unweighted validation loss.
+  - The baseline retrain is bit-identical to the core-suite checkpoint (5/5).
+  - **Primary head A**, preselected; C secondary.
+  - **References (privileged):** R-blocked (blocked steps exact, everything else the model) and R-all (perfect dynamics).
+- **Results (5 seeds × 200 matched episodes):**
+  - mechanism met: blocked decoding +0.065 / +0.071; clear-forward and turn decoding −0.04 to −0.06;
+  - **primary not met:** head A success, V1 +0.014 / +0.009 and V2 −0.028 / +0.019 at H = 4 / 8, all CIs including 0;
+  - R-blocked +0.045 / +0.040 (5/5), R-all +0.433 / +0.727 (5/5); blocked share 0.10 / 0.06; gap positive in 5/5;
+  - R-blocked converts wall-bump loops into turning loops (H = 4: bumps 0.38 → 0.15, turning 0.40 → 0.57);
+  - head C with new dynamics: −0.07 at H = 1 (0/5).
+- **V1 failure analysis** (completed V1 / A outputs only): a combination of a weak fix, damage to other classes, remaining bumps with correct predictions (value ranking), and outcome churn (failures reshuffled between types).
+- **Audit:**
+  - no deviation affects the primary comparison;
+  - most variant trainings hit the 300-epoch cap;
+  - a seed-0 command-line override had no effect (all conditions trained, harmless);
+  - the per-seed launcher was a scratchpad shell script; commands are in the README;
+  - the bootstrap cluster labels were made process-stable (CRC32) before any result was reported.
+- **Preserved record:** the earlier score-reproduction tolerance change (1e-4 → 1e-3 after the failed check on seeds 2 and 4 at H = 8; all 20,953 decisions reproduced exactly) is unchanged in the blocked-transition entry and results.
+- **Reading:**
+  - blocked moves are a real dynamics error but not what limits planning;
+  - non-blocked dynamics errors (valid forward moves, turns or rollout drift) carry the perfect-dynamics gap;
+  - R-all is an oracle diagnostic and is not achievable by the current learned system.
+- **Next (needs review):**
+  - rollout-error attribution, prepared in `docs/rollout_attribution_spec.md` (not launched);
+  - for H = 1, a QRL-style quasimetric value head (`docs/next_experiment_plan.md`);
+  - literature context in `docs/literature_integration_memo.md`.

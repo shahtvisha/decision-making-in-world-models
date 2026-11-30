@@ -257,6 +257,25 @@ python -m scripts.run_blocked_transition --experiment configs/experiments/value_
 python -m scripts.report_blocked_transition        # -> outputs/blocked_transition_diagnostic/{summary.json,tables.md,figures/}
 ```
 
+**Blocked-transition dynamics intervention** (`docs/dynamics_blocked_spec.md`):
+
+```bash
+python -m scripts.train_dynamics_blocked --experiment configs/experiments/value_labels_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0      # baseline retrain + V1 + V2; repeat for seeds 0-4
+python -m scripts.eval_dynamics_blocked --experiment configs/experiments/value_labels_topdown.yaml \
+    reproducibility.seed=0 logging.run_name=topdown_seed0      # mechanism: semantics, MSE, first-bump persistence
+R=outputs/dynamics_blocked/topdown_seed0; ARGS="reproducibility.seed=0 logging.run_name=topdown_seed0"
+python -m scripts.run_closed_loop_eval --experiment configs/experiments/value_labels_topdown.yaml --conditions A --horizons 1 \
+    --dynamics-checkpoint $R/baseline_retrain/dynamics.pt --out $R/closed_loop/baseline_check \
+    --compare-to outputs/closed_loop_eval/topdown_seed0 $ARGS                      # reproduction check
+python -m scripts.run_closed_loop_eval --experiment configs/experiments/value_labels_topdown.yaml --conditions A,C \
+    --dynamics-checkpoint $R/v1_oversample/dynamics.pt --out $R/closed_loop/v1_oversample $ARGS   # same for v2_stepweight
+python -m scripts.run_closed_loop_eval --experiment configs/experiments/value_labels_topdown.yaml --conditions A \
+    --agent blocked_oracle --out $R/closed_loop/ref_blocked $ARGS                 # and --agent perfect_dynamics -> ref_all
+python -m scripts.report_dynamics_blocked
+python -m scripts.analyze_v1_failure               # V1 failure analysis (reads completed outputs)
+```
+
 Example single-run config: `configs/experiments/smoke_s9n2_egocentric.yaml`. Data goes to
 `data/<dataset_id>/`, and models, features, and metrics go to
 `outputs/<run_name>/`.

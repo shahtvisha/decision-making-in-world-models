@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Head A: share of episodes ending in a wall-bump cycle (mean, 95% CI over seeds)">
+<style>
+svg{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--baseline:#8c8c8c;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;
+font:12px system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--grid:#333333;--baseline:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;
+--series-5:#e24d8b}}
+</style>
+<rect width="520" height="320" fill="var(--surface-1)"/>
+<text x="58" y="16" font-weight="600" fill="var(--text-primary)">Head A: share of episodes ending in a wall-bump cycle (mean, 95% CI over seeds)</text>
+<line x1="58" y1="32" x2="76" y2="32" stroke="var(--series-1)" stroke-width="2"/>
+<circle cx="67" cy="32" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>baseline</title></circle>
+<text x="80" y="36" font-size="11" fill="var(--text-secondary)">baseline</text>
+<line x1="137.6" y1="32" x2="155.6" y2="32" stroke="var(--series-2)" stroke-width="2"/>
+<rect x="142.1" y="27.5" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>v1_oversample</title></rect>
+<text x="159.6" y="36" font-size="11" fill="var(--text-secondary)">v1_oversample</text>
+<line x1="248.2" y1="32" x2="266.2" y2="32" stroke="var(--series-3)" stroke-width="2"/>
+<polygon points="257.2,26.5 251.7,36.5 262.7,36.5" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>v2_stepweight</title></polygon>
+<text x="270.2" y="36" font-size="11" fill="var(--text-secondary)">v2_stepweight</text>
+<line x1="358.8" y1="32" x2="376.8" y2="32" stroke="var(--series-4)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="380.8" y="36" font-size="11" fill="var(--text-secondary)">ref_blocked</text>
+<line x1="58" y1="48" x2="76" y2="48" stroke="var(--series-5)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="80" y="52" font-size="11" fill="var(--text-secondary)">ref_all</text>
+<line x1="58" x2="504" y1="276.0" y2="276.0" stroke="var(--grid)"/>
+<text x="52" y="280.0" text-anchor="end" font-size="11" fill="var(--text-secondary)">-0.1</text>
+<line x1="58" x2="504" y1="237.32973290331927" y2="237.32973290331927" stroke="var(--grid)"/>
+<text x="52" y="241.32973290331927" text-anchor="end" font-size="11" fill="var(--text-secondary)">0</text>
+<line x1="58" x2="504" y1="198.6594658066385" y2="198.6594658066385" stroke="var(--grid)"/>
+<text x="52" y="202.6594658066385" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.1</text>
+<line x1="58" x2="504" y1="159.98919870995775" y2="159.98919870995775" stroke="var(--grid)"/>
+<text x="52" y="163.98919870995775" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.2</text>
+<line x1="58" x2="504" y1="121.318931613277" y2="121.318931613277" stroke="var(--grid)"/>
+<text x="52" y="125.318931613277" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.3</text>
+<line x1="58" x2="504" y1="82.64866451659623" y2="82.64866451659623" stroke="var(--grid)"/>
+<text x="52" y="86.64866451659623" text-anchor="end" font-size="11" fill="var(--text-secondary)">0.4</text>
+<text x="58.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">1</text>
+<text x="249.14285714285714" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4</text>
+<text x="504.0" y="292" text-anchor="middle" font-size="11" fill="var(--text-secondary)">8</text>
+<text x="281.0" y="312" text-anchor="middle" fill="var(--text-secondary)">planning horizon H</text>
+<text x="14" y="174.0" text-anchor="middle" fill="var(--text-secondary)" transform="rotate(-90 14 174.0)">share of episodes ending in a wall-bump cycle</text>
+<polyline fill="none" stroke="var(--series-1)" stroke-width="2" points="48.0,109.3 239.1,89.6 494.0,113.6"/>
+<line x1="48.0" x2="48.0" y1="134.5906677694048" y2="84.07162985720711" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="48.0" cy="109.33114881330596" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>baseline, planning horizon H 1: 0.3310 [95% CI 0.2657, 0.3963], n=5 seeds</title></circle>
+<line x1="239.14285714285714" x2="239.14285714285714" y1="107.21862518799756" y2="72.0" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="239.14285714285714" cy="89.60931259399878" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>baseline, planning horizon H 4: 0.3820 [95% CI 0.3365, 0.4275], n=5 seeds</title></circle>
+<line x1="494.0" x2="494.0" y1="120.15966835872504" y2="107.01008802915665" stroke="var(--series-1)" stroke-width="1.5"/>
+<circle cx="494.0" cy="113.58487819394085" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"><title>baseline, planning horizon H 8: 0.3200 [95% CI 0.3030, 0.3370], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-2)" stroke-width="2" points="53.0,114.7 244.1,108.9 499.0,107.0"/>
+<line x1="53.0" x2="53.0" y1="154.72345901683317" y2="74.76651339684938" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="48.5" y="110.24498620684128" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>v1_oversample, planning horizon H 1: 0.3170 [95% CI 0.2136, 0.4204], n=5 seeds</title></rect>
+<line x1="244.14285714285714" x2="244.14285714285714" y1="140.6855465775222" y2="77.20334570715617" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="239.64285714285714" y="104.44444614233917" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>v1_oversample, planning horizon H 4: 0.3320 [95% CI 0.2499, 0.4141], n=5 seeds</title></rect>
+<line x1="499.0" x2="499.0" y1="127.84378597034748" y2="86.17807960466273" stroke="var(--series-2)" stroke-width="1.5"/>
+<rect x="494.5" y="102.51093278750511" width="9.0" height="9.0" rx="1" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="1.5"><title>v1_oversample, planning horizon H 8: 0.3370 [95% CI 0.2831, 0.3909], n=5 seeds</title></rect>
+<polyline fill="none" stroke="var(--series-3)" stroke-width="2" points="58.0,114.4 249.1,117.8 504.0,106.6"/>
+<line x1="58.0" x2="58.0" y1="139.4000933462711" y2="89.3164737254778" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="58.0,108.85828353587446 52.5,118.85828353587446 63.5,118.85828353587446" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>v2_stepweight, planning horizon H 1: 0.3180 [95% CI 0.2532, 0.3828], n=5 seeds</title></polygon>
+<line x1="249.14285714285714" x2="249.14285714285714" y1="131.6717327534272" y2="104.00548239572427" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="249.14285714285714,112.33860757457573 243.64285714285714,122.33860757457573 254.64285714285714,122.33860757457573" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>v2_stepweight, planning horizon H 4: 0.3090 [95% CI 0.2732, 0.3448], n=5 seeds</title></polygon>
+<line x1="504.0" x2="504.0" y1="130.90648883143675" y2="82.3419714016399" stroke="var(--series-3)" stroke-width="1.5"/>
+<polygon points="504.0,101.12423011653831 498.5,111.12423011653831 509.5,111.12423011653831" fill="var(--series-3)" stroke="var(--surface-1)" stroke-width="1.5"><title>v2_stepweight, planning horizon H 8: 0.3380 [95% CI 0.2752, 0.4008], n=5 seeds</title></polygon>
+<polyline fill="none" stroke="var(--series-4)" stroke-width="2" stroke-dasharray="5 4" points="63.0,127.5 254.1,179.7 509.0,198.3"/>
+<line x1="63.0" x2="63.0" y1="148.60022163823746" y2="106.4121270592544" stroke="var(--series-4)" stroke-width="1.5"/>
+<circle cx="63.0" cy="127.50617434874593" r="8" fill="transparent"><title>ref_blocked, planning horizon H 1: 0.2840 [95% CI 0.2295, 0.3385], n=5 seeds</title></circle>
+<line x1="254.14285714285714" x2="254.14285714285714" y1="192.34649761802638" y2="167.0755722405035" stroke="var(--series-4)" stroke-width="1.5"/>
+<circle cx="254.14285714285714" cy="179.71103492926494" r="8" fill="transparent"><title>ref_blocked, planning horizon H 4: 0.1490 [95% CI 0.1163, 0.1817], n=5 seeds</title></circle>
+<line x1="509.0" x2="509.0" y1="215.94741663169287" y2="180.5981096396505" stroke="var(--series-4)" stroke-width="1.5"/>
+<circle cx="509.0" cy="198.2727631356717" r="8" fill="transparent"><title>ref_blocked, planning horizon H 8: 0.1010 [95% CI 0.0553, 0.1467], n=5 seeds</title></circle>
+<polyline fill="none" stroke="var(--series-5)" stroke-width="2" stroke-dasharray="5 4" points="68.0,131.0 259.1,172.4 514.0,217.2"/>
+<line x1="68.0" x2="68.0" y1="161.7314057740798" y2="100.24159100081455" stroke="var(--series-5)" stroke-width="1.5"/>
+<circle cx="68.0" cy="130.98649838744717" r="8" fill="transparent"><title>ref_all, planning horizon H 1: 0.2750 [95% CI 0.1955, 0.3545], n=5 seeds</title></circle>
+<line x1="259.1428571428571" x2="259.1428571428571" y1="195.3033271290297" y2="149.4240412327615" stroke="var(--series-5)" stroke-width="1.5"/>
+<circle cx="259.1428571428571" cy="172.3636841808956" r="8" fill="transparent"><title>ref_all, planning horizon H 4: 0.1680 [95% CI 0.1087, 0.2273], n=5 seeds</title></circle>
+<line x1="514.0" x2="514.0" y1="239.5883686035319" y2="194.85401942255862" stroke="var(--series-5)" stroke-width="1.5"/>
+<circle cx="514.0" cy="217.22119401304525" r="8" fill="transparent"><title>ref_all, planning horizon H 8: 0.0520 [95% CI -0.0058, 0.1098], n=5 seeds</title></circle>
+</svg>
