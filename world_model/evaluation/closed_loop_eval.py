@@ -17,9 +17,10 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
+import torch
 
 from world_model.envs.minigrid import MiniGridSim, PoseGraph, layout_key
-from world_model.planning.mpc import first_action_values
+from world_model.planning.mpc import MPCAgent, first_action_values
 
 ATOL = 1e-9
 
@@ -172,3 +173,55 @@ def hierarchical_bootstrap(per_seed: list[tuple[np.ndarray, np.ndarray]], num: i
             seed_means.append(np.concatenate([g[j] for j in pick]).mean())
         means[i] = np.mean(seed_means)
     return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+
+
+# ---- privileged reference agents (docs/dynamics_blocked_spec.md) ------------------------------
+def blocked_oracle_rollout(dynamics, z0: torch.Tensor, candidates: torch.Tensor, graph: PoseGraph, start: int,
+                           forward_action: int) -> tuple[torch.Tensor, int]:
+    """(N, H, D) rollout of the learned dynamics in which every step whose true transition (from `start`) is a
+    blocked forward move keeps the previous latent exactly; plus the number of replaced steps."""
+    cand = candidates.cpu().numpy()
+    poses, _, valid, _ = graph.rollout(start, cand)
+    before = np.concatenate([np.full((len(cand), 1), start), poses[:, :-1]], axis=1)
+    blocked = torch.as_tensor(valid & (cand == forward_action) & (poses == before))
+    z = z0.expand(len(cand), z0.shape[0])
+    out = []
+    with torch.no_grad():
+        for k in range(cand.shape[1]):
+            z = torch.where(blocked[:, k:k + 1], z, dynamics(z, candidates[:, k]))
+            out.append(z)
+    return torch.stack(out, dim=1), int(blocked.sum())
+
+
+class BlockedOracleMPCAgent(MPCAgent):
+    """The learned dynamics, except that every rollout step whose TRUE transition is a blocked forward move
+    is replaced by an exact copy of the previous predicted latent (privileged reference: a perfect fix of
+    blocked moves alone). Everything else, including all other steps, stays the model's prediction.
+    Only for single-frame dynamics (history_length 1)."""
+
+    def __init__(self, world_model, objective, candidates, sim: MiniGridSim, discount: float, forward_action: int = 2) -> None:
+        super().__init__(world_model, objective, candidates)
+        if self.history_length != 1:
+            raise ValueError("BlockedOracleMPCAgent supports single-frame dynamics only")
+        self.sim, self.discount, self.forward = sim, discount, forward_action
+        self._graphs: dict[str, PoseGraph] = {}
+        self.replaced_steps = 0
+
+    def _graph(self) -> PoseGraph:
+        key = layout_key(self.sim)
+        if key not in self._graphs:
+            self._graphs[key] = PoseGraph(self.sim, self.discount)
+        return self._graphs[key]
+
+    def _predictor(self):
+        graph = self._graph()
+        start = graph.index[self.sim.pose()]
+        z0 = self._latents[-1]
+        dynamics = self.world_model.dynamics
+
+        def predict(_z_batch, candidates):
+            out, replaced = blocked_oracle_rollout(dynamics, z0, candidates, graph, start, self.forward)
+            self.replaced_steps += replaced
+            return out
+
+        return predict

@@ -46,8 +46,12 @@ def fit(
     weight_decay: float = 0.0,
     patience: int | None = None,
     min_relative_improvement: float = 1e-3,
+    val_loss_fn: LossFn | None = None,
 ) -> dict[str, float]:
     """Train with Adam. Restores the parameters with the lowest validation loss.
+
+    `val_loss_fn` (default: `loss_fn`) is the validation objective used for early stopping and model
+    selection; a weighted training loss can thus be selected on the unweighted validation loss.
 
     Early stopping: with `patience`, training stops once the validation loss
     has not improved by more than `min_relative_improvement` (relative) for
@@ -77,7 +81,7 @@ def fit(
             size = next(iter(batch.values())).shape[0]
             running += loss.detach().item() * size
             count += size
-        val_loss = evaluate_loss(model, val_loader, loss_fn)
+        val_loss = evaluate_loss(model, val_loader, val_loss_fn or loss_fn)
         writer.write({"stage": tag, "epoch": epoch, "train_loss": running / count, "val_loss": val_loss})
         improved = val_loss < best["val_loss"] * (1.0 - min_relative_improvement)
         if val_loss < best["val_loss"]:

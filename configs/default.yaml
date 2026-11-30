@@ -115,6 +115,16 @@ blocked_transition:      # does the dynamics model predict blocked forward moves
   horizons: [1, 4, 8]    # closed-loop episodes of closed_loop_eval analysed in stage 2
   output_root: outputs/blocked_transition_diagnostic
 
+dynamics_blocked:        # dynamics trained with extra pressure on blocked-forward self-transitions (docs/dynamics_blocked_spec.md)
+  forward_action: 2      # MiniGrid "forward"; a blocked move = forward with an unchanged next observation (agent-visible)
+  conditions:            # name: [window sampling weight, step loss weight]; fixed in the spec, not tuned
+    baseline_retrain: [1.0, 1.0]   # must reproduce the core-suite current_K4 checkpoint bit for bit
+    v1_oversample: [4.0, 1.0]
+    v2_stepweight: [1.0, 4.0]
+  primary_head: A
+  secondary_head: C
+  output_root: outputs/dynamics_blocked
+
 planning:
   method: exhaustive
   horizon: 4

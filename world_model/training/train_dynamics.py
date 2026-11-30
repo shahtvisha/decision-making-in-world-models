@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
+import numpy as np
 import torch
 from torch import nn
 
@@ -31,6 +32,46 @@ def rollout_loss(dynamics: nn.Module, batch: dict[str, torch.Tensor]) -> torch.T
     return torch.nn.functional.mse_loss(predicted, batch["targets"].float())
 
 
+def blocked_forward_steps(trajectory: Trajectory, forward_action: int) -> np.ndarray:
+    """(T,) bool: forward actions after which the observation is unchanged (a move blocked by a wall).
+
+    Agent-visible: uses only the stored actions and observations. For a deterministic encoder an unchanged
+    frame gives an identical feature vector, so this works on cached features as on raw frames.
+    """
+    same = np.all(trajectory.observations[1:] == trajectory.observations[:-1],
+                  axis=tuple(range(1, trajectory.observations.ndim)))
+    return (trajectory.actions == forward_action) & same
+
+
+class BlockedFlagWindows(ContextWindowDataset):
+    """`ContextWindowDataset` whose items also carry `blocked` (K,) bool for the K predicted steps."""
+
+    def __init__(self, trajectories: Sequence[Trajectory], history_length: int, rollout_steps: int,
+                 forward_action: int) -> None:
+        super().__init__(trajectories, history_length, rollout_steps)
+        self._blocked = [blocked_forward_steps(t, forward_action) for t in self.trajectories]
+
+    def __getitem__(self, i: int) -> dict[str, torch.Tensor]:
+        item = super().__getitem__(i)
+        episode, t = self._index[i]
+        item["blocked"] = torch.from_numpy(self._blocked[episode][t : t + self.horizon].copy())
+        return item
+
+    def window_has_blocked(self) -> np.ndarray:
+        return np.array([self._blocked[e][t : t + self.horizon].any() for e, t in self._index])
+
+
+def weighted_rollout_loss(dynamics: nn.Module, batch: dict[str, torch.Tensor], step_weight: float) -> torch.Tensor:
+    """mean(w * squared error) over (B, K, D), with w = step_weight on blocked-forward steps and 1 elsewhere.
+
+    With step_weight == 1 this equals `rollout_loss`. The target of a blocked step is z_{t+1} = z_t, so the
+    weight adds pressure on the self-transition without changing any target.
+    """
+    predicted = rollout_with_context(dynamics, batch["context"].float(), batch["past_actions"], batch["actions"])
+    w = torch.where(batch["blocked"], step_weight, 1.0).to(predicted.dtype).unsqueeze(-1)
+    return torch.mean(w * (predicted - batch["targets"].float()) ** 2)
+
+
 def train_dynamics(
     dynamics: nn.Module,
     train: Sequence[Trajectory],
@@ -43,12 +84,43 @@ def train_dynamics(
     seed: int,
     writer: MetricsWriter,
     patience: int | None = None,
+    blocked_window_weight: float = 1.0,
+    blocked_step_weight: float = 1.0,
+    forward_action: int | None = None,
 ) -> dict[str, float]:
+    """Train on K-step rollouts. With both blocked weights 1 this is exactly the core-suite training.
+
+    blocked_window_weight: sampling weight of windows that contain a blocked-forward step (with replacement,
+        epoch size unchanged). blocked_step_weight: loss weight of blocked-forward steps. Validation and early
+        stopping always use the unweighted `rollout_loss` on uniformly ordered validation windows.
+    """
     k = getattr(dynamics, "history_length", 1)
+    if blocked_window_weight == 1.0 and blocked_step_weight == 1.0:
+        return fit(
+            dynamics,
+            lambda batch: rollout_loss(dynamics, batch),
+            make_loader(ContextWindowDataset(train, k, rollout_steps), batch_size, shuffle=True, seed=seed),
+            make_loader(ContextWindowDataset(val, k, rollout_steps), batch_size, shuffle=False, seed=seed),
+            epochs, learning_rate, writer, tag="dynamics", weight_decay=weight_decay, patience=patience,
+        )
+    if forward_action is None:
+        raise ValueError("forward_action is required for blocked-transition weighting")
+    if blocked_window_weight <= 0 or blocked_step_weight <= 0:
+        raise ValueError(f"weights must be positive, got {blocked_window_weight}, {blocked_step_weight}")
+    train_set = BlockedFlagWindows(train, k, rollout_steps, forward_action)
+    generator = torch.Generator().manual_seed(seed)
+    if blocked_window_weight != 1.0:
+        weights = np.where(train_set.window_has_blocked(), blocked_window_weight, 1.0)
+        sampler = torch.utils.data.WeightedRandomSampler(torch.as_tensor(weights, dtype=torch.double), len(train_set),
+                                                         replacement=True, generator=generator)
+        train_loader = torch.utils.data.DataLoader(train_set, batch_size=batch_size, sampler=sampler, num_workers=0)
+    else:
+        train_loader = make_loader(train_set, batch_size, shuffle=True, seed=seed)
     return fit(
         dynamics,
-        lambda batch: rollout_loss(dynamics, batch),
-        make_loader(ContextWindowDataset(train, k, rollout_steps), batch_size, shuffle=True, seed=seed),
+        lambda batch: weighted_rollout_loss(dynamics, batch, blocked_step_weight),
+        train_loader,
         make_loader(ContextWindowDataset(val, k, rollout_steps), batch_size, shuffle=False, seed=seed),
         epochs, learning_rate, writer, tag="dynamics", weight_decay=weight_decay, patience=patience,
+        val_loss_fn=lambda batch: rollout_loss(dynamics, batch),
     )

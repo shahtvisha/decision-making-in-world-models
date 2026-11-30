@@ -91,3 +91,28 @@ def test_probes_recover_a_linear_target(layout):
     w, _ = fit_probe(x, t["direction"], x, t["direction"], "direction")
     from world_model.evaluation.probes import ridge_predict
     assert probe_score(ridge_predict(x, w), t["direction"], "direction", t["direction"]) == 1.0
+
+
+def test_blocked_oracle_rollout_fixes_only_blocked_steps(layout):
+    from world_model.evaluation.closed_loop_eval import blocked_oracle_rollout
+    from world_model.models.dynamics import rollout
+    _, graph, latents = layout
+    start = next(p for p in range(len(graph.poses)) if transition_class(graph, p, FORWARD) == "blocked_forward")
+    cand = enumerate_action_sequences([0, 1, 2], 3, 100)
+    exact = LookupDynamics(graph, latents)
+    # perfect dynamics: the oracle changes nothing (blocked successors already equal the current latent)
+    out, n = blocked_oracle_rollout(exact, latents[start], cand, graph, start, FORWARD)
+    with torch.no_grad():
+        ref = rollout(exact, latents[start].expand(len(cand), 6), cand)
+    assert n > 0 and torch.allclose(out, ref)
+    # identity dynamics is wrong everywhere except blocked moves; the oracle leaves its non-blocked steps alone
+    out_id, _ = blocked_oracle_rollout(Identity(), latents[start], cand, graph, start, FORWARD)
+    assert torch.allclose(out_id, latents[start].expand_as(out_id))
+    # a dynamics that always moves: blocked steps are restored to the previous latent
+    class Shift(torch.nn.Module):
+        def forward(self, z, a):
+            return z + 1.0
+    out_s, _ = blocked_oracle_rollout(Shift(), latents[start], cand, graph, start, FORWARD)
+    first_blocked = cand[:, 0] == FORWARD
+    assert torch.allclose(out_s[first_blocked, 0], latents[start].expand(int(first_blocked.sum()), 6))
+    assert torch.allclose(out_s[~first_blocked, 0], latents[start] + 1.0)

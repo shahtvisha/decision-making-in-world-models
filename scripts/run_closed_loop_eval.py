@@ -24,21 +24,38 @@ import torch
 
 from scripts.eval_value_ranking import load_head
 from world_model.envs.minigrid import make_minigrid_sim
-from world_model.evaluation.closed_loop_eval import LeanProbe, check_episode, episode_arrays, oscillation_stats
-from world_model.evaluation.planning_experiment import _check_matches, evaluation_seeds, task_objective
+from world_model.evaluation.closed_loop_eval import (
+    BlockedOracleMPCAgent, LeanProbe, check_episode, episode_arrays, oscillation_stats)
+from world_model.evaluation.planning_experiment import (
+    LayoutCache, PerfectDynamicsAgent, _check_matches, evaluation_seeds, task_objective)
 from world_model.evaluation.rollout import run_episode
 from world_model.planning.mpc import MPCAgent, enumerate_action_sequences
 from world_model.training.run import BASE_SECTIONS, load_trained
+from world_model.utils.checkpoint import load_checkpoint
 from world_model.utils.config import load_config, require, save_config
 
 
-def run_condition(config, trained, head, horizon: int, seeds: list[int], sim) -> tuple[list[dict], dict]:
+def make_agent(kind: str, config, trained, head, candidates, sim):
+    """The deployed MPC agent, or a privileged reference agent (evaluation only; docs/dynamics_blocked_spec.md)."""
+    objective = task_objective(config, trained["termination"], head)
+    if kind == "mpc":
+        return MPCAgent(trained["world_model"], objective, candidates)
+    if kind == "blocked_oracle":
+        return BlockedOracleMPCAgent(trained["world_model"], objective, candidates, sim,
+                                     float(require(config, "task.discount")), int(require(config, "dynamics_blocked.forward_action")))
+    if kind == "perfect_dynamics":
+        return PerfectDynamicsAgent(config, trained["termination"], head, candidates, sim,
+                                    LayoutCache(trained["encoder"], float(require(config, "task.discount"))))
+    raise ValueError(f"unknown agent kind {kind!r} (mpc | blocked_oracle | perfect_dynamics)")
+
+
+def run_condition(config, trained, head, horizon: int, seeds: list[int], sim, agent_kind: str = "mpc") -> tuple[list[dict], dict]:
     """All episodes of one head and horizon: per-episode summaries and concatenated step arrays."""
     discount = float(require(config, "task.discount"))
     max_steps = int(require(config, "evaluation.max_episode_steps"))
     action_ids = require(config, "environment.action_ids")
     candidates = enumerate_action_sequences(action_ids, horizon, int(require(config, "planning.max_candidates")))
-    agent = MPCAgent(trained["world_model"], task_objective(config, trained["termination"], head), candidates)
+    agent = make_agent(agent_kind, config, trained, head, candidates, sim)
     probe = LeanProbe(discount, action_ids)
     episodes, steps = [], []
     for i, seed in enumerate(seeds):
@@ -79,6 +96,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--num-episodes", type=int, default=None, help="default: closed_loop_eval.num_episodes")
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--compare-to", type=Path, default=None, help="earlier closed-loop dir with <cond>/H<h> logs")
+    parser.add_argument("--dynamics-checkpoint", type=Path, default=None, help="swap in a retrained dynamics model")
+    parser.add_argument("--agent", default="mpc", choices=("mpc", "blocked_oracle", "perfect_dynamics"))
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
@@ -88,6 +107,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     config["evaluation"]["num_eval_episodes"] = n
     trained = load_trained(config)
     _check_matches(config, trained["config"], (*BASE_SECTIONS, "dynamics"))
+    if args.dynamics_checkpoint is not None:  # same architecture; only the weights differ
+        trained["world_model"].dynamics.load_state_dict(load_checkpoint(args.dynamics_checkpoint)["model"])
+        trained["world_model"].dynamics.eval()
     run = require(config, "logging.run_name")
     out = args.out or Path(cle["output_root"]) / run
     out.mkdir(parents=True, exist_ok=True)
@@ -100,7 +122,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         head = load_head(config, trained, heads_root / cond / "value.pt")
         (out / cond).mkdir(exist_ok=True)
         for h in [int(x) for x in args.horizons.split(",")]:
-            episodes, steps = run_condition(config, trained, head, h, seeds, sim)
+            episodes, steps = run_condition(config, trained, head, h, seeds, sim, args.agent)
             np.savez_compressed(out / cond / f"H{h}.npz", **steps)
             (out / cond / f"H{h}_episodes.json").write_text(json.dumps(episodes, indent=1))
             entry = {"episodes": len(episodes), "success": float(np.mean([e["success"] for e in episodes]))}
