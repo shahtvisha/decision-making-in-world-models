@@ -1,0 +1,117 @@
+{
+ "PF1_reproduces_pilot": true,
+ "PF2_equals_PF1_for_t_lt_997": true,
+ "PF2_vs_PF1_last3_actions": [
+  [
+   0,
+   1,
+   1
+  ],
+  [
+   2,
+   5,
+   3
+  ]
+ ],
+ "h_eff_last5": {
+  "pf1_L_norender_notrunc": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "pf2_L_norender_trunc": [
+   4,
+   4,
+   3,
+   2,
+   1
+  ],
+  "pf3_L_render_serial": [
+   4,
+   4,
+   3,
+   2,
+   1
+  ],
+  "pf4_switchP_serial": [
+   4,
+   4,
+   3,
+   2,
+   1
+  ],
+  "pf5_L_render_w8": [
+   4,
+   4,
+   3,
+   2,
+   1
+  ],
+  "pf6_switchP_w8": [
+   4,
+   4,
+   3,
+   2,
+   1
+  ]
+ },
+ "h_eff_ok": true,
+ "cand_stream_identical_all_runs": true,
+ "PF3_actions_equal_PF2": true,
+ "pf3_L_render_serial_rendered_steps": 110,
+ "pf3_L_render_serial_fingerprints_all_unchanged": true,
+ "pf3_L_render_serial_fp_ok_at_996_999": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "pf4_switchP_serial_rendered_steps": 10,
+ "pf4_switchP_serial_fingerprints_all_unchanged": true,
+ "pf4_switchP_serial_fp_ok_at_996_999": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "pf5_L_render_w8_rendered_steps": 110,
+ "pf5_L_render_w8_fingerprints_all_unchanged": true,
+ "pf5_L_render_w8_fp_ok_at_996_999": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "pf6_switchP_w8_rendered_steps": 10,
+ "pf6_switchP_w8_fingerprints_all_unchanged": true,
+ "pf6_switchP_w8_fp_ok_at_996_999": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "PF4_actions_equal_PF2_before_990": true,
+ "PF4_executed_P_choice_from_990": true,
+ "PF4_steps": 1000,
+ "PF5_frames_bitwise_equal_PF3": true,
+ "PF5_actions_and_Pchoices_equal_PF3": true,
+ "PF6_frames_bitwise_equal_PF4": true,
+ "PF6_actions_equal_PF4": true,
+ "pf3_L_render_serial_render_s_per_step_mean_t0_99": 6.995570907592773,
+ "pf5_L_render_w8_render_s_per_step_mean_t0_99": 1.6236919856071472,
+ "seconds": {
+  "pf1_L_norender_notrunc": 61.71790647506714,
+  "pf2_L_norender_trunc": 53.729480266571045,
+  "pf3_L_render_serial": 833.1957058906555,
+  "pf4_switchP_serial": 119.21289920806885,
+  "pf5_L_render_w8": 298.9500079154968,
+  "pf6_switchP_w8": 102.65162682533264
+ },
+ "projected_full_P_episode_hours": {
+  "serial": 1.9432141409979926,
+  "workers8": 0.45102555155754087
+ },
+ "ALL_BOOLEAN_CHECKS_PASS": true
+}

@@ -1,0 +1,9 @@
+685e89f0dbec8d6d6453871e7fc7d3f8dc289a125f749799449ce9b54847cf73  mm_cl_h4pair.py
+0a74979026cc7ecce6fe4deaf31ffb61bae6bd517282670f6a40d6de43a0adf2  proposal.md
+c450c36255e27ed56ce09a2f8ec983a5637d58dbf9383478d9bc09d43e8d6c90  ../np_model.py
+13d1b49cce446fd7a26e2477dc020ab37becca643093b230be6437ab2a65d3c0  ../m1_common.py
+4adccd016e06323d781ba75607ffb53a17221ba6a38cf40d5782234aa4831067  ../models/seed0/model_np.npz
+141aefad27eaa4e5d202ef3d69ad556d5317cc7a4b2eaf1d61eae9a0c29cb1ab  ../models/seed1/model_np.npz
+4da151003ad19a037e68c3edea10033d7572c286ee219d6037b7bb83d3671b69  ../models/seed2/model_np.npz
+389e3642a7243606934fac98bcf126d1bf10a8c950f1b4438fa367b6cebfe561  ../models/seed3/model_np.npz
+8da99233de9c98187b935790f9f368aeb9f0ba0998bc26a56804699fe9dec2fe  ../models/seed4/model_np.npz

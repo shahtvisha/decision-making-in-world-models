@@ -1,0 +1,87 @@
+{
+ "episodes": 80,
+ "expected": 80,
+ "missing": [],
+ "unexpected": [],
+ "duplicates": [],
+ "complete_pairs": 40,
+ "all_1000_steps": true,
+ "pair_maze_seed_match": true,
+ "pair_reset_obs_identical": true,
+ "pair_candidate_stream_identical_all_steps": true,
+ "same_model_hash_within_pair": true,
+ "driver_code_hashes": [
+  "685e89f0dbec"
+ ],
+ "executed_equals_own_choice": true,
+ "P_rendered_every_step": true,
+ "P_state_fingerprints_unchanged_all_steps": true,
+ "P_workers_8": true,
+ "L_no_render": true,
+ "h_eff_tail_4_4_3_2_1": true,
+ "h_eff_4_before_997": true,
+ "max_numpy_torch_parity": 1.9073486328125e-06,
+ "accounting": {
+  "L_260288": {
+   "tasks": 40,
+   "states": [
+    "COMPLETED"
+   ],
+   "exit": [
+    "0:0"
+   ],
+   "alloc_cpus": [
+    "2"
+   ],
+   "elapsed_s_min_max": [
+    69,
+    337
+   ],
+   "queue_wait_s_max": 201.0,
+   "allocated_cpu_h": 2.6,
+   "first_start": "2026-12-01T19:47:36",
+   "last_end": "2026-12-01T19:54:04"
+  },
+  "P_rerun_260442": {
+   "tasks": 40,
+   "states": [
+    "COMPLETED"
+   ],
+   "exit": [
+    "0:0"
+   ],
+   "alloc_cpus": [
+    "16"
+   ],
+   "elapsed_s_min_max": [
+    1569,
+    2309
+   ],
+   "queue_wait_s_max": 1937.0,
+   "allocated_cpu_h": 336.9,
+   "first_start": "2026-12-01T19:58:57",
+   "last_end": "2026-12-01T21:01:09"
+  },
+  "FAILED_attempt_P_260287": {
+   "tasks": 40,
+   "states": [
+    "FAILED"
+   ],
+   "exit": [
+    "1:0"
+   ],
+   "alloc_cpus": [
+    "16"
+   ],
+   "elapsed_s_min_max": [
+    72,
+    388
+   ],
+   "queue_wait_s_max": 182.0,
+   "allocated_cpu_h": 35.7,
+   "first_start": "2026-12-01T19:47:35",
+   "last_end": "2026-12-01T19:54:03"
+  }
+ },
+ "AUDIT_PASS": true
+}

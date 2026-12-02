@@ -1,0 +1,12 @@
+h=4: objective=[0.94464679 0.90430175 0.96885381] brute=[0.94464679 0.90430175 0.96885381] terminal_discount=g^4=0.960596
+h=3: objective=[0.92530291 0.85738198 0.96605546] brute=[0.92530291 0.85738198 0.96605546] terminal_discount=g^3=0.970299
+h=2: objective=[0.914463   0.82870425 0.96591825] brute=[0.914463   0.82870425 0.96591825] terminal_discount=g^2=0.980100
+h=1: objective=[0.8514  0.67815 0.95535] brute=[0.8514  0.67815 0.95535] terminal_discount=g^1=0.990000
+hand h=2: 0.9144630000
+.real h=4: max p_hit=0.997  max|np - brute|=1.15e-07  max|np - torch TaskObjective|=1.40e-07
+real h=3: max p_hit=0.997  max|np - brute|=7.08e-08  max|np - torch TaskObjective|=7.69e-08
+real h=2: max p_hit=0.997  max|np - brute|=5.86e-08  max|np - torch TaskObjective|=5.93e-08
+real h=1: max p_hit=0.997  max|np - brute|=5.17e-08  max|np - torch TaskObjective|=5.17e-08
+.driver H_eff=4 path: candidates and J bitwise identical to the pilot path over 5 consecutive RNG steps
+.
+3 passed in 0.65s
