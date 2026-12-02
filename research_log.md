@@ -1175,3 +1175,111 @@ Outputs `outputs/value_predicted/egocentric_seed{0-4}/`, `outputs/value_predicte
   mostly wall views, where blocked-move prediction errors push A off-distribution.
 - **Not established:** POMDP or memory competence; other environments; the aliasing mechanism.
 
+
+### 2026-12-01: G3 outcome, S11N5 paused, Experiment D (observability × horizon planning penalty)
+
+- **G3 (Memory Maze reference controllers, job 250666; verified from `sacct` and the output files):**
+  - 20/20 9×9 tasks COMPLETED (3 h 12 min – 3 h 53 min each) and 20/20 11×11 tasks hit the 4 h TIMEOUT, so there
+    are no 11×11 data;
+  - R1 (route follower) reached the target from 20/20 anchors; R2 (greedy one-step lookahead) from 1/20, with
+    all-zero values in 16–18/20 anchors;
+  - **invalid as a controller-agreement test;** agreement statistics discarded (`outputs/research_prep/g3_assessment.md`);
+  - process failures: no standalone competence smoke test before the array; one shared log file for all tasks.
+- **S11N5 supporting experiment:**
+  - approved, then paused and superseded; not run;
+  - its Gate 3 was mis-specified on the regret scale (a 0.15 regret reduction is unreachable when random regret
+    ≈ 0.02) and needed training before gates (`outputs/research_prep/supporting_experiment_plan.md`).
+- **Literature decision:** after reading Value-Guided JEPA, QRL and HIQL in full, Experiment D (existing checkpoints,
+  no training) was chosen over QRL / JEPA / HIQL adaptations (`outputs/research_prep/literature_experiment_decision.md`).
+- **Experiment D:**
+  - spec frozen before the main runs (`outputs/research_prep/observability_horizon/spec.md`, `frozen.sha256`);
+  - results in `report.md` there;
+  - new code (uncommitted): `world_model/evaluation/horizon_penalty.py`, `scripts/run_horizon_penalty.py`,
+    `scripts/audit_horizon_penalty.py`, `scripts/report_horizon_penalty.py`, `tests/unit/test_horizon_penalty.py`
+    (10 tests pass).
+  - **Audit:** objective identity, independent Q\* (real-simulator BFS, 3e-16), expert competence 100%, and 0/4,500
+    logged-action mismatches all passed. My extra first-action-value tolerance failed for top-down seed 4 (1.2e-4
+    float32 order effect; recorded, not relaxed).
+  - **Gate 3** passed in both modes (optimal-share excess +0.52 ego, +0.55 top).
+  - **Primary:** Δ_ego = P_ego(8) − P_ego(1) = −0.0030 [−0.0039, −0.0022] (0/5 positive), **negligible at the
+    ±0.005 margin**.
+  - **Comparator:** Δ_top +0.0076 [+0.0063, +0.0089] (5/5). Contrast Δ_ego − Δ_top −0.0106 [−0.0127, −0.0085],
+    i.e. smaller horizon growth under egocentric observation. This is the opposite of the hypothesis.
+  - P_ego(H) is U-shaped: H = 1 learned regret is at random level (0.0194 vs 0.019).
+  - Teacher forcing removes about 76% (top) / about 53% (ego) of the H = 8 penalty (fixed-state).
+  - **Sensitivity:** 30–35% of states are near-ties, almost all exact ties of the perfect-dynamics planner at
+    H = 8. Excluding them flips Δ_ego to +0.0033 [+0.0016, +0.0049]; Δ_ego − Δ_top stays negative (post hoc).
+  - The estimand is fragile in egocentric mode; the reference is privileged; no causal claim about observability.
+  - Independent re-computation matched exactly. Runtime about 29 min on the laptop.
+  - **Correction (2026-12-01 02:58):** the "one shared log file for all tasks" statement above is wrong. Each G3
+    array task wrote its own log (`m1-g3-250666…250705.out`). The completion counts are unaffected.
+
+### 2026-12-01: Cross-environment mission (Memory Maze 9×9 pilot; Procgen excluded)
+
+- **Records:** `outputs/cross_environment_mission/` (`final_recommendation.md`, logs, specs, results). All code is
+  in `outputs/cross_environment_mission/memory_maze/code/`; nothing in `world_model/` or `scripts/` was changed
+  for the mission. Hydra mirror `~/wm/xenv/`. 565 Slurm jobs, all COMPLETED.
+- **Procgen:** not executable (no cp312 wheel; installation not authorized).
+- **G3 re-verified:** 20 completed (9×9) / 20 timed out (11×11); the "only two ran" premise was not supported.
+- **Memory Maze passed every critical gate:** smoke and determinism; R1 competent (39/40, 30/30 fresh;
+  240/240 anchors); approximate fixed-continuation reference Q_R1 validated (0 render/physics or repeat
+  mismatches).
+- **Data:** 160 mazes, 1,000-step episodes, split by maze (100 / 20 / 40), 0 layout overlap.
+- **Models:** 5 seeds of the repo architecture (AE 64-d, current_K4 dynamics, calibrated hit head, value head).
+  Spec frozen before results. An independent pre-result audit led to 2 fixes (unweighted hit BCE; true post-hit
+  continuation).
+- **Results:**
+  - prediction beats persistence and mean-delta about 3× at k = 1 and k = 8 (5/5);
+  - **G-planner failed** on the main anchors (+0.137 [+0.093, +0.180] < 0.15), so regret is descriptive;
+  - H = 1 learned regret = random; Δ inconclusive.
+  - **Pre-registered A2** (target-visible anchors): gate passed (+0.172); Δ_vis +0.0011 [+0.0004, +0.0017], 5/5
+    positive, negligible at the ±0.005 margin.
+  - **Closed loop:** H = 4/8 1.8–1.9 targets per episode (random 0.15; R1 24.9); H = 1 collapses to absorbing
+    loops (0.025).
+  - **Traces:** all 37 hits in 16 traced episodes followed target visibility.
+- **Conclusion:** decisions are value-limited under partial observability, not prediction-limited.
+  **CONDITIONAL GO:** a memory-capable value or latent is needed before further dynamics-error work in Memory Maze.
+
+### 2026-12-01 (correction, appended): Memory Maze colour-based visibility measure invalid; dev3 D0/D1 results
+
+- **What happened:** in dev3 development stage D1, the colour-match "target visible" measure (±25 from the
+  border colour, ≥ 10 pixels) was compared against privileged line of sight on 600 states. Precision was 0.58,
+  recall 0.87.
+- **Cause:** walls are textured in the target colours.
+- **Affected:**
+  - the pilot's post hoc visibility split (invalid as stated);
+  - A2's description as "target-visible" (A2's numbers stand for its colour-selected anchor set, but not as
+    evidence about visible targets);
+  - the trace claim that all 37 hits followed visibility (not supported as stated);
+  - the post hoc support for the hypothesis that the "single-frame value cannot locate out-of-view targets"
+    (withdrawn; it is again an untested hypothesis);
+  - the visibility-stratified design-calibration rows.
+- **Unaffected:** G-model, the main-anchor G-planner FAIL and regret levels, the closed-loop counts, R1 and oracle
+  validation, G3, MiniGrid Experiment D.
+- **Full correction:** appended to `outputs/cross_environment_mission/selected_environment/pilot_results.md`,
+  `final_recommendation.md`, `qualitative_inspection.md` and `replication_results.md`. Original text preserved.
+- **dev3 records** (`outputs/memory_maze_dev/`):
+  - D0 reproduction PASS (rescoring exact; seed 0 retrain bitwise);
+  - D1 replay bitwise on 120 mazes; dense labels exactly equal to all 72,231 stored labels;
+  - the 40 development test mazes were skipped (my array-mapping error).
+- **Decision (you, 2026-12-01):**
+  - strata are redefined by exact segmentation of the agent's camera: visible = at least 1 current-target pixel,
+    evaluation only;
+  - AMD validation approved (≤ 1 CPU-h);
+  - no parallel packing; no reduction of the D1b identity checks;
+  - ceiling 150 / threshold 135 CPU-h unchanged; D3–D5 not authorized.
+
+### 2026-12-01 (evening): Memory Maze dev3 development stages D2–D5 complete; development stop rule triggered
+
+- **Candidate adequacy (D2):** G-cand fails for N = 32, N = 128 and the structured fallback, at H = 4 and H = 8. H ≥ 4
+  is candidate-limited under the frozen protocol; PO3 and PO4 were not tested.
+- **Visibility:** strata now use exact camera segmentation, validated against line of sight (precision 1.00,
+  recall 0.99).
+- **H = 1, 7 value models, 5 development seeds:**
+  - no model passes G-comp (best: decision-time GRU, κ 0.24 [0.10, 0.39]), so the development stop rule triggers;
+  - history models (GRU, Stack-4) beat feed-forward descriptively (κ 0.21–0.24 vs 0.12–0.14);
+  - PO2 +0.26 steps on seen-hidden states [−0.03, +0.60], 5 / 5 seeds positive, but not meaningful and not gated.
+  - **Not material at this precision:** coverage, capacity, exposure.
+- **Independent audit:** no code bugs. The R1-action-history threat was checked and is not supported as the main
+  driver. The action-zeroed control is still open.
+- **Reports:** `outputs/memory_maze_dev/final_execution_report.md` and `ledger.md`. Nothing committed.
