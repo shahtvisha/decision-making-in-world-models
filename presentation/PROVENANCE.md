@@ -57,7 +57,7 @@ count and statistic comes from the H = 4 episode logs, `results.json`, or a cite
 | 10206 s3 L | ok | 0 | 0 | 1 / 1 | 48.6 s |
 | 10206 s3 P | ok | 0 | 0 | 1 / 1 | 47.8 s |
 
-- **Raw audit output:** `replay/out/audit_261515.log`, `replay/out/replay_batch2.log`.
+- **Raw audit output:** `replay/audit_261515.txt`, `replay/replay_batch2.txt` (in the research repo: `outputs/presentation_wm/replay/out/*.log`).
 - **Total compute:** 6 jobs × about 57 s × 2 allocated CPUs ≈ **0.19 allocated CPU-h**.
 - **Frame alignment:** the image border shows the current target's colour. It switches from red to blue to green
   exactly at the frames after the logged reward steps (steps 136 and 608 for 10218 s0 L).
