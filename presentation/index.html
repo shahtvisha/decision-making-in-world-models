@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Do Better Predictions Lead to Better Decisions?</title><link rel="stylesheet" href="slides.css"></head>
+<body><button id="sidebar-toggle" aria-expanded="false" aria-controls="sidebar" title="Show slide thumbnails (T)">☰ <span>Slides</span></button>
+<aside id="sidebar" aria-label="Slide thumbnails" hidden><header>Slides <span></span></header><div id="thumbnail-list"></div></aside>
+<main id="viewport" aria-label="Presentation"><div id="slide"></div></main>
+<nav id="controls" aria-label="Presentation controls"><button id="previous" title="Previous state (Left arrow)">←</button><button id="play" title="Play or pause (Space)">Play</button><button id="next" title="Next state (Right arrow)">→</button><input id="scrub" aria-label="State index" type="range" min="1" max="11" step="1" value="1"><output id="time">State 1</output><button id="fullscreen" title="Fullscreen (F)">⛶</button><button id="help" title="Keyboard shortcuts">?</button></nav>
+<div id="helptext" hidden>Click the slide or press → to advance · ← back · S speaker view with notes and timer · N notes on this screen · T thumbnails · F fullscreen · Space autoplay · H hide controls · ?print renders every state for PDF export.<br>Each state has a shareable ?state=N link.</div>
+<div id="notes" hidden><div class="notes-head">Speaker notes</div><div class="notes-body"></div></div>
+<script src="data/deck_data.js"></script><script src="scenes.js"></script><script src="states.js"></script><script src="slides.js"></script></body></html>

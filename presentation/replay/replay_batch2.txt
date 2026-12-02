@@ -1,0 +1,10 @@
+261532       mmviz_s0_+  COMPLETED   00:00:57          2 
+261533       mmviz_s1_+  COMPLETED   00:00:57          2 
+261534       mmviz_s1_+  COMPLETED   00:00:55          2 
+261535       mmviz_s3_+  COMPLETED   00:00:56          2 
+261536       mmviz_s3_+  COMPLETED   00:00:56          2 
+{"maze": 10218, "seed": 0, "cond": "P", "reset_ok": true, "pose_mismatch": 0, "reward_mismatch": 0, "steps": 1000, "last_is_terminal": true, "seconds": 48.34985017776489, "targets": 1, "logged_targets": 1}
+{"maze": 10206, "seed": 1, "cond": "L", "reset_ok": true, "pose_mismatch": 0, "reward_mismatch": 0, "steps": 1000, "last_is_terminal": true, "seconds": 48.97000074386597, "targets": 3, "logged_targets": 3}
+{"maze": 10206, "seed": 1, "cond": "P", "reset_ok": true, "pose_mismatch": 0, "reward_mismatch": 0, "steps": 1000, "last_is_terminal": true, "seconds": 47.646180152893066, "targets": 1, "logged_targets": 1}
+{"maze": 10206, "seed": 3, "cond": "L", "reset_ok": true, "pose_mismatch": 0, "reward_mismatch": 0, "steps": 1000, "last_is_terminal": true, "seconds": 48.64990973472595, "targets": 1, "logged_targets": 1}
+{"maze": 10206, "seed": 3, "cond": "P", "reset_ok": true, "pose_mismatch": 0, "reward_mismatch": 0, "steps": 1000, "last_is_terminal": true, "seconds": 47.75451946258545, "targets": 1, "logged_targets": 1}
